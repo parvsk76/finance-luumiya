@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js";</script>
+<title>Portfolio Risk & Sector Exposure Analyzer India | Luumiya</title>
+<meta name="description" content="Check sector exposure and concentration risk in your Indian stock and mutual fund portfolio, with a 1–10 risk score and a rupee rebalancing plan.">
+<meta name="author" content="Parveen Kumar">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://finance.luumiya.com/portfolio-analyzer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luumiya Finance">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Portfolio Risk & Sector Exposure Analyzer India | Luumiya">
+<meta property="og:description" content="Check sector exposure and concentration risk in your Indian stock and mutual fund portfolio, with a 1–10 risk score and a rupee rebalancing plan.">
+<meta property="og:url" content="https://finance.luumiya.com/portfolio-analyzer.html">
+<meta property="og:image" content="https://finance.luumiya.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Portfolio Risk & Sector Exposure Analyzer India | Luumiya", "url": "https://finance.luumiya.com/portfolio-analyzer.html", "description": "Check sector exposure and concentration risk in your Indian stock and mutual fund portfolio, with a 1–10 risk score and a rupee rebalancing plan.", "inLanguage": "en-IN", "dateModified": "2026-11-30", "isPartOf": {"@type": "WebSite", "name": "Luumiya Finance", "url": "https://finance.luumiya.com/"}}]</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ticker" aria-label="Currency and benchmark rates"><div class="ticker-track" id="ticker"><span>Reference rates load with JavaScript enabled.</span></div></div>
+<header class="site-header">
+<div class="container nav-row">
+<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34"><span>Luumiya <span>Finance</span></span></a>
+<button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="portfolio-analyzer.html" aria-current="page">Portfolio</a></li><li><a href="stock-analyzer.html">Stocks</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div>
+</header>
+<main id="main">
+<section class="hero small"><div class="container"><span class="eyebrow">Free tool</span><h1>Portfolio Risk &amp; Sector Exposure Analyzer</h1><p>Find out where your money is concentrated and how much would need to move to reach a simple model portfolio.</p></div></section><section class="section"><div class="container"><div class="grid tool-grid">
+<div class="card">
+<h3>Your holdings</h3>
+<form id="pf-form" class="form-grid" novalidate>
+<label class="full">Stock or fund name<input id="pf-name" maxlength="60" autocomplete="off"></label>
+<label>Type<select id="pf-type"><option>Stock</option><option>Mutual Fund</option></select></label>
+<label>Sector<select id="pf-sector"></select></label>
+<label class="full">Invested amount (₹)<input id="pf-amount" type="number" min="1" step="any" inputmode="decimal"></label>
+<div class="full btn-row"><button class="btn" type="submit">Add holding</button><button class="btn ghost" type="button" id="pf-sample">Load Sample Indian Portfolio</button><button class="btn ghost" type="button" id="pf-clear">Clear all</button></div>
+</form>
+<p class="error" id="pf-error" role="alert"></p>
+<div class="table-wrap"><table><thead><tr><th>Holding</th><th>Sector</th><th>Amount</th><th>Weight</th><th><span aria-hidden="true">Action</span></th></tr></thead><tbody id="pf-rows"></tbody></table></div>
+<p><small>Holdings are saved only in this browser. Tag a diversified mutual fund as "Other" so it is not treated as a single-sector bet.</small></p>
+</div>
+<div class="card" id="pf-result" aria-live="polite"><p class="empty">Enable JavaScript to use the analyzer.</p></div>
+</div></div></section><section class="section"><div class="container"><article class="prose card"><h2>Asset allocation methodology</h2>
+<p>The analyzer adds up the amounts you enter and expresses each holding and sector as a share of the total. It works on whatever values you type. If you enter purchase cost, you see how you originally allocated; if you enter today's market value, you see your exposure now. Current value is usually the more useful view.</p>
+<h3>Concentration limits</h3>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Limit</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Single stock</td><td>Above 20%</td><td>High concentration flag</td></tr>
+<tr><td>Single sector</td><td>Above 30%</td><td>High concentration flag</td></tr>
+<tr><td>Model sector cap</td><td>25%</td><td>Used for rebalancing amounts</td></tr>
+<tr><td>Gold/Debt cushion</td><td>15–20%</td><td>Used for rebalancing amounts</td></tr></tbody></table></div>
+<p>Gold/Debt is not counted as a concentrated sector. A mutual fund tagged "Other" is treated as diversified. Sector funds should be tagged with their real sector.</p>
+<h3>Risk score from 1 to 10</h3>
+<p>The score starts at 2 and adds up to 3 points for the share held outside Gold/Debt, up to 3 points for the largest sector's excess over 25%, up to 2 points for the largest stock's excess over 20%, and 1 point when there are fewer than five holdings. One point is removed when Gold/Debt is 40% or more. The result is rounded and kept between 1 and 10.</p>
+<h3>Verdicts</h3>
+<ul><li><strong>Over-Concentrated:</strong> a stock is above 20% or a sector is above 30%.</li><li><strong>Conservative:</strong> no flag, and Gold/Debt is at least 40%.</li><li><strong>Aggressive:</strong> no flag, and Gold/Debt is below 15%.</li><li><strong>Balanced:</strong> everything else.</li></ul>
+<h3>Two ways to rebalance</h3>
+<p><strong>Switching</strong> trims overweight sectors and moves the money to the debt cushion first, then to Banking, Pharma and FMCG, then to other sectors with room. <strong>Adding new money</strong> calculates how much fresh investment would dilute the overweight positions without selling. The second route avoids a tax event but needs more cash.</p>
+<h3>What this model cannot see</h3>
+<p>It does not look inside mutual funds, so two funds may own the same shares. It also ignores company quality, valuation, correlation, your goals, age, income stability and tax position. A model portfolio is a starting point for questions, not an answer for everyone. Banking is often described as cyclical rather than defensive, so treat any suggested addition as a diversification idea only.</p></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div><h2>Luumiya Finance</h2><p>Free calculators and plain-English education for Indian investors. Founded by Parveen Kumar.</p><p><a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a></p></div>
+<nav aria-label="Tools and guides"><h2>Tools &amp; Guides</h2><ul><li><a href="portfolio-analyzer.html">Portfolio Analyzer</a></li><li><a href="stock-analyzer.html">Stock Analyzer</a></li><li><a href="index.html#calculators">SIP &amp; EMI Calculators</a></li><li><a href="guides.html">Money Guides</a></li></ul></nav>
+<nav aria-label="Company and legal"><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></nav>
+</div>
+<p class="legal">Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. All content and tool outputs are for education only and are not recommendations to buy, sell or hold any security. Investments are subject to market risks.<br>&copy; 2026 Luumiya Finance.</p>
+</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

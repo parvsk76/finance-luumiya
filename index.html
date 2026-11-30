@@ -1,319 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luumiya Finance | Indian Stock Market, Mutual Funds, IPO & SIP Calculators</title>
-  <meta name="description" content="Track Indian stock market indices, live charts, automated business news, SIP returns, and capital gains tax estimates at finance.luumiya.com." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://finance.luumiya.com/" />
-
-  <!-- Google AdSense Script (Apna Publisher ID milne ke baad neeche uncomment karein) -->
-  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
-
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --primary: #0f4c81;
-      --primary-dark: #093358;
-      --accent: #059669;
-      --border: #e5e7eb;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* Header & Navbar */
-    header {
-      background: var(--primary);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: #fff;
-      text-decoration: none;
-    }
-    .brand span { color: #34d399; }
-    nav a {
-      color: #e5e7eb;
-      text-decoration: none;
-      margin-left: 1.1rem;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-    nav a:hover { color: #fff; text-decoration: underline; }
-
-    /* Ticker Bar */
-    .ticker-wrap {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      min-height: 46px;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1200px;
-      margin: 1.25rem auto;
-      padding: 0 1rem;
-    }
-
-    /* Hero Banner */
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 1.75rem;
-      border-radius: var(--radius);
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
-    .hero p { color: #dbeafe; font-size: 0.96rem; max-width: 760px; }
-
-    /* Grid Layout */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-    .grid-tools {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-    .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 2px solid var(--bg);
-      color: var(--primary-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .badge {
-      font-size: 0.72rem;
-      background: #ecfdf5;
-      color: var(--accent);
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    /* Automated News List */
-    .news-list { list-style: none; }
-    .news-item {
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .news-item:last-child { border-bottom: none; }
-    .news-item a {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      display: block;
-    }
-    .news-item a:hover { color: var(--primary); }
-    .news-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    /* Calculators */
-    .form-group { margin-bottom: 0.85rem; }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      color: #374151;
-    }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    .btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.65rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      font-size: 0.95rem;
-    }
-    .btn:hover { background: var(--primary-dark); }
-    .result-box {
-      margin-top: 0.9rem;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 0.75rem;
-      font-size: 0.9rem;
-    }
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 0.35rem;
-    }
-    .result-row:last-child { margin-bottom: 0; font-weight: 700; color: var(--accent); }
-
-    /* Guides Section (Important for AdSense Original Content) */
-    .guides-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-    .guide-card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; color: var(--primary-dark); }
-    .guide-card p { font-size: 0.88rem; color: #4b5563; }
-
-    /* Ad Placeholder (Clean & Policy Safe) */
-    .ad-slot {
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 0.75rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Footer & Legal */
-    footer {
-      background: #111827;
-      color: #9ca3af;
-      padding: 2rem 1rem;
-      margin-top: 2rem;
-      font-size: 0.85rem;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .footer-links a {
-      color: #e5e7eb;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .footer-links a:hover { text-decoration: underline; }
-    .disclaimer {
-      border-top: 1px solid #374151;
-      padding-top: 1rem;
-      font-size: 0.8rem;
-      line-height: 1.5;
-    }
-
-    /* Modal for Privacy/Terms */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .modal-content {
-      background: #fff;
-      max-width: 680px;
-      width: 100%;
-      max-height: 82vh;
-      overflow-y: auto;
-      padding: 1.5rem;
-      border-radius: var(--radius);
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-
-    @media (max-width: 860px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className="js";</script>
+<title>Luumiya Finance: Portfolio, Stock, SIP & EMI Tools for India</title>
+<meta name="description" content="Free Indian investing tools: portfolio risk analyzer, stock valuation, step-up SIP and EMI calculators, currency rates, market news and money guides.">
+<meta name="author" content="Parveen Kumar">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://finance.luumiya.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luumiya Finance">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Luumiya Finance: Portfolio, Stock, SIP & EMI Tools for India">
+<meta property="og:description" content="Free Indian investing tools: portfolio risk analyzer, stock valuation, step-up SIP and EMI calculators, currency rates, market news and money guides.">
+<meta property="og:url" content="https://finance.luumiya.com/">
+<meta property="og:image" content="https://finance.luumiya.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Luumiya Finance: Portfolio, Stock, SIP & EMI Tools for India", "url": "https://finance.luumiya.com/", "description": "Free Indian investing tools: portfolio risk analyzer, stock valuation, step-up SIP and EMI calculators, currency rates, market news and money guides.", "inLanguage": "en-IN", "dateModified": "2026-11-30", "isPartOf": {"@type": "WebSite", "name": "Luumiya Finance", "url": "https://finance.luumiya.com/"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "Luumiya Finance", "url": "https://finance.luumiya.com/", "logo": "https://finance.luumiya.com/favicon.svg", "email": "vaniparveenhindi@gmail.com", "founder": {"@type": "Person", "name": "Parveen Kumar"}}]</script>
 </head>
 <body>
-
-  <!-- Header -->
-  <header>
-    <div class="nav-container">
-      <a href="/" class="brand">Luumiya<span>Finance</span></a>
-      <nav>
-        <a href="#markets">Markets</a>
-        <a href="#news">Auto News</a>
-        <a href="#calculators">Calculators</a>
-        <a href="#guides">Investor Guides</a>
-        <a href="#about" onclick="openModal('aboutModal')">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Automated Live Market Ticker Tape (TradingView Widget) -->
-  <div class="ticker-wrap">
-    <div class="tradingview-widget-container">
-      <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-      {
-        "symbols": [
-          { "proName": "BSE:SENSEX", "title": "SENSEX" },
-          { "proName": "NSE:NIFTY", "title": "NIFTY 50" },
-          { "proName": "NSE:BANK
+<a class="skip" href="#main">Skip to content</a>
+<div class="ticker" aria-label="Currency and benchmark rates"><div class="ticker-track" id="ticker"><span>Reference rates load with JavaScript enabled.</span></div></div>
+<header class="site-header">
+<div class="container nav-row">
+<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34"><span>Luumiya <span>Finance</span></span></a>
+<button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="portfolio-analyzer.html">Portfolio</a></li><li><a href="stock-analyzer.html">Stocks</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div>
+</header>
+<main id="main">
+<section class="hero"><div class="container"><span class="eyebrow">For Indian investors and learners</span><h1>See your money clearly before you invest it</h1><p>Check portfolio concentration, test a stock's valuation, plan your SIP and EMI, and follow the news that moves Indian markets. Free, with no sign-up.</p><div class="btn-row"><a class="btn" href="#portfolio">Analyze my portfolio</a><a class="btn ghost" href="#calculators">Open calculators</a></div></div></section><section class="section" id="portfolio"><div class="container"><h2>Portfolio Risk &amp; Sector Rebalancer</h2><p class="lead">Add holdings or load the sample to see sector exposure, a risk score and a rupee-level rebalancing plan. <a href="portfolio-analyzer.html">Read the method</a>.</p><div class="grid tool-grid">
+<div class="card">
+<h3>Your holdings</h3>
+<form id="pf-form" class="form-grid" novalidate>
+<label class="full">Stock or fund name<input id="pf-name" maxlength="60" autocomplete="off"></label>
+<label>Type<select id="pf-type"><option>Stock</option><option>Mutual Fund</option></select></label>
+<label>Sector<select id="pf-sector"></select></label>
+<label class="full">Invested amount (₹)<input id="pf-amount" type="number" min="1" step="any" inputmode="decimal"></label>
+<div class="full btn-row"><button class="btn" type="submit">Add holding</button><button class="btn ghost" type="button" id="pf-sample">Load Sample Indian Portfolio</button><button class="btn ghost" type="button" id="pf-clear">Clear all</button></div>
+</form>
+<p class="error" id="pf-error" role="alert"></p>
+<div class="table-wrap"><table><thead><tr><th>Holding</th><th>Sector</th><th>Amount</th><th>Weight</th><th><span aria-hidden="true">Action</span></th></tr></thead><tbody id="pf-rows"></tbody></table></div>
+<p><small>Holdings are saved only in this browser. Tag a diversified mutual fund as "Other" so it is not treated as a single-sector bet.</small></p>
+</div>
+<div class="card" id="pf-result" aria-live="polite"><p class="empty">Enable JavaScript to use the analyzer.</p></div>
+</div></div></section><section class="section alt" id="stocks"><div class="container"><h2>Stock Fundamental &amp; Valuation Analyzer</h2><p class="lead">Turn a few published figures into P/E, P/B, PEG and a health score. <a href="stock-analyzer.html">How the score works</a>.</p><div class="grid tool-grid">
+<div class="card">
+<h3>Company metrics</h3>
+<div class="btn-row" style="margin:0 0 14px"><button type="button" class="btn ghost" data-preset="it">Load Example (Large-Cap IT)</button><button type="button" class="btn ghost" data-preset="bank">Load Example (Banking)</button></div>
+<form id="st-form" class="form-grid" novalidate>
+<label class="full">Company name<input id="st-name" maxlength="60"></label>
+<label>Current market price (₹)<input id="st-price" type="number" inputmode="decimal" step="any"></label><label>EPS (₹)<input id="st-eps" type="number" inputmode="decimal" step="any"></label><label>Book value per share (₹)<input id="st-bv" type="number" inputmode="decimal" step="any"></label><label>ROE (%)<input id="st-roe" type="number" inputmode="decimal" step="any"></label><label>Debt-to-equity ratio<input id="st-de" type="number" inputmode="decimal" step="any"></label><label>5-year profit growth (% a year)<input id="st-growth" type="number" inputmode="decimal" step="any"></label><label>Sector average P/E<input id="st-sectorPe" type="number" inputmode="decimal" step="any"></label>
+<label class="full"><input type="checkbox" id="st-financial">Bank or NBFC (borrowing is its business, so debt is scored neutrally)</label>
+<div class="full btn-row"><button class="btn" type="submit">Analyze stock</button><button class="btn ghost" type="reset">Reset</button></div>
+</form>
+<p class="error" id="st-error" role="alert"></p>
+<p><small>Example companies and figures are illustrative, not real market data.</small></p>
+</div>
+<div class="card" id="st-result" aria-live="polite"><p class="empty">Enter the metrics or load an example to see the analysis.</p></div>
+</div></div></section><section class="section" id="calculators"><div class="container"><h2>Wealth Calculators</h2><p class="lead">Results update as you type.</p><div class="grid cols-2">
+<div class="card"><h3>Step-Up SIP Calculator</h3><form id="sip-form" class="form-grid" novalidate><label>Monthly SIP (₹)<input id="sip-amount" type="number" inputmode="decimal" step="any" value="10000"></label><label>Expected return (% a year)<input id="sip-rate" type="number" inputmode="decimal" step="any" value="12"></label><label>Tenure (years)<input id="sip-years" type="number" inputmode="decimal" step="any" value="15"></label><label>Annual step-up (%)<input id="sip-step" type="number" inputmode="decimal" step="any" value="10"></label></form><div id="sip-result" aria-live="polite" style="margin-top:16px"></div></div>
+<div class="card"><h3>Loan EMI Calculator</h3><form id="emi-form" class="form-grid" novalidate><label>Loan principal (₹)<input id="emi-amount" type="number" inputmode="decimal" step="any" value="3000000"></label><label>Interest rate (% a year)<input id="emi-rate" type="number" inputmode="decimal" step="any" value="8.5"></label><label class="full">Tenure (years)<input id="emi-years" type="number" step="any" value="20"></label></form><div id="emi-result" aria-live="polite" style="margin-top:16px"></div></div>
+</div></div></section><section class="section alt" id="news"><div class="container"><h2>Market &amp; Geopolitical News</h2><p class="lead">Headlines from third-party publishers, loaded when you open the page.</p>
+<div class="tabs" role="tablist" aria-label="News categories"><button class="tab" role="tab" type="button" data-feed="markets" aria-selected="true">Indian Markets &amp; Economy</button><button class="tab" role="tab" type="button" data-feed="personal" aria-selected="false">Personal Finance &amp; Tax</button><button class="tab" role="tab" type="button" data-feed="global" aria-selected="false">Global &amp; Geopolitical Impact</button></div>
+<p id="news-status" aria-live="polite"><small>News loads with JavaScript enabled.</small></p><div class="grid cols-3" id="news-list"></div></div></section><section class="section"><div class="container"><h2>Featured Guides</h2><p class="lead">Original explainers written for Indian households.</p><div class="grid cols-3"><a class="card" href="guides.html#asset-allocation"><h3>Asset allocation</h3><p>How to split money between equity, debt and gold.</p></a><a class="card" href="guides.html#index-vs-active"><h3>Index vs active funds</h3><p>Costs, tracking error and what to compare.</p></a><a class="card" href="guides.html#capital-gains-tax"><h3>LTCG and STCG rules 2026</h3><p>Holding periods, rates and a worked example.</p></a><a class="card" href="guides.html#emergency-fund"><h3>Emergency fund planning</h3><p>How much to keep, and where.</p></a><a class="card" href="guides.html#geopolitics"><h3>Geopolitics and markets</h3><p>Oil, the US Fed, tariffs and the rupee.</p></a><a class="card" href="guides.html#sip-step-up"><h3>SIPs and step-up investing</h3><p>Why the yearly increase matters.</p></a></div></div></section><section class="section alt"><div class="container"><h2>Common questions</h2>
+<details><summary>Is Luumiya Finance free?</summary><p>Yes. The tools and guides are free and need no account.</p></details>
+<details><summary>Do you give stock tips?</summary><p>No. Luumiya Finance is not SEBI-registered and does not recommend any security.</p></details>
+<details><summary>Where is my portfolio stored?</summary><p>In your own browser. The holdings you type are not sent to us.</p></details></div></section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div><h2>Luumiya Finance</h2><p>Free calculators and plain-English education for Indian investors. Founded by Parveen Kumar.</p><p><a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a></p></div>
+<nav aria-label="Tools and guides"><h2>Tools &amp; Guides</h2><ul><li><a href="portfolio-analyzer.html">Portfolio Analyzer</a></li><li><a href="stock-analyzer.html">Stock Analyzer</a></li><li><a href="index.html#calculators">SIP &amp; EMI Calculators</a></li><li><a href="guides.html">Money Guides</a></li></ul></nav>
+<nav aria-label="Company and legal"><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></nav>
+</div>
+<p class="legal">Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. All content and tool outputs are for education only and are not recommendations to buy, sell or hold any security. Investments are subject to market risks.<br>&copy; 2026 Luumiya Finance.</p>
+</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
