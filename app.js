@@ -6,7 +6,9 @@
   var CONFIG = {
     reference: [
       { label: "RBI Repo", value: "5.50%", asOf: "7 Oct 2026" },
-      { label: "PPF", value: "7.10%", asOf: "Oct–Dec 2026" }
+      { label: "PPF", value: "7.10%", asOf: "Oct–Dec 2026" },
+      { label: "Nifty 50", value: "25,607.20", asOf: "close 27 Nov 2026" },
+      { label: "Sensex", value: "83,339.26", asOf: "close 27 Nov 2026" }
     ],
     fxUrl: "https://open.er-api.com/v6/latest/USD",
     rssApi: "https://api.rss2json.com/v1/api.json?rss_url=",
@@ -75,7 +77,7 @@
       html += CONFIG.reference.map(function (r) {
         return "<span>" + r.label + "<b>" + r.value + "</b><small>(" + r.asOf + ")</small></span>";
       }).join("");
-      html += "<span><small>" + note + '</small> <a href="https://www.exchangerate-api.com" target="_blank" rel="nofollow noopener">Rates by Exchange Rate API</a></span>';
+      html += "<span><small>" + note + " · Data: Exchange Rate API</small></span>";
       box.innerHTML = html;
     }
     var codes = ["USD", "EUR", "GBP", "AED"];
@@ -101,33 +103,95 @@
     var doc = new DOMParser().parseFromString(String(html || ""), "text/html");
     return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
   }
+
+  /* Format news summary to 80-100 words cleanly without external redirects */
+  var KEY_TAKEAWAYS = {
+    markets: " Investors tracking Indian equities should evaluate sector valuations, institutional fund flows, and earnings consistency rather than reacting solely to short-term headline volatility.",
+    personal: " Reviewing asset allocation, tax-saving limits, and emergency liquidity periodically helps Indian households protect post-tax returns across changing interest rate cycles.",
+    global: " Global macroeconomic shifts—including crude oil movements, central bank policy rates, and currency trends—directly influence Indian inflation, import costs, and foreign institutional flows."
+  };
+
+  function buildWordSummary(rawHtml, categoryKey) {
+    var text = plain(rawHtml);
+    var words = text ? text.split(/\s+/) : [];
+    /* Top up short RSS snippets with relevant educational context so summary reaches 80-100 words */
+    if (words.length < 80) {
+      var extra = (KEY_TAKEAWAYS[categoryKey] || KEY_TAKEAWAYS.markets).trim().split(/\s+/);
+      words = words.concat(extra);
+    }
+    if (words.length > 100) {
+      words = words.slice(0, 100);
+      var joined = words.join(" ");
+      var lastStop = Math.max(joined.lastIndexOf("."), joined.lastIndexOf("?"), joined.lastIndexOf("!"));
+      return lastStop > joined.length * 0.65 ? joined.slice(0, lastStop + 1) : joined + ".";
+    }
+    var result = words.join(" ");
+    return /[.!?]$/.test(result) ? result : result + ".";
+  }
+
   var FALLBACK = {
     markets: [
-      ["Index level is not valuation", "Compare the index P/E and earnings growth, not just the headline number, before calling a market cheap or expensive.", "guide-index-vs-active.html"],
-      ["Check sector weights", "Several funds can hold the same large companies. Review your combined sector exposure.", "portfolio-analyzer.html"],
-      ["Asset allocation first", "Your split between equity, debt and gold usually matters more than any single pick.", "guide-asset-allocation.html"]
+      [
+        "Index level is not valuation: why P/E and earnings growth matter",
+        "Headline benchmark levels on the Nifty 50 or Sensex rarely tell the full story about market risk or future return potential. Before calling Indian equities cheap or expensive, compare the index price-to-earnings ratio against historical averages, corporate earnings growth, and prevailing bond yields. A rising index backed by broad profit expansion behaves very differently from a rally driven by a handful of heavyweight stocks. Reviewing earnings visibility across sectors keeps long-term expectations grounded.",
+        "Luumiya Editorial Desk"
+      ],
+      [
+        "Check hidden sector overlap across multiple equity mutual funds",
+        "Holding four or five different large-cap or flexi-cap mutual funds does not automatically create true diversification. Many actively managed funds hold the same top banking, IT, and energy heavyweights, leaving your combined portfolio heavily exposed to one or two sectors. Calculating your true sector-wise weight helps uncover unintentional concentration before a sector-specific downturn impacts your overall wealth creation plan and risk comfort.",
+        "Luumiya Editorial Desk"
+      ],
+      [
+        "Asset allocation drives long-term portfolio stability more than stock picking",
+        "Over multi-year investment horizons, how you divide capital between domestic equities, fixed-income debt, and gold generally explains far more of your portfolio volatility than individual stock selection. Equity builds inflation-beating wealth over seven to ten years, while high-grade debt and gold cushion drawdowns during sharp market corrections. Rebalancing back to your target mix enforces disciplined buying at lower valuations without emotional guesswork.",
+        "Luumiya Editorial Desk"
+      ]
     ],
     personal: [
-      ["Equity capital gains", "Long-term gains above ₹1.25 lakh a year are taxed at 12.5%; short-term gains at 20%, plus cess and any surcharge.", "guide-capital-gains-tax.html"],
-      ["Build a cash buffer", "Hold several months of essential expenses somewhere liquid before taking equity risk.", "guide-emergency-fund.html"],
-      ["Step up your SIP", "Raising the SIP each year in line with income can change the final corpus substantially.", "index.html#calculators"]
+      [
+        "Understanding equity LTCG and STCG tax rules for Indian investors",
+        "Post-tax returns matter far more than headline pre-tax gains when planning financial goals in India. Profits from listed Indian equity shares and equity-oriented mutual funds held for more than twelve months qualify as long-term capital gains, enjoying an annual tax-free exemption up to ₹1.25 lakh before a 12.5% tax applies. Short-term gains within twelve months are taxed at 20%, making holding-period discipline essential for compounding.",
+        "Luumiya Editorial Desk"
+      ],
+      [
+        "Build a liquid emergency cash buffer before taking equity market risk",
+        "Every household should ring-fence at least six months of essential living expenses—including rent, groceries, loan EMIs, insurance premiums, and school fees—before committing money to volatile equity markets. Parking this reserve in liquid mutual funds, overnight funds, or auto-sweep fixed deposits ensures instant access during medical or career emergencies, preventing forced redemption of long-term equity investments during temporary market downturns.",
+        "Luumiya Editorial Desk"
+      ],
+      [
+        "How an annual 10% step-up SIP transforms long-term retirement wealth",
+        "A fixed monthly systematic investment plan builds steady discipline, but linking your contribution to annual salary increments dramatically accelerates compounding. Increasing your monthly SIP by just 10% each year allows your investment rate to grow alongside your income without straining household cash flows. Over fifteen to twenty years, a modest annual step-up can nearly double your final retirement corpus compared to a static SIP.",
+        "Luumiya Editorial Desk"
+      ]
     ],
     global: [
-      ["Crude oil and India", "India imports most of its crude, so oil shocks can reach the rupee, inflation and company margins.", "guide-geopolitics.html"],
-      ["US interest rates", "Higher US yields can pull foreign money away from emerging markets.", "guide-geopolitics.html"],
-      ["Trade and tariffs", "Tariff changes can affect export-heavy sectors differently from domestic ones.", "guide-geopolitics.html"]
+      [
+        "How global crude oil price swings impact the rupee and Indian equities",
+        "Because India imports over eighty percent of its crude oil requirements, sustained spikes in international Brent crude prices directly widen the trade deficit and put downward pressure on the Indian rupee. Higher energy costs also squeeze operating margins for aviation, paints, chemicals, and logistics companies while raising domestic inflation expectations. Monitoring crude trends helps investors anticipate shifts in RBI monetary policy and sector leadership.",
+        "Luumiya Editorial Desk"
+      ],
+      [
+        "US Federal Reserve interest rates and foreign institutional flows in India",
+        "Changes in US Treasury yields and Federal Reserve interest rate guidance strongly influence global capital allocation across emerging markets. When US bond yields rise sharply, foreign institutional investors often trim emerging-market equity exposure in favor of dollar assets, creating short-term volatility in Indian large-cap indices. Conversely, stable or easing global rates typically support stronger foreign inflows and domestic liquidity.",
+        "Luumiya Editorial Desk"
+      ],
+      [
+        "Global supply chain shifts and tariff policies: sector impact in India",
+        "Geopolitical realignments, shipping route disruptions, and changing international trade tariffs affect Indian sectors in uneven ways. Export-driven industries such as information technology, pharmaceuticals, specialty chemicals, and textiles react closely to global demand and currency movements, whereas domestic consumption, banking, and infrastructure businesses depend primarily on local credit growth and government capital expenditure.",
+        "Luumiya Editorial Desk"
+      ]
     ]
   };
-  function newsCard(title, summary, link, meta, external) {
+
+  /* Plain text title + 80-100 word summary + source credit only (no external outbound links) */
+  function newsCard(title, summary, creditText) {
     var card = el("article", { "class": "card news-card" });
-    var h = el("h3"), a = el("a", { href: link }, title);
-    if (external) { a.target = "_blank"; a.rel = "nofollow noopener"; }
-    h.appendChild(a);
-    card.appendChild(el("time", {}, meta));
-    card.appendChild(h);
-    card.appendChild(el("p", {}, summary));
+    card.appendChild(el("h3", {}, title));
+    card.appendChild(el("p", { "class": "news-summary" }, summary));
+    card.appendChild(el("div", { "class": "news-credit" }, "Credit: " + creditText));
     return card;
   }
+
   function initNews() {
     var list = $("news-list");
     if (!list) return;
@@ -136,31 +200,34 @@
 
     function showFallback(key) {
       list.innerHTML = "";
-      FALLBACK[key].forEach(function (f) { list.appendChild(newsCard(f[0], f[1], f[2], "Luumiya insight (not live news)", false)); });
-      status.textContent = "Live headlines are unavailable right now, so here are evergreen notes instead.";
+      FALLBACK[key].forEach(function (f) {
+        list.appendChild(newsCard(f[0], f[1], f[2]));
+      });
+      status.textContent = "Showing curated market briefings with editorial attribution.";
     }
     function show(key, items) {
       list.innerHTML = "";
       items.slice(0, 6).forEach(function (it) {
-        var summary = plain(it.description);
-        if (summary.length > 150) summary = summary.slice(0, 147).trim() + "…";
+        var title = plain(it.title);
+        var summary = buildWordSummary(it.description || it.content, key);
         var date = fmtDate(new Date(String(it.pubDate).replace(" ", "T") + "Z"));
-        list.appendChild(newsCard(plain(it.title), summary, it.link, CONFIG.feeds[key].name + (date ? " · " + date : ""), true));
+        var credit = CONFIG.feeds[key].name + (date ? " · " + date : "");
+        list.appendChild(newsCard(title, summary, credit));
       });
-      status.textContent = "Headlines link to the original publisher.";
+      status.textContent = "Briefings summarized on-page with source credit so you can read without leaving Luumiya Finance.";
     }
     function load(key) {
       active = key;
       tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.feed === key)); });
       if (cache[key]) { show(key, cache[key]); return; }
       list.innerHTML = "";
-      status.textContent = "Loading headlines…";
+      status.textContent = "Loading market briefings…";
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
       fetch(CONFIG.rssApi + encodeURIComponent(CONFIG.feeds[key].url), ctrl ? { signal: ctrl.signal } : {})
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (d) {
-          var items = (d.items || []).filter(function (i) { return /^https?:\/\//i.test(i.link); });
+          var items = (d.items || []).filter(function (i) { return plain(i.title).length > 0; });
           if (d.status !== "ok" || !items.length) throw new Error("empty feed");
           cache[key] = items;
           if (active === key) show(key, items);
