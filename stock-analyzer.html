@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className="js";</script>
+<script>document.documentElement.className="js";try{if(localStorage.getItem("lf-theme")==="dark"||(!localStorage.getItem("lf-theme")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Indian Stock Fundamental & Valuation Analyzer | Luumiya</title>
 <meta name="description" content="Calculate P/E, P/B, PEG and a 100-point financial health score for Indian stocks, with debt, ROE and valuation checks explained in plain English.">
 <meta name="author" content="Parveen Kumar">
@@ -28,8 +30,9 @@
 <header class="site-header">
 <div class="container nav-row">
 <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34"><span>Luumiya <span>Finance</span></span></a>
+<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off"><div id="search-results"></div></div><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">◐</button></div>
 <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="portfolio-analyzer.html">Portfolio</a></li><li><a href="stock-analyzer.html" aria-current="page">Stocks</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="markets.html">Markets</a></li><li><a href="mutual-funds.html">Mutual Funds</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="portfolio-analyzer.html">Portfolio</a></li><li><a href="stock-analyzer.html" aria-current="page">Stocks</a></li><li><a href="guides.html">Guides</a></li><li><a href="about.html">About</a></li></ul></nav>
 </div>
 </header>
 <main id="main">
@@ -66,12 +69,14 @@
 <div class="container">
 <div class="footer-grid">
 <div><h2>Luumiya Finance</h2><p>Free calculators and plain-English education for Indian investors. Founded by Parveen Kumar.</p><p><a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a></p></div>
-<nav aria-label="Tools and guides"><h2>Tools &amp; Guides</h2><ul><li><a href="portfolio-analyzer.html">Portfolio Analyzer</a></li><li><a href="stock-analyzer.html">Stock Analyzer</a></li><li><a href="index.html#calculators">SIP &amp; EMI Calculators</a></li><li><a href="guides.html">Money Guides</a></li></ul></nav>
-<nav aria-label="Company and legal"><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></nav>
+<nav aria-label="Tools and guides"><h2>Tools &amp; Guides</h2><ul><li><a href="portfolio-analyzer.html">Portfolio Analyzer</a></li><li><a href="stock-analyzer.html">Stock Analyzer</a></li><li><a href="index.html#calculators">SIP &amp; EMI Calculators</a></li><li><a href="markets.html">Markets</a></li><li><a href="mutual-funds.html">Mutual Funds</a></li><li><a href="guides.html">Money Guides</a></li><li><a href="glossary.html">Glossary</a></li></ul></nav>
+<nav aria-label="Company and legal"><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
 </div>
 <p class="legal">Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. All content and tool outputs are for education only and are not recommendations to buy, sell or hold any security. Investments are subject to market risks.<br>&copy; 2026 Luumiya Finance.</p>
 </div>
 </footer>
+<script src="search-index.js" defer></script>
 <script src="app.js" defer></script>
+<script src="features.js" defer></script>
 </body>
 </html>
