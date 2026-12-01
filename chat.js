@@ -2,7 +2,7 @@
    NEVER put an API key in this file or anywhere in the website. */
 (function () {
   "use strict";
-  var CHAT_ENDPOINT = window.LF_CHAT_ENDPOINT || "";
+  var CHAT_ENDPOINT = window.LF_CHAT_ENDPOINT || "https://luumiya-finance-chat.parvsk76.workers.dev";
   var history = [], busy = false;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   var name = CHAT_ENDPOINT ? "Luumiya AI" : "Luumiya Help";
