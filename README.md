@@ -14,7 +14,17 @@
   - The repository must be public. If you rename it, change `REMOTE` in `features.js`.
 
 ## Maintain
-- RBI repo and PPF: `CONFIG.reference` in `app.js`. Key Dates: `index.html`. Tax rules: `calculators.html` text, `features.js` slabs and guide pages.
+- News: official PIB headlines (credit shown, no outbound links). Feed URL is `CONFIG.feed` in `app.js`.
+- Key Dates: `index.html`. Tax rules: `calculators.html` text, `features.js` slabs and guide pages.
+
+## AI chatbot (Gemini, free)
+The chat button works immediately as a site-answer search. To switch on Gemini:
+1. DELETE any API key that was ever shared or screenshotted, then create a new one in Google AI Studio.
+2. Sign in to Cloudflare (free) > Workers & Pages > Create Worker. Paste `worker/gemini-proxy.js` and deploy.
+3. Worker > Settings > Variables and Secrets: add SECRET `GEMINI_API_KEY`. Optional variable `GEMINI_MODEL` (default `gemini-3.1-flash-lite`; check it still has a free tier).
+4. In `chat.js`, put the Worker URL between the empty quotes on the `CHAT_ENDPOINT` line. The URL is not secret; the key is.
+Never commit the key to GitHub. Free-tier data may be used by Google; the relay blocks EEA, UK and Switzerland, and the chat asks users to confirm they are 18+.
+The origin check stops other websites using your relay from a browser, not scripts that fake headers, so keep billing off or set a budget.
 
 ## AdSense
 - Put your publisher ID in `ads.txt`; add the AdSense script to each page `<head>`.

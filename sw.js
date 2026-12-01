@@ -1,5 +1,5 @@
 /* Network first, so visitors see fresh pages; cache is only the offline fallback. */
-var CACHE = "lf-v2", CORE = ["/index.html", "/style.css", "/app.js", "/features.js", "/search-index.js", "/offline.html", "/favicon.svg"];
+var CACHE = "lf-v3", CORE = ["/index.html", "/style.css", "/app.js", "/features.js", "/search-index.js", "/chat.js", "/offline.html", "/favicon.svg"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
