@@ -3,6 +3,7 @@
   "use strict";
 
   var CONFIG = {
+    newsJson: "data/news.json",
     rssApi: "https://api.rss2json.com/v1/api.json?rss_url=",
     /* Official government feed. PIB permits reproduction with credit. */
     feed: "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
@@ -85,9 +86,9 @@
     ]
   };
   var TOPICS = {
-    markets: /financ|econom|rbi|reserve bank|sebi|gdp|inflation|price index|bank|invest|market|fiscal|industr|msme|disinvest/i,
-    personal: /tax|gst|saving|pension|epf|provident|insurance|loan|upi|digital payment|income/i,
-    global: /trade|export|import|tariff|global|bilateral|g20|brics|oil|petroleum|foreign|wto|fta/i
+    markets: /financ|econom|rbi|reserve bank|sebi|gdp|inflation|price index|bank|invest|market|fiscal|industr|msme|disinvest|equity|nifty|sensex/i,
+    personal: /tax|gst|saving|pension|epf|provident|insurance|loan|upi|digital payment|income|mutual fund|ppf|nps/i,
+    global: /trade|export|import|tariff|global|bilateral|g20|brics|oil|petroleum|foreign|wto|fta|rupee|dollar|fed/i
   };
   function newsCard(title, summary, meta, guide, guideText) {
     var card = el("article", { "class": "card news-card" });
@@ -98,41 +99,102 @@
     return card;
   }
   var RELATED = { markets: "guide-geopolitics.html", personal: "guide-new-tax-regime.html", global: "guide-geopolitics.html" };
+
+  function mapTabToJsonCategory(key) {
+    if (key === "personal") return "Tax & Savings";
+    if (key === "global") return "Trade & Global";
+    return "Economy & Markets";
+  }
+
   function initNews() {
     var list = $("news-list");
     if (!list) return;
     var status = $("news-status"), tabs = Array.prototype.slice.call(document.querySelectorAll("[data-feed]"));
-    var items = null, active = "markets";
+    var jsonData = null, rssItems = null, active = "markets";
+
     function showFallback(key, why) {
       list.innerHTML = "";
-      FALLBACK[key].forEach(function (f) { list.appendChild(newsCard(f[0], f[1], "Luumiya explainer (not live news)", f[2], "Read more on this site")); });
-      status.textContent = why;
+      FALLBACK[key].forEach(function (f) {
+        list.appendChild(newsCard(f[0], f[1], "Luumiya explainer (not live news)", f[2], "Read more on this site"));
+      });
+      if (status) status.textContent = why;
     }
-    function show(key) {
-      var hits = items.filter(function (i) { return TOPICS[key].test(plain(i.title)); }).slice(0, 6);
-      if (!hits.length) { showFallback(key, "No matching official release in the latest feed. Here are our explainers instead."); return; }
+
+    function showFromJson(key) {
+      var all = (jsonData && Array.isArray(jsonData.items)) ? jsonData.items : [];
+      if (!all.length) return false;
+      var targetCat = mapTabToJsonCategory(key);
+      var matches = all.filter(function (it) { return it.category === targetCat; });
+      /* Show up to 10 items: matching category first, then remaining items from latest 10 */
+      var ordered = matches.concat(all.filter(function (it) { return it.category !== targetCat; })).slice(0, 10);
+      list.innerHTML = "";
+      ordered.forEach(function (it) {
+        var src = it.source ? "Source: " + it.source : "Source credit included";
+        var when = it.publishedAt || jsonData.updatedAt || "";
+        var meta = src + (when ? " · " + when : "");
+        list.appendChild(newsCard(it.title, it.summary, meta, RELATED[key], "Understand the topic"));
+      });
+      if (status) {
+        status.textContent = "Showing latest " + ordered.length + " updates" + (jsonData.updatedAt ? " (Updated " + jsonData.updatedAt + ")" : "") + " with source credit.";
+      }
+      return true;
+    }
+
+    function showFromRss(key) {
+      var hits = rssItems.filter(function (i) { return TOPICS[key].test(plain(i.title)); }).slice(0, 10);
+      if (!hits.length) {
+        showFallback(key, "No matching official release in the latest feed. Here are our explainers instead.");
+        return;
+      }
       list.innerHTML = "";
       hits.forEach(function (it) {
         var date = fmtDate(new Date(String(it.pubDate || "").replace(" ", "T") + "Z"));
         list.appendChild(newsCard(plain(it.title), "", "Source: Press Information Bureau (PIB), Government of India" + (date ? " · " + date : ""), RELATED[key], "Understand the topic"));
       });
-      status.textContent = "Official headlines reproduced with credit to PIB. Search the headline on the PIB website for the full release.";
+      if (status) {
+        status.textContent = "Official headlines reproduced with credit to PIB. Search the headline on the PIB website for the full release.";
+      }
     }
+
+    function renderActive() {
+      if (jsonData && showFromJson(active)) return;
+      if (rssItems) { showFromRss(active); return; }
+      showFallback(active, "Latest updates are unavailable right now. Here are our explainers instead.");
+    }
+
     function open(key) {
       active = key;
       tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.feed === key)); });
-      if (items) show(key);
+      renderActive();
     }
-    tabs.forEach(function (t) { t.addEventListener("click", function () { open(t.dataset.feed); }); });
-    status.textContent = "Loading official releases…";
+
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { open(t.dataset.feed); });
+    });
+
+    if (status) status.textContent = "Loading latest updates…";
+
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
-    fetch(CONFIG.rssApi + encodeURIComponent(CONFIG.feed), ctrl ? { signal: ctrl.signal } : {})
+
+    fetch(CONFIG.newsJson + "?v=" + Date.now(), ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) { if (d.status !== "ok" || !d.items || !d.items.length) throw 0; items = d.items; show(active); })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.items) || !d.items.length) throw 0;
+        jsonData = d;
+        showFromJson(active);
+      })
       .catch(function () {
-        showFallback(active, "Official releases are unavailable right now. Here are our explainers instead.");
-        tabs.forEach(function (t) { t.addEventListener("click", function () { showFallback(t.dataset.feed, "Official releases are unavailable right now."); }); });
+        return fetch(CONFIG.rssApi + encodeURIComponent(CONFIG.feed), ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (d) {
+            if (d.status !== "ok" || !d.items || !d.items.length) throw 0;
+            rssItems = d.items;
+            showFromRss(active);
+          })
+          .catch(function () {
+            showFallback(active, "Latest updates are unavailable right now. Here are our explainers instead.");
+          });
       })
       .then(function () { clearTimeout(timer); });
   }
