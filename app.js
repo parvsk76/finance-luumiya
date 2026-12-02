@@ -112,6 +112,9 @@
     var status = $("news-status"), tabs = Array.prototype.slice.call(document.querySelectorAll("[data-feed]"));
     var jsonData = null, rssItems = null, active = "markets";
 
+    list.setAttribute("role", "tabpanel");
+    if (status) list.setAttribute("aria-describedby", "news-status");
+
     function showFallback(key, why) {
       list.innerHTML = "";
       FALLBACK[key].forEach(function (f) {
@@ -164,11 +167,18 @@
 
     function open(key) {
       active = key;
-      tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.feed === key)); });
+      tabs.forEach(function (t) {
+        var selected = t.dataset.feed === key;
+        t.setAttribute("aria-selected", String(selected));
+        if (selected && t.id) list.setAttribute("aria-labelledby", t.id);
+      });
       renderActive();
     }
 
-    tabs.forEach(function (t) {
+    tabs.forEach(function (t, idx) {
+      if (!t.id) t.id = "news-tab-" + idx;
+      t.setAttribute("aria-controls", "news-list");
+      if (t.dataset.feed === active && t.id) list.setAttribute("aria-labelledby", t.id);
       t.addEventListener("click", function () { open(t.dataset.feed); });
     });
 
