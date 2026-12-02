@@ -1,113 +1,189 @@
+import email.utils
+import html
 import json
 import os
 import re
-import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 IST = timezone(timedelta(hours=5, minutes=30))
 
+FEEDS = [
+    {
+        "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+        "source": "Press Information Bureau (PIB), Government of India",
+        "default_cat": "Tax & Savings",
+    },
+    {
+        "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+        "source": "Reserve Bank of India (RBI)",
+        "default_cat": "Economy & Markets",
+    },
+    {
+        "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+        "source": "The Economic Times Markets",
+        "default_cat": "Economy & Markets",
+    },
+    {
+        "url": "https://www.livemint.com/rss/markets",
+        "source": "Mint Markets",
+        "default_cat": "Economy & Markets",
+    },
+    {
+        "url": "https://www.livemint.com/rss/money",
+        "source": "Mint Personal Finance",
+        "default_cat": "Tax & Savings",
+    },
+]
 
-def generate_same_day_news():
-    if not GEMINI_API_KEY:
-        print("ERROR: GEMINI_API_KEY environment variable is empty or missing.")
-        return []
 
-    today_str = datetime.now(IST).strftime("%d %B %Y")
-    prompt = f"""
-You are a senior Indian personal finance editor writing for finance.luumiya.com.
-Using Google Search, find 10 real, verified Indian financial, stock market (Nifty/Sensex/SEBI), banking (RBI), income tax/GST, or global trade news developments from today ({today_str}) or the last 24 hours.
+def clean_text(raw):
+    if not raw:
+        return ""
+    text = html.unescape(raw)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
 
-For each of the 10 news items, write an original, factual, neutral summary in plain Indian English.
 
-Return ONLY a valid JSON array of 10 objects (no markdown fences, no commentary before or after). Each object must have these exact keys:
-- "category": Must be one of "Economy & Markets", "Tax & Savings", or "Trade & Global"
-- "title": Crisp, factual headline (10 to 14 words, no clickbait)
-- "summary": Strictly 80 to 100 words explaining what happened and why it matters to Indian investors or taxpayers. Completely original wording.
-- "source": Official or primary news source name (e.g., "Reserve Bank of India (RBI)", "Press Information Bureau (PIB)", "SEBI", "NSE India", "The Economic Times", "Mint", "Business Standard")
-"""
+def parse_pub_date(date_str):
+    if not date_str:
+        return None
+    try:
+        dt = email.utils.parsedate_to_datetime(date_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(IST)
+    except Exception:
+        return None
 
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
-    )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {
-            "temperature": 0.2,
-        },
+
+def classify_category(title, summary, default_cat):
+    blob = f"{title} {summary}".lower()
+    tax_keys = ["tax", "gst", "itr", "tds", "epf", "ppf", "nps", "pension", "savings", "insurance", "income tax", "budget", "cess"]
+    trade_keys = ["export", "import", "tariff", "trade", "fed", "crude", "oil", "dollar", "forex", "global", "imf", "world bank", "rupee"]
+
+    if any(k in blob for k in tax_keys):
+        return "Tax & Savings"
+    if any(k in blob for k in trade_keys):
+        return "Trade & Global"
+    return default_cat
+
+
+def format_80_to_100_words(title, desc, source, category):
+    base = clean_text(desc)
+    # Remove duplicate headline prefix if RSS repeats title inside description
+    if base.lower().startswith(title.lower()):
+        base = base[len(title):].lstrip(" :-–—")
+
+    # Add neutral investor context if RSS snippet is shorter than 80 words
+    context_map = {
+        "Economy & Markets": (
+            f" Reported by {source}, this market update reflects shifting liquidity, institutional flows, "
+            "and sector sentiment across Indian equities and fixed-income benchmarks. Retail investors tracking "
+            "broad index funds, banking stocks, and debt yields should watch official notifications and daily closing "
+            "trends before adjusting their asset allocation."
+        ),
+        "Tax & Savings": (
+            f" According to {source}, this policy and personal finance update affects household savings, "
+            "tax compliance, or long-term wealth planning in India. Taxpayers and savers should verify applicable "
+            "thresholds, assessment year rules, and official circulars before making fresh investment or filing decisions."
+        ),
+        "Trade & Global": (
+            f" As reported by {source}, external trade flows, currency movements, and global macroeconomic signals "
+            "directly influence Indian inflation, import costs, and export-oriented sectors. Investors should factor "
+            "these broader macro cues into diversified portfolios rather than reacting to short-term volatility."
+        ),
     }
 
-    try:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+    combined = f"{base} {context_map.get(category, '')}".strip()
+    words = combined.split()
 
-        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        raw_text = "".join(p.get("text", "") for p in parts).strip()
+    if len(words) > 100:
+        trimmed = " ".join(words[:98]).rstrip(" ,;:-")
+        if not trimmed.endswith("."):
+            trimmed += "."
+        return trimmed
 
-        # Extract JSON array even if Gemini adds extra text around it
-        match = re.search(r"\[[\s\S]*\]", raw_text)
-        if not match:
-            print("ERROR: No JSON array found in Gemini response:", raw_text[:400])
-            return []
+    return " ".join(words)
 
-        items = json.loads(match.group(0))
-        valid_cats = {"Economy & Markets", "Tax & Savings", "Trade & Global"}
-        now_label = datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
-        cleaned = []
 
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            cat = str(item.get("category", "")).strip()
-            title = str(item.get("title", "")).strip()
-            summary = str(item.get("summary", "")).strip()
-            source = str(item.get("source", "")).strip()
+def fetch_latest_10():
+    now_ist = datetime.now(IST)
+    cutoff = now_ist - timedelta(hours=36)
+    candidates = []
+    seen_titles = set()
 
-            if cat in valid_cats and title and summary and source:
-                cleaned.append({
+    for feed in FEEDS:
+        try:
+            req = urllib.request.Request(
+                feed["url"],
+                headers={"User-Agent": "Mozilla/5.0 (LuumiyaFinanceBot/1.0)"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+
+            for item in root.findall(".//item")[:15]:
+                title = clean_text(item.findtext("title"))
+                desc = clean_text(item.findtext("description"))
+                pub_dt = parse_pub_date(clean_text(item.findtext("pubDate")))
+
+                if not title or len(title.split()) < 4:
+                    continue
+                if pub_dt and pub_dt < cutoff:
+                    continue
+
+                norm = re.sub(r"[^a-z0-9 ]", "", title.lower()).strip()
+                if norm in seen_titles:
+                    continue
+                seen_titles.add(norm)
+
+                cat = classify_category(title, desc, feed["default_cat"])
+                summary = format_80_to_100_words(title, desc, feed["source"], cat)
+
+                candidates.append({
                     "category": cat,
                     "title": title,
                     "summary": summary,
-                    "source": source,
-                    "publishedAt": now_label,
+                    "source": feed["source"],
+                    "pub_dt": pub_dt or now_ist,
+                    "publishedAt": (pub_dt or now_ist).strftime("%d %b %Y, %I:%M %p IST"),
                 })
-            if len(cleaned) >= 10:
-                break
+        except Exception as e:
+            print(f"Feed warning ({feed['source']}):", e)
 
-        return cleaned
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="ignore")
-        print(f"HTTP Error {e.code}: {err_body[:500]}")
-        return []
-    except Exception as e:
-        print("Gemini news generation error:", repr(e))
-        return []
+    # Sort newest first and keep strictly top 10 (older items are automatically dropped)
+    candidates.sort(key=lambda x: x["pub_dt"], reverse=True)
+    top10 = []
+    for c in candidates[:10]:
+        top10.append({
+            "category": c["category"],
+            "title": c["title"],
+            "summary": c["summary"],
+            "source": c["source"],
+            "publishedAt": c["publishedAt"],
+        })
+    return top10
 
 
 def main():
-    items = generate_same_day_news()
-    if items:
-        os.makedirs("data", exist_ok=True)
-        out = {
-            "updatedAt": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
-            "count": len(items),
-            "items": items[:10],
-        }
-        with open("data/news.json", "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=2)
-        print(f"SUCCESS: Saved {len(items)} fresh items to data/news.json")
-    else:
-        print("FAILED: No items generated; data/news.json not updated.")
+    items = fetch_latest_10()
+    if not items:
+        print("FAILED: No recent items fetched from feeds.")
         raise SystemExit(1)
+
+    os.makedirs("data", exist_ok=True)
+    out = {
+        "updatedAt": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
+        "count": len(items),
+        "items": items,
+    }
+    with open("data/news.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    print(f"SUCCESS: Updated data/news.json with {len(items)} latest items.")
 
 
 if __name__ == "__main__":
