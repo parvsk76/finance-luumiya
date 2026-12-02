@@ -45,22 +45,22 @@
   widgets();
 
   /* ---------- delayed Indian indices from data/market.json ---------- */
-  var REMOTE = "https://raw.githubusercontent.com/parvsk76/finance-luumiya/market-data/market.json";
   function indices() {
     var box = $("indices");
     if (!box) return;
-    function get(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-    get(REMOTE).catch(function () { return get("data/market.json"); }).then(function (d) {
-      var age = Date.now() - Date.parse(d.updated);
-      if (!d.indices || !d.indices.length || !(age < 5 * 864e5)) throw 0;
-      box.innerHTML = d.indices.map(function (i) {
-        var diff = i.price - i.prevClose, up = diff >= 0;
-        var time = new Date(i.time * 1000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-        return '<div class="card quote"><span>' + esc(i.name) + "</span><strong>" + i.price.toLocaleString("en-IN", { maximumFractionDigits: 2 }) +
-          '</strong><em class="' + (up ? "up" : "down") + '">' + (up ? "▲ +" : "▼ ") + diff.toFixed(2) + " (" + (diff / i.prevClose * 100).toFixed(2) + "%)</em><small>Delayed · as of " + time + " IST</small></div>";
-      }).join("");
-      box.hidden = false;
-    }).catch(function () { box.hidden = true; });
+    fetch("data/market.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        var age = Date.now() - Date.parse(d.updated);
+        if (!d.indices || !d.indices.length || !(age < 5 * 864e5)) throw 0;
+        box.innerHTML = d.indices.map(function (i) {
+          var diff = i.price - i.prevClose, up = diff >= 0;
+          var time = new Date(i.time * 1000).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+          return '<div class="card quote"><span>' + esc(i.name) + "</span><strong>" + i.price.toLocaleString("en-IN", { maximumFractionDigits: 2 }) +
+            '</strong><em class="' + (up ? "up" : "down") + '">' + (up ? "▲ +" : "▼ ") + diff.toFixed(2) + " (" + (diff / i.prevClose * 100).toFixed(2) + "%)</em><small>Delayed · as of " + time + " IST</small></div>";
+        }).join("");
+        box.hidden = false;
+      }).catch(function () { box.hidden = true; });
   }
   indices();
   if ($("indices")) setInterval(indices, 5 * 60 * 1000);
