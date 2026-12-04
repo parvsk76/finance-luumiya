@@ -20,35 +20,150 @@
 <meta property="og:url" content="https://finance.luumiya.com/markets.html">
 <meta property="og:image" content="https://finance.luumiya.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markets Today: Sensex, USD INR, Gold, Global Indices | Luumiya">
+<meta name="twitter:description" content="Sensex end-of-day chart and heatmap, rupee rates, global indices, commodities, economic calendar and market news.">
+<meta name="twitter:image" content="https://finance.luumiya.com/og-image.png">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Markets Today: Sensex, USD INR, Gold, Global Indices | Luumiya", "url": "https://finance.luumiya.com/markets.html", "description": "Sensex end-of-day chart and heatmap, rupee rates, global indices, commodities, economic calendar and market news.", "inLanguage": "en-IN", "dateModified": "2026-12-01", "isPartOf": {"@type": "WebSite", "name": "Luumiya Finance", "url": "https://finance.luumiya.com/"}}]</script>
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Markets Today: Sensex, USD INR, Gold, Global Indices | Luumiya",
+    "url": "https://finance.luumiya.com/markets.html",
+    "description": "Sensex end-of-day chart and heatmap, rupee rates, global indices, commodities, economic calendar and market news.",
+    "inLanguage": "en-IN",
+    "dateModified": "2026-12-04",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Luumiya Finance",
+      "url": "https://finance.luumiya.com/"
+    }
+  }
+]</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-row">
-<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34"><span>Luumiya <span>Finance</span></span></a>
-<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off"><div id="search-results"></div></div><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">◐</button></div>
+<a class="brand" href="index.html"><img src="favicon.svg" alt="Luumiya Finance logo" width="34" height="34"><span>Luumiya <span>Finance</span></span></a>
+<div class="header-tools">
+  <div class="search">
+    <input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off">
+    <div id="search-results"></div>
+  </div>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">◐</button>
+</div>
 <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
-<nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="markets.html" aria-current="page">Markets</a></li><li><a href="mutual-funds.html">Mutual Funds</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="portfolio-analyzer.html">Portfolio</a></li><li><a href="stock-analyzer.html">Stocks</a></li><li><a href="guides.html">Guides</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About</a></li></ul></nav>
+<nav class="site-nav" id="site-nav" aria-label="Main">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="markets.html" aria-current="page">Markets</a></li>
+    <li><a href="mutual-funds.html">Mutual Funds</a></li>
+    <li><a href="calculators.html">Calculators</a></li>
+    <li><a href="portfolio-analyzer.html">Portfolio</a></li>
+    <li><a href="stock-analyzer.html">Stocks</a></li>
+    <li><a href="guides.html">Guides</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
 </div>
 </header>
+
 <main id="main">
-<section class="hero small"><div class="container"><span class="eyebrow">Markets</span><h1>Markets Dashboard</h1><p>Indian and global market context in one place. Check the label on each panel for how fresh the data is.</p></div></section><section class="section"><div class="container"><p><span class="badge" id="session"></span></p><div class="grid cols-3" id="indices" hidden></div><h2>Sensex</h2><p class="lead">End-of-day data.</p><div class="card widget" data-tv="symbol-overview" data-config='{"symbols": [["Sensex", "BSE:SENSEX|12M"]], "width": "100%", "height": 420, "chartType": "area"}'></div></div></section><section class="section alt"><div class="container"><h2>Sensex Heatmap</h2><p class="lead">Size shows market value; colour shows the latest available change.</p><div class="card widget" data-tv="stock-heatmap" data-config='{"dataSource": "SENSEX", "exchanges": [], "grouping": "sector", "blockSize": "market_cap_basic", "blockColor": "change", "width": "100%", "height": 460, "hasTopBar": false}'></div></div></section><section class="section"><div class="container"><h2>Rupee, Global Indices and Commodities</h2><div class="card widget" data-tv="market-quotes" data-config='{"width": "100%", "height": 520, "symbolsGroups": [{"name": "Rupee", "symbols": [{"name": "FX_IDC:USDINR"}, {"name": "FX_IDC:EURINR"}, {"name": "FX_IDC:GBPINR"}, {"name": "FX_IDC:AEDINR"}]}, {"name": "Global indices", "symbols": [{"name": "FOREXCOM:SPXUSD", "displayName": "S&P 500"}, {"name": "FOREXCOM:NSXUSD", "displayName": "Nasdaq 100"}, {"name": "FOREXCOM:DJI", "displayName": "Dow 30"}]}, {"name": "Commodities", "symbols": [{"name": "OANDA:XAUUSD", "displayName": "Gold (USD)"}, {"name": "OANDA:XAGUSD", "displayName": "Silver (USD)"}, {"name": "OANDA:BCOUSD", "displayName": "Brent crude"}]}]}'></div></div></section><section class="section alt"><div class="container"><h2>Economic Calendar: India and US</h2><div class="card widget" data-tv="events" data-config='{"width": "100%", "height": 460, "countryFilter": "in,us", "importanceFilter": "0,1"}'></div></div></section><section class="section"><div class="container"><h2>How to read this page</h2><p>An index move tells you what a basket of companies did, not what your holdings did. Compare your own sector weights with the <a href="portfolio-analyzer.html">portfolio analyzer</a>. Overseas gold and oil prices are quoted in US dollars, so Indian retail prices also depend on the rupee, duties and taxes. Data can be delayed or wrong; confirm prices with your broker or the exchange before trading.</p></div></section>
+<section class="hero small">
+  <div class="container">
+    <span class="eyebrow">Markets</span>
+    <h1>Markets Dashboard</h1>
+    <p>Indian and global market context in one place. Check the label on each panel for how fresh the data is.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p><span class="badge" id="session">Market session status</span></p>
+    <div class="grid cols-3" id="indices" hidden></div>
+    <h2>Sensex</h2>
+    <p class="lead">End-of-day data and 12-month trend overview for BSE Sensex.</p>
+    <div class="card widget" data-tv="symbol-overview" data-config='{"symbols": [["Sensex", "BSE:SENSEX|12M"]], "width": "100%", "height": 420, "chartType": "area"}'></div>
+    <noscript><p><small>Enable JavaScript to view the interactive Sensex chart.</small></p></noscript>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>Sensex Heatmap</h2>
+    <p class="lead">Size shows market value; colour shows the latest available change across sectors and constituents.</p>
+    <div class="card widget" data-tv="stock-heatmap" data-config='{"dataSource": "SENSEX", "exchanges": [], "grouping": "sector", "blockSize": "market_cap_basic", "blockColor": "change", "width": "100%", "height": 460, "hasTopBar": false}'></div>
+    <noscript><p><small>Enable JavaScript to view the interactive Sensex sector heatmap.</small></p></noscript>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Rupee, Global Indices and Commodities</h2>
+    <p class="lead">Track key INR currency pairs (USD/INR, EUR/INR, GBP/INR, AED/INR), US equity benchmarks (S&amp;P 500, Nasdaq 100, Dow 30), and commodities (Gold, Silver, Brent crude).</p>
+    <div class="card widget" data-tv="market-quotes" data-config='{"width": "100%", "height": 520, "symbolsGroups": [{"name": "Rupee", "symbols": [{"name": "FX_IDC:USDINR"}, {"name": "FX_IDC:EURINR"}, {"name": "FX_IDC:GBPINR"}, {"name": "FX_IDC:AEDINR"}]}, {"name": "Global indices", "symbols": [{"name": "FOREXCOM:SPXUSD", "displayName": "S&P 500"}, {"name": "FOREXCOM:NSXUSD", "displayName": "Nasdaq 100"}, {"name": "FOREXCOM:DJI", "displayName": "Dow 30"}]}, {"name": "Commodities", "symbols": [{"name": "OANDA:XAUUSD", "displayName": "Gold (USD)"}, {"name": "OANDA:XAGUSD", "displayName": "Silver (USD)"}, {"name": "OANDA:BCOUSD", "displayName": "Brent crude"}]}]}'></div>
+    <noscript><p><small>Enable JavaScript to load live/delayed market quotes.</small></p></noscript>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>Economic Calendar: India and US</h2>
+    <p class="lead">Scheduled macroeconomic releases, policy announcements, and key events for India and the United States.</p>
+    <div class="card widget" data-tv="events" data-config='{"width": "100%", "height": 460, "countryFilter": "in,us", "importanceFilter": "0,1"}'></div>
+    <noscript><p><small>Enable JavaScript to load the economic calendar.</small></p></noscript>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>How to read this page</h2>
+    <p>An index move tells you what a basket of companies did, not what your holdings did. Compare your own sector weights with the <a href="portfolio-analyzer.html">portfolio analyzer</a>. Overseas gold and oil prices are quoted in US dollars, so Indian retail prices also depend on the rupee, duties and taxes. Data can be delayed or wrong; confirm prices with your broker or the exchange before trading.</p>
+  </div>
+</section>
 </main>
+
 <footer class="site-footer">
 <div class="container">
-<div class="footer-grid">
-<div><h2>Luumiya Finance</h2><p>Free calculators and plain-English education for Indian investors. Founded by Parveen Kumar.</p><p><a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a></p></div>
-<nav aria-label="Tools and guides"><h2>Tools &amp; Guides</h2><ul><li><a href="portfolio-analyzer.html">Portfolio Analyzer</a></li><li><a href="stock-analyzer.html">Stock Analyzer</a></li><li><a href="index.html#calculators">SIP &amp; EMI Calculators</a></li><li><a href="markets.html">Markets</a></li><li><a href="mutual-funds.html">Mutual Funds</a></li><li><a href="guides.html">Money Guides</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="faq.html">Common Questions</a></li></ul></nav>
-<nav aria-label="Company and legal"><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="terms.html">Terms of Use</a></li></ul></nav>
-</div>
-<p class="legal">Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. All content and tool outputs are for education only and are not recommendations to buy, sell or hold any security. Investments are subject to market risks.<br>&copy; 2026 Luumiya Finance.</p>
+  <div class="footer-grid">
+    <div>
+      <h2>Luumiya Finance</h2>
+      <p>Free calculators and plain-English education for Indian investors. Founded by Parveen Kumar.</p>
+      <p><a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a></p>
+    </div>
+    <nav aria-label="Tools and guides">
+      <h2>Tools &amp; Guides</h2>
+      <ul>
+        <li><a href="portfolio-analyzer.html">Portfolio Analyzer</a></li>
+        <li><a href="stock-analyzer.html">Stock Analyzer</a></li>
+        <li><a href="index.html#calculators">SIP &amp; EMI Calculators</a></li>
+        <li><a href="markets.html">Markets</a></li>
+        <li><a href="mutual-funds.html">Mutual Funds</a></li>
+        <li><a href="guides.html">Money Guides</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="faq.html">Common Questions</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company and legal">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="disclaimer.html">Disclaimer</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="legal">Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. All content and tool outputs are for education only and are not recommendations to buy, sell or hold any security. Investments are subject to market risks.<br>&copy; 2026 Luumiya Finance.</p>
 </div>
 </footer>
+
 <script src="search-index.js" defer></script>
 <script src="app.js" defer></script>
 <script src="features.js" defer></script>
