@@ -1,7 +1,14 @@
 {
-  "updatedAt": "07 Dec 2026, 07:59 PM IST",
+  "updatedAt": "08 Dec 2026, 09:24 AM IST",
   "count": 10,
   "items": [
+    {
+      "category": "Economy & Markets",
+      "title": "Money Market Operations as on December 07, 2026",
+      "summary": "(Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 8,04,312.44 5.99 1.00-6.50 I. Call Money 17,113.25 6.06 4.30-6.20 II. Triparty Repo 5,83,471.90 5.97 5.00-6.25 III. Market Repo 1,94,855.74 6.02 1.00-6.50 IV. Repo in Corporate Bond 8,871.55 6.19 6.10-6.40 B. Term Segment I. Notice Money ** 543.30 5.83 5.60-6.13 II. Term Money @@ 1,029.00 - 5.95-6.90 III.",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "08 Dec 2026, 09:00 AM IST"
+    },
     {
       "category": "Economy & Markets",
       "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 08, 2026",
@@ -64,13 +71,6 @@
       "summary": "On a review of current and evolving liquidity conditions in the near term, it has been decided to conduct a second Variable Rate Repo (VRR) auction on Monday, December 07, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 1 12:00 Noon to 12:30 PM December 08, 2026 (Tuesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 .",
       "source": "Reserve Bank of India (RBI)",
       "publishedAt": "07 Dec 2026, 11:40 AM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "Money Market Operations as on December 06, 2026",
-      "summary": "(Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 0.00 - - I. Call Money 0.00 - - II. Triparty Repo 0.00 - - III. Market Repo 0.00 - - IV. Repo in Corporate Bond 0.00 - - B. Term Segment I. Notice Money ** 0.00 - - II. Term Money @@ 0.00 - - III.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "07 Dec 2026, 11:05 AM IST"
     }
   ]
 }
