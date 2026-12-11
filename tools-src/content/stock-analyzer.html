@@ -1,0 +1,78 @@
+
+<section class="hero small">
+  <div class="container">
+    <span class="eyebrow">Free tool</span>
+    <h1>Indian Stock Fundamental &amp; Valuation Analyzer</h1>
+    <p>Enter figures from a company's annual report or exchange filings. This tool analyzes your inputs; it does not screen live market data.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid tool-grid">
+      <div class="card">
+        <h3>Company metrics</h3>
+        <div class="btn-row" style="margin:0 0 14px">
+          <button type="button" class="btn ghost" data-preset="it">Load Example (Large-Cap IT)</button>
+          <button type="button" class="btn ghost" data-preset="bank">Load Example (Banking)</button>
+        </div>
+        <form id="st-form" class="form-grid" novalidate>
+          <label class="full" for="st-name">Company name<input id="st-name" maxlength="60"></label>
+          <label for="st-price">Current market price (₹)<input id="st-price" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-eps">EPS (₹)<input id="st-eps" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-bv">Book value per share (₹)<input id="st-bv" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-roe">ROE (%)<input id="st-roe" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-de">Debt-to-equity ratio<input id="st-de" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-growth">5-year profit growth (% a year)<input id="st-growth" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-sectorPe">Sector average P/E<input id="st-sectorPe" type="number" inputmode="decimal" step="any"></label>
+          <label class="full" for="st-financial"><input type="checkbox" id="st-financial">Bank or NBFC (borrowing is its business, so debt is scored neutrally)</label>
+          <div class="full btn-row">
+            <button class="btn" type="submit">Analyze stock</button>
+            <button class="btn ghost" type="reset">Reset</button>
+          </div>
+        </form>
+        <p class="error" id="st-error" role="alert"></p>
+        <p><small>Example companies and figures are illustrative, not real market data.</small></p>
+      </div>
+      <div class="card" id="st-result" aria-live="polite">
+        <p class="empty">Enter the metrics or load an example to see the analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article class="prose card">
+      <h2>How to read the results</h2>
+      <h3>P/E, P/B and PEG</h3>
+      <ul>
+        <li><strong>P/E</strong> = price ÷ earnings per share. It shows what you pay for one rupee of annual profit. Compare it with close peers, not the whole market.</li>
+        <li><strong>P/B</strong> = price ÷ book value per share. It is often more useful for lenders than for asset-light software firms.</li>
+        <li><strong>PEG</strong> = P/E ÷ annual profit growth. Near or below 1 suggests price is modest relative to past growth. Past growth may not repeat.</li>
+      </ul>
+
+      <h3>Health score out of 100</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Factor</th><th>Points</th><th>Full marks when</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Return on equity</td><td>25</td><td>20% or higher (scaled below)</td></tr>
+            <tr><td>Debt-to-equity</td><td>25</td><td>0.5 or lower; banks and NBFCs get a neutral 15</td></tr>
+            <tr><td>5-year profit growth</td><td>20</td><td>15% a year or higher</td></tr>
+            <tr><td>P/E vs sector</td><td>15</td><td>At most 90% of the sector average</td></tr>
+            <tr><td>PEG</td><td>15</td><td>1 or lower</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Valuation badge</h3>
+      <p><strong>Undervalued</strong> means P/E is under 85% of the sector average and PEG is 1.5 or lower. <strong>Overvalued</strong> means P/E is over 115% of the sector average without a PEG below 1. Other cases are <strong>Fairly Valued</strong>. Loss-making companies have no meaningful P/E.</p>
+
+      <h3>Before you rely on any ratio</h3>
+      <p>Check whether earnings include one-off gains, whether profits turn into operating cash flow, how much of the promoter holding is pledged, and what the auditor has qualified. A cheap-looking stock can be cheap for a good reason. Read more in <a href="/guide-read-financials">How to Read a Company's Financial Statements</a> and <a href="/guide-stock-market-beginners">Stock Market Basics for Beginners</a>.</p>
+    </article>
+  </div>
+</section>
