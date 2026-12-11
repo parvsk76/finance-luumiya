@@ -82,8 +82,8 @@ emit('/calculators', core.hub())
 for c in CALCS:
     emit('/calculators/' + c['slug'], core.calc_page(c))
 emit('/stock-insight', core.stock_insight())
-emit('/cookie-policy', X.cookie_policy())
-emit('/editorial-policy', X.editorial_policy())
+emit('/cookie-policy', X.policy_from_content('cookie-policy', '/cookie-policy', 'Cookie Policy', 'How Luumiya Finance uses cookies and local storage, Google AdSense advertising choices, and how to change your consent at any time.'))
+emit('/editorial-policy', X.policy_from_content('editorial-policy', '/editorial-policy', 'Editorial Policy', 'How Luumiya Finance writes, sources, checks and corrects its guides, calculators and news, and how advertising stays separate from editorial content.'))
 
 APP = ('/app.js',)
 for slug, kind, sc, pr in [('about', 'AboutPage', (), '0.5'), ('contact', 'ContactPage', APP, '0.5'), ('faq', 'WebPage', (), '0.6'), ('glossary', 'WebPage', (), '0.6'),

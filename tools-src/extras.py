@@ -100,3 +100,10 @@ def editorial_policy():
 <h2>Contact the editor</h2><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> or use the <a href="/contact">contact page</a>.</p>{__import__('extras2').X2['editorial-policy']}{faq_html(qa)}</article></div></section>'''
     return page('/editorial-policy', 'Editorial Policy', 'How Luumiya Finance researches, writes, reviews and corrects its guides, calculators and stock tools, and how we keep advertising separate from content.',
                 body, trail=[('Home', '/'), ('Editorial Policy', '/editorial-policy')], ld=[faq_ld(qa)], priority='0.4')
+
+
+def policy_from_content(slug, path, name, desc):
+    """Policy pages whose body lives in content/<slug>.html (single source of truth)."""
+    import os
+    body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', slug + '.html'), encoding='utf-8').read()
+    return page(path, name, desc, body, trail=[('Home', '/'), (name, path)], priority='0.3')
