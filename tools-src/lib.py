@@ -78,7 +78,7 @@ def header(path):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="ticker" aria-label="Quick market links"><div class="ticker-track" id="ticker-track"><span>{ic('bolt')} <b>Stock Insight</b> <i>search any NSE/BSE stock</i></span><span>{ic('calc')} <b>14 calculators</b> <i>SIP, EMI, tax, PPF</i></span><span>{ic('shield')} <b>Educational only</b> <i>not investment advice</i></span><span>{ic('news')} <b>Official updates</b> <i>PIB headlines with credit</i></span><span>{ic('bolt')} <b>Stock Insight</b> <i>search any NSE/BSE stock</i></span><span>{ic('calc')} <b>14 calculators</b> <i>SIP, EMI, tax, PPF</i></span><span>{ic('shield')} <b>Educational only</b> <i>not investment advice</i></span><span>{ic('news')} <b>Official updates</b> <i>PIB headlines with credit</i></span></div></div>
 <header class="site-header"><div class="container nav-row">
-<a class="brand" href="/"><img src="/favicon-48x48.png" alt="Luumiya Finance logo" width="36" height="36"><span>Luumiya <span>Finance</span></span></a>
+<a class="brand" href="/"><img src="/favicon-96x96.png" alt="Luumiya Finance logo" width="36" height="36"><span>Luumiya <span>Finance</span></span></a>
 <nav class="site-nav" id="site-nav" aria-label="Main"><ul>{items}</ul></nav>
 <div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off"><div id="search-results"></div></div>
 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme">{ic('sun')}</button>
