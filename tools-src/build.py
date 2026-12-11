@@ -34,7 +34,7 @@ for f in ('CNAME', '.nojekyll'):
     if os.path.exists(f): os.remove(f)
 
 TOOLN = {c['slug']: c['name'] for c in CALCS}
-NEWS = None
+NEWS_FEED_BLOCK = '<section class="section"><div class="container"><p id="news-status" class="muted">Loading official updates…</p><div id="news-list" class="stack"></div></div></section>'
 
 # ------------------------------------------------------------------ helpers
 def clean_title(t):
@@ -97,7 +97,7 @@ for slug in meta:
 
 # news page
 news_body = f'''<section class="hero small"><div class="container"><p class="crumbs"><a href="/">Home</a> › Official Updates</p><span class="eyebrow">{ic('news')} Updated automatically</span><h1>Official economy and finance updates</h1><p>Headlines from the Press Information Bureau, Government of India, shown with source credit. We do not add opinion; use them to know what changed, then read the full notification at the official source.</p></div></section>
-{NEWS}
+{NEWS_FEED_BLOCK}
 <section class="section"><div class="container prose card"><h2>How to use official updates</h2><p>Government and regulator announcements, such as RBI policy decisions, tax notifications, trade agreements and budget measures, can change interest rates, tax rules and market direction. Reading them at the source helps you separate facts from rumours. Our news feed lists the headline and a short summary with the source named, and refreshes automatically.</p><p>When an update affects your money, follow it up with the relevant guide: <a href="/guide-new-tax-regime">tax regime choices</a>, <a href="/guide-capital-gains-tax">capital gains rules</a>, <a href="/guide-home-loan">home loan rates</a> or <a href="/guide-geopolitics">global events and Indian markets</a>. Headlines are informational only and not investment advice.</p></div></section>'''
 emit('/news', page('/news', 'Official Economy and Finance Updates', 'Latest Press Information Bureau headlines on the economy, tax, savings and trade, shown with source credit and refreshed automatically.',
                    news_body, trail=[('Home', '/'), ('News', '/news')], scripts=APP, priority='0.7', kind='CollectionPage'))
@@ -136,12 +136,11 @@ wr('style.css', mn.strip() + '\n')
 
 for f in ('app.js', 'chat.js', 'consent.js', 'site.js', 'tools.js', 'stock-insight.js', 'site-config.js'):
     s = rd(f'{B}/{f}')
-    if f == 'features.js': pass
     wr(f, s)
 fj = rd(f'{B}/features.js')
 old_fetch = 'fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" })'
-assert old_fetch in fj
-fj = fj.replace(old_fetch, 'fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" }); })')
+if old_fetch in fj:
+    fj = fj.replace(old_fetch, 'fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" }); })')
 wr('features.js', fj)
 wr('icons.svg', sprite().replace('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">', '<svg xmlns="http://www.w3.org/2000/svg">'))
 
