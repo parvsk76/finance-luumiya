@@ -1,3 +1,4 @@
+
 /* Luumiya Stock Insight - search an NSE/BSE stock and get price action, technical signals, key ratios and recent headlines.
    Data comes from our own /api/stock endpoint. Analysis is rule-based and educational: it is not a recommendation. */
 (function () {
@@ -205,9 +206,11 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".si-search")) list.innerHTML = ""; });
 
   /* ---------- chips, watchlist, recent ---------- */
-  var chipStyle = "color:var(--text);border-color:var(--line);background:var(--card);opacity:1";
+  /* ---------- chips, watchlist, recent ---------- */
+  var chipStyle = "color:var(--text,#0f172a);border:1px solid var(--line,#cbd5e1);background:var(--bg,#f8fafc);opacity:1;font-weight:600";
   var chips = $("#si-chips");
   if (chips) {
+    chips.style.marginTop = "12px";
     chips.innerHTML = POP.slice(0, 12).map(function (p) { return '<button class="chip" type="button" data-s="' + p[0] + '.NS" data-n="' + esc(p[1]) + '" style="' + chipStyle + '">' + esc(p[0]) + "</button>"; }).join("");
     chips.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) load(b.getAttribute("data-s"), b.getAttribute("data-n")); });
   }
