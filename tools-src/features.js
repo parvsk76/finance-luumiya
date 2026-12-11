@@ -48,7 +48,7 @@
   function indices() {
     var box = $("indices");
     if (!box) return;
-    fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" }); })
+    fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" }); }); })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         var age = Date.now() - Date.parse(d.updated);
@@ -217,6 +217,37 @@
     save("lf-health", boxes.map(function (b) { return b.checked; }));
   });
   if (health) { (read("lf-health") || []).forEach(function (c, i) { var b = all("#health-form input")[i]; if (b) b.checked = c; }); health.dispatchEvent(new Event("change")); }
+
+  /* ---------- official economy & finance news ---------- */
+  var newsList = $("news-list");
+  if (newsList) {
+    var newsStatus = $("news-status");
+    fetch("/data/news.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        var items = Array.isArray(d && d.items) ? d.items : [];
+        if (!items.length) {
+          if (newsStatus) newsStatus.textContent = "No official updates available right now.";
+          return;
+        }
+        if (newsStatus) {
+          newsStatus.textContent = "Showing " + items.length + " updates" + (d.updatedAt ? " · Last updated: " + d.updatedAt : "");
+        }
+        newsList.innerHTML = items.map(function (it) {
+          return '<article class="card">' +
+            '<p><small>' + esc(it.category || "Economy & Markets") +
+            (it.source ? " · " + esc(it.source) : "") +
+            (it.publishedAt ? " · " + esc(it.publishedAt) : "") +
+            "</small></p>" +
+            "<h2>" + esc(it.title || "") + "</h2>" +
+            "<p>" + esc(it.summary || "") + "</p>" +
+            "</article>";
+        }).join("");
+      })
+      .catch(function () {
+        if (newsStatus) newsStatus.textContent = "Could not load official updates right now.";
+      });
+  }
 
   /* ---------- search and glossary filter ---------- */
   var q = $("site-search");
