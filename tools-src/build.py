@@ -1,4 +1,4 @@
-"""Luumiya Finance site generator. Run: python3 build.py  (writes into ../finance-luumiya-main)."""
+"""Luumiya Finance site generator. Run: python3 build.py  (writes into the project root)."""
 import os, re, json, glob, shutil, html as H
 from lib import *
 import lib
@@ -8,8 +8,8 @@ import extras as X
 import extras2 as X2
 
 B = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(B, '..', 'finance-luumiya-main')
-ORIG = os.path.join(B, '..', 'orig')
+OUT = os.path.dirname(B)  # project root (tools-src is inside it)
+ORIG = OUT  # root holds the last generated index.html and style.css
 os.chdir(OUT)
 _m = re.search(r'adsenseClient:\s*"([^"]*)"', open(f'{B}/site-config.js').read())
 lib.ADSENSE = _m.group(1) if _m else ''
@@ -18,6 +18,12 @@ rd = lambda p: open(p, encoding='utf-8').read()
 def wr(p, s, mode='w'):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, mode, encoding='utf-8' if 'b' not in mode else None).write(s)
+
+# read the news block BEFORE old output is cleaned (index.html is regenerated below)
+orig_index = rd(f'{ORIG}/index.html')
+m = re.search(r'<section[^>]*id="news"[^>]*>.*?</section>', orig_index, re.S)
+NEWS = m.group(0) if m else ''
+if not m: print('WARNING: no #news block in index.html; homepage news block left empty')
 
 # ------------------------------------------------------------------ clean old output
 for f in glob.glob('*.html'):
@@ -29,9 +35,6 @@ for f in ('CNAME', '.nojekyll'):
 
 TOOLN = {c['slug']: c['name'] for c in CALCS}
 NEWS = None
-orig_index = rd(f'{ORIG}/index.html')
-m = re.search(r'<section class="section alt" id="news">.*?</section>', orig_index, re.S)
-NEWS = m.group(0)
 
 # ------------------------------------------------------------------ helpers
 def clean_title(t):
@@ -58,7 +61,7 @@ def wrap_existing(slug, path, name=None, kind='WebPage', scripts=(), priority='0
     body = add_crumbs(body, name) + extra
     if slug == 'faq':
         # append extra Q&A inside the page as visible details
-        body += '<section class="section alt"><div class="container prose card"><h2>More answers about this site</h2>' + ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in X.NEW_FAQ) + '</div></section>'
+        body += '<section class="section alt"><div class="container prose card"><h2>More answers about this site</h2>' + ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in X.NEW_FAQ) + '</div></section>'
     qa = faq_from_html(body)
     ld = [faq_ld(qa)] if qa else []
     if kind == 'Article':
@@ -83,7 +86,7 @@ emit('/cookie-policy', X.cookie_policy())
 emit('/editorial-policy', X.editorial_policy())
 
 APP = ('/app.js',)
-for slug, kind, sc, pr in [('about', 'AboutPage', (), '0.5'), ('contact', 'ContactPage', APP, '0.5'), ('faq', 'FAQPage', (), '0.6'), ('glossary', 'WebPage', (), '0.6'),
+for slug, kind, sc, pr in [('about', 'AboutPage', (), '0.5'), ('contact', 'ContactPage', APP, '0.5'), ('faq', 'WebPage', (), '0.6'), ('glossary', 'WebPage', (), '0.6'),
                            ('disclaimer', 'WebPage', (), '0.3'), ('privacy-policy', 'WebPage', (), '0.3'), ('terms', 'WebPage', (), '0.3'),
                            ('markets', 'WebPage', APP, '0.8'), ('mutual-funds', 'WebPage', APP, '0.7'), ('portfolio-analyzer', 'WebApplication', APP, '0.8'), ('stock-analyzer', 'WebApplication', APP, '0.8'),
                            ('guides', 'CollectionPage', (), '0.8')]:

@@ -265,3 +265,39 @@ details p{margin:.7rem 0 0;color:var(--muted)}
 }
 
 .ad-wrap{margin:26px 0;padding:8px 0;min-height:120px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.ad-wrap small{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* ===== Guide & FAQ design system (v2): alignment fixed ===== */
+.guide-v2{max-width:none;margin:0;padding:clamp(22px,4vw,48px);font-family:var(--font);font-size:17px;line-height:1.75;color:var(--ink)}
+.guide-v2>p,.guide-v2>h2,.guide-v2>h3,.guide-v2>ul,.guide-v2>ol,.guide-v2>.callout,.guide-v2>.lede,.guide-v2>details,.guide-v2>.note{max-width:74ch}
+.guide-v2 .lede{font-size:1.14rem;line-height:1.7;color:#27395f;margin:.2em 0 1.2em}
+.guide-v2 h2{font-size:1.55rem;font-weight:700;letter-spacing:-.015em;color:var(--navy);margin:2.4em 0 .7em;padding-top:.6em;border-top:1px solid #e1e8f3;scroll-margin-top:90px}
+.guide-v2 h3{font-size:1.14rem;font-weight:650;color:var(--navy-2);margin:1.7em 0 .45em}
+.guide-v2 p{margin:0 0 1.15em}
+.guide-v2 ul,.guide-v2 ol{padding-left:1.35em;margin:0 0 1.3em}
+.guide-v2 li{margin:.4em 0}
+.guide-v2 strong{color:var(--ink);font-weight:650}
+.guide-v2 a{color:var(--green-d);text-decoration:underline;text-underline-offset:3px}
+.guide-v2 .toc-inline{background:#f4f8fc;border:1px solid #e1e8f3;border-radius:14px;padding:16px 22px;margin:0 0 1.6em}
+.guide-v2 .toc-inline ol{columns:2;column-gap:28px;margin:8px 0 0}
+.guide-v2 .callout{border-left:4px solid var(--teal);background:#eefbfd;padding:16px 20px;border-radius:12px;margin:1.5em 0}
+.guide-v2 .callout strong:first-child{display:block;margin-bottom:6px;font-size:1.02rem}
+.guide-v2 .callout.tip{border-color:var(--green);background:#ecfdf5}
+.guide-v2 .callout.warn{border-color:var(--gold);background:#fff8e8}
+.guide-v2 table{width:100%;border-collapse:separate;border-spacing:0;font-size:.94rem;line-height:1.5;margin:1.3em 0 1.6em;border:1px solid #dbe3ef;border-radius:14px;overflow:hidden;display:table}
+.guide-v2 thead th,.guide-v2 tr:first-child th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600;font-size:.9rem}
+.guide-v2 td{padding:11px 14px;border-top:1px solid #e8edf6;vertical-align:top}
+.guide-v2 tbody tr:nth-child(even) td{background:#f8fafd}
+.guide-v2 .note{font-size:.88rem;color:#55657f;border-top:1px solid #e1e8f3;padding-top:14px;margin-top:2em}
+.faq-item{border:1px solid #e1e8f3;border-radius:12px;margin:0 0 10px;background:#fff}
+.faq-item summary{font-weight:650;cursor:pointer;padding:15px 18px;list-style:none;color:var(--navy);font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:1.3rem;color:var(--green-d);line-height:1}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item[open]{box-shadow:0 6px 18px rgba(7,18,43,.06)}
+.faq-item p{margin:0;padding:0 18px 16px;color:#2a3a5c;line-height:1.7}
+@media (max-width:720px){
+  .guide-v2{font-size:16px;padding:20px 18px}
+  .guide-v2 h2{font-size:1.3rem}
+  .guide-v2 .toc-inline ol{columns:1}
+  .guide-v2 table{display:block;overflow-x:auto;white-space:normal}
+}
