@@ -14,6 +14,7 @@
   var pctf = function (n, d) { return n == null || !isFinite(n) ? "-" : (n * 100).toFixed(d == null ? 1 : d) + "%"; };
   var sign = function (n, d) { return (n >= 0 ? "+" : "") + n.toFixed(d == null ? 2 : d); };
   var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  var cleanSym = function (s) { return String(s == null ? "" : s).replace(/\.(NS|BO)$/i, ""); };
 
   /* ---------- indicators ---------- */
   function sma(a, n) { if (a.length < n) return null; var s = 0, i; for (i = a.length - n; i < a.length; i++) s += a[i]; return s / n; }
@@ -33,7 +34,7 @@
 
   var POS = ["profit", "profits", "surge", "surges", "jump", "jumps", "gain", "gains", "rally", "rallies", "record", "beat", "beats", "upgrade", "upgrades", "growth", "wins", "win", "order", "orders", "buyback", "dividend", "bullish", "strong", "rise", "rises", "soar", "soars", "expansion", "approval", "outperform"];
   var NEG = ["loss", "losses", "fall", "falls", "slump", "slumps", "plunge", "plunges", "drop", "drops", "miss", "misses", "downgrade", "downgrades", "probe", "fraud", "penalty", "fine", "weak", "decline", "declines", "bearish", "cut", "cuts", "default", "raid", "lawsuit", "layoff", "layoffs", "crash", "tumble", "tumbles", "concern", "concerns", "ban", "warning"];
-  function tone(t) { var w = t.toLowerCase().replace(/[^a-z0-9% ]/g, " ").split(/\s+/), p = 0, n = 0; w.forEach(function (x) { if (POS.indexOf(x) > -1) p++; if (NEG.indexOf(x) > -1) n++; }); return p > n ? 1 : n > p ? -1 : 0; }
+  function tone(t) { var w = String(t || "").toLowerCase().replace(/[^a-z0-9% ]/g, " ").split(/\s+/), p = 0, n = 0; w.forEach(function (x) { if (POS.indexOf(x) > -1) p++; if (NEG.indexOf(x) > -1) n++; }); return p > n ? 1 : n > p ? -1 : 0; }
 
   /* ---------- analysis ---------- */
   function analyse(d) {
@@ -45,7 +46,6 @@
     var f = d.fundamentals || {}, sig = [], score = 0, wsum = 0;
     function add(label, val, tag, text, weight, pts) { sig.push({ label: label, value: val, tag: tag, text: text }); if (pts != null) { score += pts * weight; wsum += weight; } }
 
-    // trend
     var tpts = 0.5, ttxt, ttag;
     if (s50 && s200) {
       if (last > s50 && s50 > s200) { tpts = 1; ttag = "g"; ttxt = "Price is above both the 50-day and 200-day averages and the 50-day is above the 200-day. That is a classic uptrend structure."; }
@@ -55,7 +55,6 @@
     else { ttag = "y"; ttxt = "Not enough history to judge the trend."; }
     add("Trend", s200 ? (last > s200 ? "Above 200-day average" : "Below 200-day average") : "Limited history", ttag, ttxt, 30, tpts);
 
-    // momentum
     var mp = .5, mtag = "y", mtxt;
     if (r != null) {
       if (r >= 70) { mp = .45; mtag = "y"; mtxt = "RSI is " + r.toFixed(0) + ", in the overbought zone. Strong stocks can stay overbought, but sharp pullbacks are also more common after such runs."; }
@@ -66,18 +65,14 @@
     if (m.hist > 0) mp = Math.min(1, mp + .1); else mp = Math.max(0, mp - .1);
     add("Momentum (RSI 14 and MACD)", r != null ? "RSI " + r.toFixed(0) + " · MACD " + (m.hist > 0 ? "positive" : "negative") : "-", mtag, mtxt + " The MACD histogram is " + (m.hist > 0 ? "positive, a sign that short-term momentum is improving." : "negative, a sign that short-term momentum is fading."), 20, mp);
 
-    // risk
     var rp = sd < .22 ? 1 : sd < .32 ? .75 : sd < .45 ? .45 : .2, rtag = rp >= .75 ? "g" : rp >= .45 ? "y" : "r";
     add("Volatility and drawdown", "Volatility " + (sd * 100).toFixed(0) + "% · Max drawdown " + (dd * 100).toFixed(0) + "%", rtag, "Annualised volatility of about " + (sd * 100).toFixed(0) + "% means the price has typically moved that much over a year. The worst peak-to-trough fall in the last year was " + (dd * 100).toFixed(0) + "%. Higher numbers mean a bumpier ride.", 15, rp);
 
-    // 52w position
     var pp = pos > .85 ? .6 : pos > .5 ? .8 : pos > .25 ? .45 : .3;
     add("52-week range position", (pos * 100).toFixed(0) + "% of range", pos > .5 ? "g" : pos > .25 ? "y" : "r", "The price sits " + (pos * 100).toFixed(0) + "% of the way from its 52-week low (" + inr(lo) + ") to its high (" + inr(hi) + "). It is " + ((1 - last / hi) * 100).toFixed(1) + "% below the high and " + ((last / lo - 1) * 100).toFixed(1) + "% above the low.", 10, pp);
 
-    // volume
     if (vr != null) add("Volume", vr.toFixed(1) + "x average", vr > 1.5 ? "y" : "g", "Latest volume is " + vr.toFixed(1) + " times the 20-day average. " + (vr > 1.5 ? "Unusually high activity often accompanies news or a large move." : "Trading activity looks normal."), 0, null);
 
-    // valuation / quality
     if (f.pe != null && f.pe > 0) {
       var vp = f.pe < 15 ? .9 : f.pe < 25 ? .7 : f.pe < 40 ? .45 : .25;
       add("Valuation (P/E)", "P/E " + f.pe.toFixed(1) + (f.pb ? " · P/B " + f.pb.toFixed(1) : ""), vp >= .7 ? "g" : vp >= .45 ? "y" : "r", "The stock trades at " + f.pe.toFixed(1) + " times trailing earnings. A lower P/E is not automatically cheap and a higher one is not automatically expensive; compare it with the company's own history and its sector peers.", 15, vp);
@@ -91,7 +86,6 @@
       add("Business quality", qt.join(" · "), qp >= .75 ? "g" : qp >= .5 ? "y" : "r", "Quality ratios from the latest reported financials: " + qt.join(", ") + ". Banks and finance companies carry high debt by nature, so read these ratios differently for them.", 10, qp);
     }
 
-    // news tone
     var nt = 0, nn = (d.news || []).length;
     (d.news || []).forEach(function (n) { n.tone = tone(n.title); nt += n.tone; });
     if (nn) { var np = nt > 1 ? .8 : nt < -1 ? .2 : .5; add("Headline tone", (nt > 0 ? "Leaning positive" : nt < 0 ? "Leaning negative" : "Neutral") + " (" + nn + " headlines)", nt > 1 ? "g" : nt < -1 ? "r" : "y", "A simple word-based reading of the latest headlines. It is only a rough guide to sentiment and cannot judge whether the news is already reflected in the price.", 10, np); }
@@ -124,7 +118,10 @@
 
   /* ---------- render ---------- */
   var cur = null;
-  function watch() { return store.get("lf-watch") || []; }
+  function watch() {
+    var w = store.get("lf-watch");
+    return Array.isArray(w) ? w.filter(function (x) { return typeof x === "string" && x.trim(); }) : [];
+  }
   function render(d) {
     var a = analyse(d), chg = d.price - d.prevClose, chgp = chg / d.prevClose * 100, up = chg >= 0, f = a.f;
     cur = { d: d, a: a };
@@ -151,7 +148,6 @@
     h += '<p class="note" style="margin-top:18px"><strong>Educational tool, not advice.</strong> The Insight Score blends trend, momentum, risk, valuation, quality and headline tone using fixed rules. It does not predict prices and is not a buy, sell or hold recommendation. Luumiya Finance is not a SEBI-registered investment adviser or research analyst. Data comes from third-party sources, may be delayed or incomplete and must be verified before you act. <a href="/disclaimer">Read the full disclaimer</a>.</p>';
     out.innerHTML = h;
     document.title = d.name + " Share Price, Analysis and Signals | Luumiya Finance";
-    // interactions
     out.querySelectorAll(".tab[data-days]").forEach(function (b) { b.addEventListener("click", function () { out.querySelectorAll(".tab[data-days]").forEach(function (x) { x.setAttribute("aria-selected", x === b); }); $("#si-chart").innerHTML = lineChart(d, a, +b.getAttribute("data-days")); }); });
     $("#si-watch").addEventListener("click", function () { var w = watch(), i = w.indexOf(d.symbol); if (i > -1) w.splice(i, 1); else w.unshift(d.symbol); store.set("lf-watch", w.slice(0, 20)); this.textContent = i > -1 ? "Add to watchlist" : "Remove from watchlist"; drawWatch(); });
     $("#si-share").addEventListener("click", function () { var u = location.href; if (navigator.share) navigator.share({ title: d.name, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { $("#si-share").textContent = "Link copied"; }); });
@@ -159,21 +155,28 @@
 
   /* ---------- load ---------- */
   function load(symbol, label) {
-    list.innerHTML = ""; input.value = label || symbol.replace(/\.(NS|BO)$/, "");
+    list.innerHTML = ""; input.value = label || cleanSym(symbol);
     out.innerHTML = '<div class="card"><div class="skeleton" style="height:34px;width:50%;margin-bottom:12px"></div><div class="skeleton" style="height:56px;width:35%;margin-bottom:18px"></div><div class="skeleton" style="height:240px"></div></div>';
     try { history.replaceState(null, "", "?s=" + encodeURIComponent(symbol)); } catch (e) {}
     fetch("/api/stock?symbol=" + encodeURIComponent(symbol)).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Could not load data"); return j; }); })
-      .then(function (d) { render(d); var rc = store.get("lf-recent") || []; rc = [symbol].concat(rc.filter(function (x) { return x !== symbol; })).slice(0, 8); store.set("lf-recent", rc); drawWatch(); })
-      .catch(function (e) { out.innerHTML = '<div class="card"><p class="error">' + esc(e.message) + '</p><p>Try the NSE symbol (for example RELIANCE or TCS), or pick a stock from the suggestions. If the problem continues the data source may be busy; please try again in a minute.</p></div>'; });
+      .then(function (d) {
+        render(d);
+        var rawRecent = store.get("lf-recent");
+        var rc = Array.isArray(rawRecent) ? rawRecent.filter(function (x) { return typeof x === "string" && x.trim(); }) : [];
+        rc = [symbol].concat(rc.filter(function (x) { return x !== symbol; })).slice(0, 8);
+        store.set("lf-recent", rc);
+        drawWatch();
+      })
+      .catch(function (e) { out.innerHTML = '<div class="card"><p class="error">' + esc(e && e.message ? e.message : "Could not load data") + '</p><p>Try the NSE symbol (for example RELIANCE or TCS), or pick a stock from the suggestions. If the problem continues the data source may be busy; please try again in a minute.</p></div>'; });
   }
-  function norm(q) { q = q.trim().toUpperCase(); if (!q) return null; return /\.(NS|BO)$/.test(q) ? q : q + ".NS"; }
+  function norm(q) { q = String(q || "").trim().toUpperCase(); if (!q) return null; return /\.(NS|BO)$/.test(q) ? q : q + ".NS"; }
 
   /* ---------- suggestions ---------- */
-  var timer = null, remote = [], idx = -1;
+  var timer = null, idx = -1;
   function local(q) { q = q.toLowerCase(); return POP.filter(function (p) { return p[0].toLowerCase().indexOf(q) === 0 || p[1].toLowerCase().indexOf(q) > -1; }).slice(0, 6).map(function (p) { return { symbol: p[0] + ".NS", name: p[1], exchange: "NSE" }; }); }
   function showList(items) {
     idx = -1;
-    list.innerHTML = items.map(function (x, i) { return '<button type="button" role="option" data-i="' + i + '" data-s="' + esc(x.symbol) + '" data-n="' + esc(x.name) + '"><span>' + esc(x.name) + "</span><small>" + esc(x.symbol.replace(/\.(NS|BO)$/, "")) + " · " + esc(x.exchange) + "</small></button>"; }).join("");
+    list.innerHTML = items.map(function (x, i) { return '<button type="button" role="option" data-i="' + i + '" data-s="' + esc(x.symbol) + '" data-n="' + esc(x.name) + '"><span>' + esc(x.name) + "</span><small>" + esc(cleanSym(x.symbol)) + " · " + esc(x.exchange) + "</small></button>"; }).join("");
   }
   input.addEventListener("input", function () {
     var q = input.value.trim(); clearTimeout(timer);
@@ -182,7 +185,7 @@
     if (q.length >= 2) timer = setTimeout(function () {
       fetch("/api/search?q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
         if (input.value.trim() !== q) return;
-        var seen = {}, m = l.concat(j.results || []).filter(function (x) { if (seen[x.symbol]) return false; seen[x.symbol] = 1; return true; }).slice(0, 8);
+        var seen = {}, m = l.concat(j.results || []).filter(function (x) { if (!x || !x.symbol || seen[x.symbol]) return false; seen[x.symbol] = 1; return true; }).slice(0, 8);
         if (m.length) showList(m);
       }).catch(function () {});
     }, 250);
@@ -202,13 +205,18 @@
   document.addEventListener("click", function (e) { if (!e.target.closest(".si-search")) list.innerHTML = ""; });
 
   /* ---------- chips, watchlist, recent ---------- */
+  var chipStyle = "color:var(--text);border-color:var(--line);background:var(--card);opacity:1";
   var chips = $("#si-chips");
-  chips.innerHTML = POP.slice(0, 12).map(function (p) { return '<button class="chip" type="button" data-s="' + p[0] + '.NS" data-n="' + esc(p[1]) + '">' + esc(p[0]) + "</button>"; }).join("");
-  chips.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) load(b.getAttribute("data-s"), b.getAttribute("data-n")); });
+  if (chips) {
+    chips.innerHTML = POP.slice(0, 12).map(function (p) { return '<button class="chip" type="button" data-s="' + p[0] + '.NS" data-n="' + esc(p[1]) + '" style="' + chipStyle + '">' + esc(p[0]) + "</button>"; }).join("");
+    chips.addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (b) load(b.getAttribute("data-s"), b.getAttribute("data-n")); });
+  }
   function drawWatch() {
-    var w = watch(), r = (store.get("lf-recent") || []).filter(function (x) { return w.indexOf(x) < 0; }), box = $("#si-lists");
+    var w = watch(), rawR = store.get("lf-recent");
+    var r = (Array.isArray(rawR) ? rawR.filter(function (x) { return typeof x === "string" && x.trim(); }) : []).filter(function (x) { return w.indexOf(x) < 0; });
+    var box = $("#si-lists");
     if (!box) return;
-    var mk = function (arr) { return arr.map(function (s) { return '<button class="chip" type="button" data-s="' + esc(s) + '" style="color:var(--text);border-color:var(--line);background:var(--card)">' + esc(s.replace(/\.(NS|BO)$/, "")) + "</button>"; }).join(" "); };
+    var mk = function (arr) { return arr.map(function (s) { return '<button class="chip" type="button" data-s="' + esc(s) + '" style="' + chipStyle + '">' + esc(cleanSym(s)) + "</button>"; }).join(" "); };
     box.innerHTML = (w.length ? "<p><strong>Your watchlist</strong></p><p>" + mk(w) + "</p>" : "") + (r.length ? "<p><strong>Recently viewed</strong></p><p>" + mk(r) + "</p>" : "");
     box.onclick = function (e) { var b = e.target.closest("[data-s]"); if (b) load(b.getAttribute("data-s")); };
   }
