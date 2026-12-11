@@ -1,4 +1,3 @@
-
 /* Luumiya Stock Insight - search an NSE/BSE stock and get price action, technical signals, key ratios and recent headlines.
    Data comes from our own /api/stock endpoint. Analysis is rule-based and educational: it is not a recommendation. */
 (function () {
