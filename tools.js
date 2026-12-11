@@ -196,10 +196,34 @@
   /* ---------- UI binding ---------- */
   var key = root.getAttribute("data-calc"), form = $("#calc-form"), out = $("#calc-out");
   var fields = Array.prototype.slice.call(form.querySelectorAll("[data-f]"));
+  /* one entry per data-f key: its number box (source of truth) and its slider */
+  var P = {};
+  fields.forEach(function (f) {
+    var k = f.getAttribute("data-f");
+    P[k] = P[k] || {};
+    P[k][f.type === "range" ? "range" : "num"] = f;
+  });
+  function clamp(f, x) {
+    var mn = parseFloat(f.min), mx = parseFloat(f.max);
+    if (isFinite(mn) && x < mn) x = mn;
+    if (isFinite(mx) && x > mx) x = mx;
+    return x;
+  }
   function read() {
     var v = {};
-    fields.forEach(function (f) { var x = parseFloat(f.value); v[f.getAttribute("data-f")] = isFinite(x) ? x : 0; });
+    Object.keys(P).forEach(function (k) {
+      var x = P[k].num ? parseFloat(P[k].num.value) : NaN;
+      if (!isFinite(x) && P[k].range) x = parseFloat(P[k].range.value);
+      v[k] = isFinite(x) ? x : 0;
+    });
     return v;
+  }
+  /* keep the slider and the number box showing the same value */
+  function syncFrom(k, from) {
+    var p = P[k];
+    if (!p || !p.num || !p.range) return;
+    if (from === "range") { p.num.value = p.range.value; }
+    else { var x = parseFloat(p.num.value); if (isFinite(x)) p.range.value = clamp(p.range, x); }
   }
   function svgChart(res) {
     var W = 640, H = 300, pl = 58, pr = 14, pt = 14, pb = 34, L = res.labels.length, maxv = 0, i, s;
@@ -247,18 +271,45 @@
     if (res.note) html += '<p class="note" style="margin-top:14px">' + res.note + "</p>";
     if (res.table) html += '<details style="margin-top:14px"><summary>Year-by-year table</summary><div class="table-wrap" style="margin-top:10px;max-height:340px;overflow:auto"><table><thead><tr>' + res.table.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + res.table.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div></details>";
     out.innerHTML = html;
-    var u = new URLSearchParams(); fields.forEach(function (f) { u.set(f.getAttribute("data-f"), f.value); });
+    var u = new URLSearchParams(); Object.keys(P).forEach(function (k) { u.set(k, P[k].num ? P[k].num.value : P[k].range.value); });
     try { history.replaceState(null, "", "?" + u.toString()); } catch (e) {}
   }
-  /* sync number box <-> slider */
+  /* ---------- live recalculation + processing indicator ---------- */
+  var statusEl = $("#calc-status"), submitBtn = $("#calc-submit"), calcTimer = null;
+  function setBusy(on) {
+    if (statusEl) { statusEl.hidden = !on; statusEl.textContent = "Calculating\u2026"; }
+    if (submitBtn) submitBtn.disabled = on;
+    out.setAttribute("aria-busy", on ? "true" : "false");
+    out.classList.toggle("is-busy", on);
+  }
+  function calculate(explicit) {
+    clearTimeout(calcTimer);
+    setBusy(true);
+    calcTimer = setTimeout(function () {
+      render();
+      setBusy(false);
+      if (explicit && statusEl) { statusEl.hidden = false; statusEl.textContent = "Result updated with your values."; }
+    }, explicit ? 250 : 120);
+  }
   fields.forEach(function (f) {
-    var partner = f.parentNode.querySelector(f.type === "range" ? 'input[type="number"]' : 'input[type="range"]');
-    f.addEventListener("input", function () { if (partner) partner.value = f.value; render(); });
-    f.addEventListener("change", function () { if (f.type === "number") { var mn = parseFloat(f.min), mx = parseFloat(f.max); var x = parseFloat(f.value); if (isFinite(mn) && x < mn) f.value = mn; if (isFinite(mx) && x > mx) f.value = mx; if (partner) partner.value = f.value; render(); } });
+    var k = f.getAttribute("data-f"), isRange = f.type === "range";
+    f.addEventListener("input", function () { syncFrom(k, isRange ? "range" : "num"); calculate(false); });
+    f.addEventListener("change", function () {
+      if (!isRange) { var x = parseFloat(f.value); if (isFinite(x)) f.value = clamp(f, x); syncFrom(k, "num"); }
+      calculate(false);
+    });
   });
+  form.addEventListener("submit", function (e) { e.preventDefault(); calculate(true); });
+
   /* restore values from the query string (shareable links) */
   var qs = new URLSearchParams(location.search);
-  fields.forEach(function (f) { var q = qs.get(f.getAttribute("data-f")); if (q !== null && isFinite(parseFloat(q))) { f.value = q; var p = f.parentNode.querySelector(f.type === "range" ? 'input[type="number"]' : 'input[type="range"]'); if (p) p.value = q; } });
+  Object.keys(P).forEach(function (k) {
+    var q = qs.get(k);
+    if (q !== null && isFinite(parseFloat(q))) {
+      if (P[k].num) P[k].num.value = q;
+      if (P[k].range) P[k].range.value = clamp(P[k].range, parseFloat(q));
+    }
+  });
   var sh = $("#calc-share");
   if (sh) sh.addEventListener("click", function () {
     var u = location.href;
@@ -266,6 +317,9 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { sh.textContent = "Link copied"; });
   });
   var rs = $("#calc-reset");
-  if (rs) rs.addEventListener("click", function () { fields.forEach(function (f) { f.value = f.getAttribute("data-default"); }); render(); });
+  if (rs) rs.addEventListener("click", function () {
+    fields.forEach(function (f) { f.value = f.getAttribute("data-default"); });
+    calculate(true);
+  });
   render();
 })();

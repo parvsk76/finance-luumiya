@@ -301,3 +301,8 @@ details p{margin:.7rem 0 0;color:var(--muted)}
   .guide-v2 .toc-inline ol{columns:1}
   .guide-v2 table{display:block;overflow-x:auto;white-space:normal}
 }
+
+/* ----- calculator: processing indicator ----- */
+.calc-status{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.calc-out.is-busy{opacity:.55;transition:opacity .15s}
+#calc-submit:disabled{opacity:.6;cursor:progress}
