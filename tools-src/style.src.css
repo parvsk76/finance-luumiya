@@ -196,7 +196,7 @@ details p{margin:.7rem 0 0;color:var(--muted)}
 .si-list small{color:var(--muted)}
 .price-big{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;line-height:1.1}
 .si-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end}
-.score-ring{--p:0;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--c,#10b981) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative;transition:--p 1s}
+.score-ring{--p:0;width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--c,#10b981) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
 .score-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card)}
 .score-ring b{position:relative;font-size:2rem}
 .score-ring small{position:absolute;bottom:26px;font-size:.7rem;color:var(--muted)}
