@@ -38,7 +38,7 @@
       var s = words.reduce(function (n, w) { return n + (question.indexOf(" " + w + " ") > -1 || question.indexOf(" " + w + "s ") > -1 ? 1 : 0); }, 0);
       if (s > score) { score = s; best = f; }
     });
-    return best ? { text: best[1], link: [best[0], best[2]] } : { text: "I could not find that in our answers. Try words like SIP, tax, PPF, emergency fund or demat.", link: ["All common questions", "faq.html"] };
+    return best ? { text: best[1], link: [best[0], best[2]] } : { text: "I could not find that in our answers. Try words like SIP, tax, PPF, emergency fund or demat.", link: ["All common questions", "/faq"] };
   }
   function ask(q) {
     if (busy || !q) return;

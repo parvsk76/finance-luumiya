@@ -3,7 +3,7 @@
   "use strict";
 
   var CONFIG = {
-    newsJson: "data/news.json",
+    newsJson: "/data/news.json",
     rssApi: "https://api.rss2json.com/v1/api.json?rss_url=",
     /* Official government feed. PIB permits reproduction with credit. */
     feed: "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
@@ -70,19 +70,19 @@
   }
   var FALLBACK = {
     markets: [
-      ["Index level is not valuation", "Compare the index P/E and earnings growth, not just the headline number, before calling a market cheap or expensive.", "guide-index-vs-active.html"],
-      ["Check sector weights", "Several funds can hold the same large companies. Review your combined sector exposure.", "portfolio-analyzer.html"],
-      ["Asset allocation first", "Your split between equity, debt and gold usually matters more than any single pick.", "guide-asset-allocation.html"]
+      ["Index level is not valuation", "Compare the index P/E and earnings growth, not just the headline number, before calling a market cheap or expensive.", "/guide-index-vs-active"],
+      ["Check sector weights", "Several funds can hold the same large companies. Review your combined sector exposure.", "/portfolio-analyzer"],
+      ["Asset allocation first", "Your split between equity, debt and gold usually matters more than any single pick.", "/guide-asset-allocation"]
     ],
     personal: [
-      ["Equity capital gains", "Long-term gains above ₹1.25 lakh a year are taxed at 12.5%; short-term gains at 20%, plus cess and any surcharge.", "guide-capital-gains-tax.html"],
-      ["Build a cash buffer", "Hold several months of essential expenses somewhere liquid before taking equity risk.", "guide-emergency-fund.html"],
-      ["Step up your SIP", "Raising the SIP each year in line with income can change the final corpus substantially.", "index.html#calculators"]
+      ["Equity capital gains", "Long-term gains above ₹1.25 lakh a year are taxed at 12.5%; short-term gains at 20%, plus cess and any surcharge.", "/guide-capital-gains-tax"],
+      ["Build a cash buffer", "Hold several months of essential expenses somewhere liquid before taking equity risk.", "/guide-emergency-fund"],
+      ["Step up your SIP", "Raising the SIP each year in line with income can change the final corpus substantially.", "/calculators"]
     ],
     global: [
-      ["Crude oil and India", "India imports most of its crude, so oil shocks can reach the rupee, inflation and company margins.", "guide-geopolitics.html"],
-      ["US interest rates", "Higher US yields can pull foreign money away from emerging markets.", "guide-geopolitics.html"],
-      ["Trade and tariffs", "Tariff changes can affect export-heavy sectors differently from domestic ones.", "guide-geopolitics.html"]
+      ["Crude oil and India", "India imports most of its crude, so oil shocks can reach the rupee, inflation and company margins.", "/guide-geopolitics"],
+      ["US interest rates", "Higher US yields can pull foreign money away from emerging markets.", "/guide-geopolitics"],
+      ["Trade and tariffs", "Tariff changes can affect export-heavy sectors differently from domestic ones.", "/guide-geopolitics"]
     ]
   };
   var TOPICS = {
@@ -98,7 +98,7 @@
     if (guide) card.appendChild(el("a", { href: guide }, guideText));
     return card;
   }
-  var RELATED = { markets: "guide-geopolitics.html", personal: "guide-new-tax-regime.html", global: "guide-geopolitics.html" };
+  var RELATED = { markets: "/guide-geopolitics", personal: "/guide-new-tax-regime", global: "/guide-geopolitics" };
 
   function mapTabToJsonCategory(key) {
     if (key === "personal") return "Tax & Savings";

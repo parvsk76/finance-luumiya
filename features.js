@@ -48,7 +48,7 @@
   function indices() {
     var box = $("indices");
     if (!box) return;
-    fetch("data/market.json?v=" + Date.now(), { cache: "no-store" })
+    fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" }); })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         var age = Date.now() - Date.parse(d.updated);

@@ -1,0 +1,29 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/ads.txt
+  Content-Type: text/plain; charset=utf-8
+
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/style.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/icons.svg
+  Cache-Control: public, max-age=604800
+/*.png
+  Cache-Control: public, max-age=2592000
+/favicon.*
+  Cache-Control: public, max-age=2592000
+/data/*
+  Cache-Control: public, max-age=300
+/api/*
+  X-Robots-Tag: noindex
