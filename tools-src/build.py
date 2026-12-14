@@ -19,11 +19,6 @@ def wr(p, s, mode='w'):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, mode, encoding='utf-8' if 'b' not in mode else None).write(s)
 
-# read the news block BEFORE old output is cleaned (index.html is regenerated below)
-orig_index = rd(f'{ORIG}/index.html')
-m = re.search(r'<section[^>]*id="news"[^>]*>.*?</section>', orig_index, re.S)
-NEWS = m.group(0) if m else ''
-if not m: print('WARNING: no #news block in index.html; homepage news block left empty')
 
 # ------------------------------------------------------------------ clean old output
 for f in glob.glob('*.html'):
@@ -77,7 +72,7 @@ def emit(path, html):
     wr(fn, html)
 
 # ------------------------------------------------------------------ build pages
-emit('/', core.home(NEWS))
+emit('/', core.home(NEWS_FEED_BLOCK))  # news is filled at runtime by features.js from data/news.json
 emit('/calculators', core.hub())
 for c in CALCS:
     emit('/calculators/' + c['slug'], core.calc_page(c))
