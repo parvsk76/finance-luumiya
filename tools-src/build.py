@@ -15,7 +15,61 @@ _m = re.search(r'adsenseClient:\s*"([^"]*)"', open(f'{B}/site-config.js').read()
 lib.ADSENSE = _m.group(1) if _m else ''
 meta = json.load(open(f'{B}/content/_meta.json', encoding='utf-8'))
 rd = lambda p: open(p, encoding='utf-8').read()
+
+
+def fix_html(html):
+    # 1. Ensure <div> with aria-label also has a valid role
+    html = re.sub(
+        r'<div\b(?![^>]*\brole=)([^>]*\baria-label=)',
+        r'<div role="group"\1',
+        html,
+        flags=re.I,
+    )
+
+    # 2. Convert <section> lacking any heading (h1-h6) into <div>
+    def _clean_sections(text):
+        pattern = re.compile(r'<section\b([^>]*)>((?:(?!</?section\b).)*?)</section>', re.I | re.S)
+        while True:
+            new_text, count = pattern.subn(
+                lambda m: m.group(0) if re.search(r'<h[1-6]\b', m.group(2), re.I) else f'<div{m.group(1)}>{m.group(2)}</div>',
+                text,
+            )
+            if count == 0 or new_text == text:
+                return new_text
+            text = new_text
+
+    html = _clean_sections(html)
+
+    # 3. Prevent heading level jumps (e.g., h1 -> h3 without h2)
+    def _fix_headings(text):
+        seen_h1 = False
+        seen_h2 = False
+
+        def _repl(m):
+            nonlocal seen_h1, seen_h2
+            slash, lvl, attrs = m.group(1), int(m.group(2)), m.group(3)
+            if lvl == 1:
+                if not slash:
+                    seen_h1 = True
+                    seen_h2 = False
+                return m.group(0)
+            if lvl == 2:
+                if not slash:
+                    seen_h2 = True
+                return m.group(0)
+            if lvl == 3 and seen_h1 and not seen_h2:
+                return f'<{slash}h2{attrs}>'
+            return m.group(0)
+
+        return re.sub(r'<(/?)h([1-6])\b([^>]*)>', _repl, text, flags=re.I)
+
+    html = _fix_headings(html)
+    return html
+
+
 def wr(p, s, mode='w'):
+    if 'b' not in mode and p.endswith('.html'):
+        s = fix_html(s)
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, mode, encoding='utf-8' if 'b' not in mode else None).write(s)
 
@@ -145,8 +199,8 @@ idx = [('Stock Insight: search any stock', '/stock-insight', 'stock share price 
 idx += [(c['name'], '/calculators/' + c['slug'], c['short'].lower() + ' ' + c['key']) for c in CALCS]
 idx += [(clean_title(meta[s]['title']), '/' + s, 'guide learn') for s in sorted(meta) if s.startswith('guide-')]
 wr('search-index.js', 'window.LF_INDEX=' + json.dumps([[a, b, c] for a, b, c in idx], ensure_ascii=False) + ';\n')
-wr('config.js', '')  # placeholder removed below
-os.remove('config.js')
+if os.path.exists('config.js'):
+    os.remove('config.js')
 
 # sitemap / robots / headers
 rows = sorted(lib.PAGES, key=lambda p: (-float(p[2]), p[0]))
