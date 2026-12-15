@@ -26,17 +26,51 @@ def fix_html(html):
         flags=re.I,
     )
 
-    # 2. Convert <section> lacking any heading (h1-h6) into <div>
+    # 2. Convert <section> lacking any heading (h1-h6) into <div> (nested-safe)
     def _clean_sections(text):
-        pattern = re.compile(r'<section\b([^>]*)>((?:(?!</?section\b).)*?)</section>', re.I | re.S)
-        while True:
-            new_text, count = pattern.subn(
-                lambda m: m.group(0) if re.search(r'<h[1-6]\b', m.group(2), re.I) else f'<div{m.group(1)}>{m.group(2)}</div>',
-                text,
-            )
-            if count == 0 or new_text == text:
-                return new_text
-            text = new_text
+        sec_open_re = re.compile(r'<section\b([^>]*)>', re.I)
+        heading_re = re.compile(r'<h[1-6]\b', re.I)
+
+        tokens = []
+        pos = 0
+        for m in re.finditer(r'<(?:section\b[^>]*>|/section\s*>)', text, re.I):
+            if m.start() > pos:
+                tokens.append(('text', text[pos:m.start()], None))
+            raw = m.group(0)
+            if raw.startswith('</'):
+                tokens.append(('close', raw, None))
+            else:
+                attrs = sec_open_re.match(raw).group(1)
+                tokens.append(('open', raw, attrs))
+            pos = m.end()
+        if pos < len(text):
+            tokens.append(('text', text[pos:], None))
+
+        close_for = {}
+        stack = []
+        for idx, tok in enumerate(tokens):
+            if tok[0] == 'open':
+                stack.append(idx)
+            elif tok[0] == 'close' and stack:
+                open_idx = stack.pop()
+                close_for[open_idx] = idx
+
+        drop_section = set()
+        for open_idx, close_idx in close_for.items():
+            inner = ''.join(t[1] for t in tokens[open_idx + 1:close_idx])
+            if not heading_re.search(inner):
+                drop_section.add(open_idx)
+                drop_section.add(close_idx)
+
+        out = []
+        for idx, tok in enumerate(tokens):
+            if tok[0] == 'open':
+                out.append(f'<div{tok[2]}>' if idx in drop_section else tok[1])
+            elif tok[0] == 'close':
+                out.append('</div>' if idx in drop_section else '</section>')
+            else:
+                out.append(tok[1])
+        return ''.join(out)
 
     html = _clean_sections(html)
 
