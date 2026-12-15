@@ -29,7 +29,7 @@ for f in ('CNAME', '.nojekyll'):
     if os.path.exists(f): os.remove(f)
 
 TOOLN = {c['slug']: c['name'] for c in CALCS}
-NEWS_FEED_BLOCK = '<section class="section"><div class="container"><p id="news-status" class="muted">Loading official updates…</p><div id="news-list" class="stack"></div></div></section>'
+NEWS_FEED_BLOCK = '<section class="section"><div class="container"><h2>Official updates</h2><p id="news-status" class="muted">Loading official updates…</p><div id="news-list" class="stack"></div></div></section>'
 
 # ------------------------------------------------------------------ helpers
 def clean_title(t):
