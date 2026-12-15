@@ -25,8 +25,8 @@ HERO_ART = '''<svg class="hero-art float" viewBox="0 0 520 420" role="img" aria-
 <circle cx="500" cy="300" r="22" fill="#f5b942" opacity=".9"/><text x="500" y="308" text-anchor="middle" font-size="20" font-weight="800" fill="#7a4a00">₹</text>
 </svg>'''
 
-def tile(href, icon, title, text, g=''):
-    return f'<a class="card reveal" href="{href}"><span class="tile-ico {g}">{ic(icon)}</span><h3>{title}</h3><p>{text}</p></a>'
+def tile(href, icon, title, text, g='', tag='h3'):
+    return f'<a class="card reveal" href="{href}"><span class="tile-ico {g}">{ic(icon)}</span><{tag}>{title}</{tag}><p>{text}</p></a>'
 
 # ---------------------------------------------------------------------------------------- home
 def home(news_markup):
