@@ -94,7 +94,7 @@ def home(news_markup):
 
 # ---------------------------------------------------------------------------------------- calculators hub
 def hub():
-    cards = ''.join(tile(f'/calculators/{c["slug"]}', c['icon'], c['name'], c['short'] + '. ' + c['desc'].split('.')[0][:90] + '.', ['', 'g2', 'g3', 'g4'][i % 4]) for i, c in enumerate(CALCS))
+    cards = ''.join(tile(f'/calculators/{c["slug"]}', c['icon'], c['name'], c['short'] + '. ' + c['desc'].split('.')[0][:90] + '.', ['', 'g2', 'g3', 'g4'][i % 4], tag='h2') for i, c in enumerate(CALCS))
     faqs = [('Are these calculators free?', 'Yes, every calculator is free, needs no sign-up and runs in your browser.'),
             ('How accurate are the results?', 'Each tool uses a standard formula that is shown on its page along with a worked example. Real products have fees, taxes and changing rates, so use the results as estimates.'),
             ('Which calculator should I start with?', 'If you are saving for a goal, start with the Goal SIP calculator. For loans use the EMI calculator, and for taxes compare regimes with the income tax calculator.'),
