@@ -26,10 +26,11 @@ def fix_html(html):
         flags=re.I,
     )
 
-    # 2. Convert <section> lacking any heading (h1-h6) into <div> (nested-safe)
+    # 2. Convert <section> lacking any direct/non-article heading (h1-h6) into <div> (nested-safe)
     def _clean_sections(text):
         sec_open_re = re.compile(r'<section\b([^>]*)>', re.I)
         heading_re = re.compile(r'<h[1-6]\b', re.I)
+        article_re = re.compile(r'<article\b.*?</article\s*>', re.I | re.S)
 
         tokens = []
         pos = 0
@@ -58,7 +59,8 @@ def fix_html(html):
         drop_section = set()
         for open_idx, close_idx in close_for.items():
             inner = ''.join(t[1] for t in tokens[open_idx + 1:close_idx])
-            if not heading_re.search(inner):
+            inner_no_article = article_re.sub('', inner)
+            if not heading_re.search(inner_no_article):
                 drop_section.add(open_idx)
                 drop_section.add(close_idx)
 
