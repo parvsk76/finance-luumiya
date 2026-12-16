@@ -101,11 +101,11 @@ for f in glob.glob('calculators/*.html'):
     if len(re.findall(r'<option value="(?:%s)"' % '|'.join(CODES), s)) < 10: bad.append((f, 'currency options incomplete'))
     if 'tool-notice' not in s or 'tool-declaration' not in s: bad.append((f, 'disclaimer/declaration missing'))
     if '/currency.js' not in s or s.index('/currency.js') > s.index('/tools.js'): bad.append((f, 'currency.js must load before tools.js'))
-    if (slug in INR_ONLY) != ('data-inr-only' in s): bad.append((f, 'inr-only flag mismatch'))
+    if (slug in INR_ONLY) != ('data-inr-rules' in s): bad.append((f, 'inr-rules flag mismatch'))
 for f in ('portfolio-analyzer.html', 'stock-analyzer.html'):
     s = rd(f)
     if 'data-cur-select' not in s or '/currency.js' not in s: bad.append((f, 'currency selector/script missing'))
-for f in ('stock-insight.html', 'portfolio-analyzer.html', 'stock-analyzer.html'):
+for f in ('portfolio-analyzer.html', 'stock-analyzer.html'):
     if 'tool-notice' not in rd(f): bad.append((f, 'disclaimer missing'))
 
 # ---- policy alignment

@@ -13,7 +13,7 @@ DATA = json.load(open(os.path.join(B, 'currencies.json'), encoding='utf-8'))
 CURRENCIES = DATA['currencies']
 CODES = [c['code'] for c in CURRENCIES]
 DEFAULT = DATA['default']
-INR_ONLY = {'tax', 'ppf', 'nps'}   # calculator keys that apply Indian tax/scheme rules and stay in INR
+INR_ONLY = {'tax', 'ppf', 'nps'}   # calculator keys that apply Indian tax/scheme rules and use Indian rules; the symbol follows the selected currency
 
 
 def build_js():
@@ -32,8 +32,8 @@ def options_html(selected=DEFAULT):
 
 def currency_bar(inr_only=False, subject='calculator'):
     """Accessible, responsive selector. `inr_only` adds a visible explanation for India-specific tools."""
-    lock = ('<p class="cur-lock"><strong>INR only:</strong> this tool applies Indian tax or scheme rules, so amounts stay in Indian rupees '
-            'whichever currency you have chosen elsewhere.</p>') if inr_only else ''
+    lock = ('<p class="cur-lock"><strong>Indian rules apply:</strong> tax slabs, scheme limits and rates in this tool are defined in rupees. '
+            'The symbol follows the currency you select, but amounts are not converted, so enter values on the rupee scale to get results that match Indian rules.</p>') if inr_only else ''
     return (f'<div class="cur-bar" data-cur-bar role="group" aria-labelledby="cur-label">'
             f'<div class="cur-ctl"><label id="cur-label" for="lf-currency">Currency</label>'
             f'<select id="lf-currency" name="currency" data-cur-select aria-describedby="cur-help cur-status">{options_html()}</select></div>'

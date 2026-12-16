@@ -15,7 +15,7 @@ def tool_notice():
 
 def tool_declaration(inr_only=False):
     """Declarations block placed after the tool, with clear space around it and away from any ad unit."""
-    fx = ('This tool follows Indian rules and is shown in rupees only.' if inr_only else
+    fx = ('This tool applies Indian rules defined in rupees. The symbol follows your selected currency, but amounts are not converted.' if inr_only else
           'The currency selector changes symbols, number format and example sizes only. It does not convert money, and the site uses no live '
           'exchange-rate, tax-rate or interest-rate feed. Nothing here promises or guarantees any exchange rate, tax result or return.')
     return (f'<section class="tool-declaration" aria-label="Declarations"><div class="container"><div class="card">'
@@ -41,7 +41,7 @@ EXTRA = {
  'disclaimer': '<h2>Calculators, currencies and estimates</h2><p>Every calculator produces an illustrative mathematical estimate from the figures you type. '
                'The currency selector (INR, USD, AUD, NZD, CAD, EUR, GBP, SGD, AED and JPY) is a display and input-formatting choice. It does not convert amounts, '
                'we do not use or show live exchange rates, and we never claim live or guaranteed foreign-exchange, tax or interest data. Tax and scheme calculators '
-               '(income tax, PPF, NPS) apply Indian rules and stay in rupees. Real products carry fees, taxes, exchange-rate movements and changing rules that a '
+               '(income tax, PPF, NPS) apply Indian rules defined in rupees; their symbols follow your selection but amounts are never converted. Real products carry fees, taxes, exchange-rate movements and changing rules that a '
                'simple calculator cannot capture.</p><p>Nothing on the site is a promise of returns. Before acting, check official sources and speak to a qualified, '
                'registered professional who knows your situation.</p>',
  'terms': '<h2>Calculators and the currency selector</h2><p>You may use the calculators for personal planning. Results are educational estimates and you use them at your own risk. '

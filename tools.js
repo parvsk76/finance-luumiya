@@ -6,8 +6,9 @@
   if (!root) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var LF = window.LF_CURRENCY || null;
-  /* India-only tools (tax, PPF, NPS) stay in INR; everything else follows the shared currency module. */
-  if (LF && root.hasAttribute("data-inr-only")) LF.lock("INR");
+  /* Symbols and number format always follow the selected currency. Tools that apply Indian rules (tax, PPF, NPS) keep their
+     rupee-sized default amounts, because slabs and limits are defined in rupees; the page shows a warning for them. */
+  var inrRules = root.hasAttribute("data-inr-rules");
   var inr = function (n) {
     if (LF) return LF.fmt(n);
     if (!isFinite(n)) n = 0;
@@ -159,7 +160,7 @@
     return { stats: [["New regime tax", inr(n.total), n.total <= o.total ? 1 : 0], ["Old regime tax", inr(o.total), o.total < n.total ? 1 : 0], ["Better for you", better], ["You save", inr(save)]],
       labels: ["New regime", "Old regime"], series: [["Total tax", [n.total, o.total], "#f59e0b"]], mode: "bars",
       table: { head: ["Item", "New regime", "Old regime"], rows: [["Taxable income", inr(n.taxable), inr(o.taxable)], ["Deductions used", inr(v.g - n.taxable), inr(o.ded)], ["Tax on slabs", inr(n.tax), inr(o.tax)], ["Surcharge", inr(n.sur), inr(o.sur)], ["Cess (4%)", inr(n.cess), inr(o.cess)], ["Total tax", inr(n.total), inr(o.total)], ["Monthly tax", inr(n.total / 12), inr(o.total / 12)]] },
-      note: "Slabs used: new regime 0-4L nil, 4-8L 5%, 8-12L 10%, 12-16L 15%, 16-20L 20%, 20-24L 25%, above 24L 30% with rebate up to ₹12 lakh taxable income; old regime 0-2.5L nil, 2.5-5L 5%, 5-10L 20%, above 10L 30%. Capital gains and special-rate income are not included. Verify with the Income Tax Department before filing." };
+      note: "Slabs used: new regime 0-4L nil, 4-8L 5%, 8-12L 10%, 12-16L 15%, 16-20L 20%, 20-24L 25%, above 24L 30% with rebate up to INR 12 lakh taxable income; old regime 0-2.5L nil, 2.5-5L 5%, 5-10L 20%, above 10L 30%. Capital gains and special-rate income are not included. Verify with the Income Tax Department before filing." };
   };
 
   E.retire = function (v) {
@@ -246,7 +247,7 @@
     ["min", "max", "step"].forEach(function (a) { if (!f.hasAttribute("data-base-" + a)) f.setAttribute("data-base-" + a, f.getAttribute(a)); });
   });
   function applyCurrency() {
-    if (!LF || !money.length) return;
+    if (!LF || !money.length || inrRules) return;
     var seen = {};
     money.forEach(function (f) {
       var k = f.getAttribute("data-f"), b = function (a) { return parseFloat(f.getAttribute("data-base-" + a)); };

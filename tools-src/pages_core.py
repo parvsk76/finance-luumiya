@@ -138,12 +138,18 @@ def calc_page(c):
              'guide-nps': 'National Pension System', 'guide-new-tax-regime': 'Old vs New Tax Regime', 'guide-capital-gains-tax': 'LTCG and STCG Tax Rules', 'guide-insurance': 'Term and Health Insurance',
              'guide-read-financials': 'How to Read Financial Statements', 'guide-geopolitics': 'Geopolitics and Indian Markets', 'guide-multi-currency-financial-planning': 'Multi-Currency Financial Planning'}
     inr_only = c['key'] in CUR.INR_ONLY
-    guides_l = list(c['guides']) + ([] if inr_only else ['guide-multi-currency-financial-planning'])
+    guides_l = list(c['guides']) + ['guide-multi-currency-financial-planning']
     gl = ''.join(f'<li><a href="/{g}">{gmeta.get(g, g)}</a></li>' for g in guides_l)
+    # prose is written for Indian readers: show rupee amounts as "INR 5 lakh" so text never contradicts the selected currency symbol
+    T = lambda s: re.sub(r'₹\s?(?=\d)', 'INR ', s) if isinstance(s, str) else s
+    c = dict(c)
+    for k in ('intro', 'how', 'example', 'who', 'mistakes', 'tips', 'short', 'desc'):
+        if k in c: c[k] = [T(x) for x in c[k]] if isinstance(c[k], list) else T(c[k])
+    c['faqs'] = [(T(q), T(a)) for q, a in c['faqs']]
     faq_qa = c['faqs']
     steps = ''.join(f'<li>{s}</li>' for s in ['Enter your numbers in the boxes or drag the sliders. The result updates as you type.', 'Read the highlighted figure first, then check the chart to see how the value builds over time.', 'Open the year-by-year table where available, and try two or three different assumptions before deciding.', 'Use the Share button to copy a link with your exact inputs so you can revisit or send the scenario.'])
     body = f'''<section class="hero small"><div class="container"><p class="crumbs"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › {c['name']}</p><span class="eyebrow">{ic(c['icon'])} Calculator</span><h1>{c['name']}</h1><p>{c['desc']}</p><div class="meta-row"><span>{ic('clock')} Updated {TODAY_H}</span><span>{ic('users')} By {AUTHOR}</span><span>{ic('shield')} Free, no sign-up</span></div></div></section>
-<div class="section" style="padding-top:34px"><div class="container">{CP.tool_notice()}{CUR.currency_bar(inr_only)}<div class="calc-wrap" id="calc" data-calc="{c['key']}"{' data-inr-only' if inr_only else ''}>
+<div class="section" style="padding-top:34px"><div class="container">{CP.tool_notice()}{CUR.currency_bar(inr_only)}<div class="calc-wrap" id="calc" data-calc="{c['key']}"{' data-inr-rules' if inr_only else ''}>
 <form class="card" id="calc-form" aria-label="{c['name']} inputs"><h2 style="font-size:1.2rem">Your numbers</h2>{''.join(field_html(f) for f in c['fields'])}<div class="btn-row"><button class="btn sm" type="submit" id="calc-submit">Calculate</button><button class="btn ghost sm" type="button" id="calc-reset">Reset</button><button class="btn sm" type="button" id="calc-share">{ic('arrow')} Share this result</button></div><p id="calc-status" class="calc-status" role="status" aria-live="polite" hidden>Calculating…</p></form>
 <div class="card calc-out" aria-live="polite"><h2 style="font-size:1.2rem">Result</h2><div id="calc-out"><p class="empty">Calculating...</p></div></div></div>
 <noscript><p class="note">This calculator needs JavaScript. Without it, read the formula and worked example below.</p></noscript></div></div>
@@ -177,7 +183,7 @@ def stock_insight():
             ('Why are some ratios missing?', 'Fundamental data is not available for every company or fund. When it is missing, Stock Insight still shows price-based signals and tells you which measures could not be computed.'),
             ('Is my watchlist private?', 'Yes. Your watchlist and recent searches are stored only in your browser. Clearing site data removes them.')]
     body = f'''<section class="hero small"><div class="container"><p class="crumbs"><a href="/">Home</a> › Stock Insight</p><span class="eyebrow">{ic('search')} New</span><h1>Stock Insight: research any NSE or BSE stock</h1><p>Type a company name to see its trend, momentum, risk, key ratios and latest headlines in one place, explained in plain English.</p></div></section>
-<div class="section" style="padding-top:30px"><div class="container">{CP.tool_notice()}
+<div class="section" style="padding-top:30px"><div class="container">
 <div class="card si-search" style="overflow:visible"><form id="si-form" role="search" aria-label="Stock search" autocomplete="off"><label for="si-input">Company name or NSE symbol</label><div class="si-box"><div style="flex:1;position:relative"><input id="si-input" type="search" placeholder="e.g. Reliance, TCS, HDFC Bank, Tata Motors" aria-autocomplete="list" aria-controls="si-list" autocomplete="off"><div class="si-list" id="si-list" role="listbox"></div></div><button class="btn" type="submit">{ic('search')} Analyse stock</button></div></form>
 <div class="hero-chips" id="si-chips" style="margin-top:14px" role="group" aria-label="Popular stocks"></div><div id="si-lists" style="margin-top:12px"></div></div>
 <div id="si-out" style="margin-top:20px" aria-live="polite"><div class="card empty">{ic('chart')}<h2 style="margin-top:10px">Search a stock to begin</h2><p>Pick a popular name above or type a company. You will get a score out of 100, a chart with moving averages, key numbers, plain-English signals and the latest headlines.</p></div></div>
@@ -190,8 +196,7 @@ def stock_insight():
 <h2>Limits of technical and ratio-based analysis</h2><p>Moving averages and RSI are based only on past prices. They cannot see a surprise result, a regulatory order or a change in management. Ratios depend on the latest reported financials and on how the data provider classifies items, which is especially tricky for banks and insurers. Small-cap and thinly traded stocks can move sharply on small volumes, so their signals are less reliable. News tone is derived from keywords and can misread sarcasm or context.</p>
 <h2>A simple research routine</h2><ol><li>Use Stock Insight to check trend, risk and valuation for a company you already know about.</li><li>Open the <a href="/stock-analyzer">Valuation Analyzer</a> and enter the company's own reported numbers to compute a health score.</li><li>Read our guide on <a href="/guide-read-financials">how to read financial statements</a> and the company's latest results.</li><li>Check how the stock fits your plan in the <a href="/portfolio-analyzer">Portfolio Analyzer</a> so one name does not dominate your savings.</li><li>Decide your amount, time horizon and exit rules before you invest, and consider speaking to a SEBI-registered adviser.</li></ol>
 {faq_html(faqs)}
-<p class="note"><strong>Important:</strong> Stock Insight is an educational tool. It is not investment advice, a research report or a recommendation. Securities investments are subject to market risk, including loss of capital. Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. See the <a href="/disclaimer">disclaimer</a>.</p></article></div></div>
-{CP.tool_declaration(True)}'''
+<p class="note"><strong>Important:</strong> Stock Insight is an educational tool. It is not investment advice, a research report or a recommendation. Securities investments are subject to market risk, including loss of capital. Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. See the <a href="/disclaimer">disclaimer</a>.</p></article></div></div>'''
     ld = [faq_ld(faqs), {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Stock Insight', 'url': SITE + '/stock-insight', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
                          'inLanguage': 'en-IN', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': {'@type': 'Person', 'name': AUTHOR}}]
     return page('/stock-insight', 'Stock Insight: Analyse Any NSE/BSE Stock Free',
