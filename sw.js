@@ -1,5 +1,5 @@
 /* Network first; cache is only the offline fallback. API and data are never cached here. */
-var CACHE = "lf-v4", CORE = ["/", "/style.css", "/site.js", "/features.js", "/offline", "/favicon.svg"];
+var CACHE = "lf-v5", CORE = ["/", "/style.css", "/site.js", "/features.js", "/currency.js", "/tools.js", "/calculators", "/offline", "/favicon.svg"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

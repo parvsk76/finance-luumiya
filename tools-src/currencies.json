@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "default": "INR",
+ "storageKey": "lf_currency_v1",
+ "note": "Display and input formatting only. exampleScale only sizes default examples and slider ranges; it is NOT an exchange rate and nothing here is a live or guaranteed FX feed.",
+ "currencies": [
+  {
+   "code": "INR",
+   "symbol": "₹",
+   "name": "Indian Rupee",
+   "locale": "en-IN",
+   "decimals": 2,
+   "compact": "indian",
+   "symbolSpace": false,
+   "exampleScale": 1,
+   "examples": {
+    "monthly": 10000,
+    "lumpsum": 500000,
+    "loan": 5000000,
+    "share": 1500
+   }
+  },
+  {
+   "code": "USD",
+   "symbol": "$",
+   "name": "US Dollar",
+   "locale": "en-US",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.015,
+   "examples": {
+    "monthly": 150,
+    "lumpsum": 7500,
+    "loan": 75000,
+    "share": 25
+   }
+  },
+  {
+   "code": "AUD",
+   "symbol": "A$",
+   "name": "Australian Dollar",
+   "locale": "en-AU",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.02,
+   "examples": {
+    "monthly": 200,
+    "lumpsum": 10000,
+    "loan": 100000,
+    "share": 30
+   }
+  },
+  {
+   "code": "NZD",
+   "symbol": "NZ$",
+   "name": "New Zealand Dollar",
+   "locale": "en-NZ",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.022,
+   "examples": {
+    "monthly": 200,
+    "lumpsum": 10000,
+    "loan": 100000,
+    "share": 30
+   }
+  },
+  {
+   "code": "CAD",
+   "symbol": "C$",
+   "name": "Canadian Dollar",
+   "locale": "en-CA",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.02,
+   "examples": {
+    "monthly": 200,
+    "lumpsum": 10000,
+    "loan": 100000,
+    "share": 30
+   }
+  },
+  {
+   "code": "EUR",
+   "symbol": "€",
+   "name": "Euro",
+   "locale": "en-IE",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.013,
+   "examples": {
+    "monthly": 150,
+    "lumpsum": 6000,
+    "loan": 60000,
+    "share": 20
+   }
+  },
+  {
+   "code": "GBP",
+   "symbol": "£",
+   "name": "British Pound",
+   "locale": "en-GB",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.011,
+   "examples": {
+    "monthly": 100,
+    "lumpsum": 6000,
+    "loan": 60000,
+    "share": 15
+   }
+  },
+  {
+   "code": "SGD",
+   "symbol": "S$",
+   "name": "Singapore Dollar",
+   "locale": "en-SG",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 0.019,
+   "examples": {
+    "monthly": 200,
+    "lumpsum": 10000,
+    "loan": 100000,
+    "share": 30
+   }
+  },
+  {
+   "code": "AED",
+   "symbol": "AED",
+   "name": "UAE Dirham",
+   "locale": "en-AE",
+   "decimals": 2,
+   "compact": "western",
+   "symbolSpace": true,
+   "exampleScale": 0.055,
+   "examples": {
+    "monthly": 600,
+    "lumpsum": 30000,
+    "loan": 300000,
+    "share": 80
+   }
+  },
+  {
+   "code": "JPY",
+   "symbol": "¥",
+   "name": "Japanese Yen",
+   "locale": "ja-JP",
+   "decimals": 0,
+   "compact": "western",
+   "symbolSpace": false,
+   "exampleScale": 2.2,
+   "examples": {
+    "monthly": 20000,
+    "lumpsum": 1000000,
+    "loan": 10000000,
+    "share": 3000
+   }
+  }
+ ]
+}

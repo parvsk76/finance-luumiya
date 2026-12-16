@@ -9,6 +9,8 @@
 
 <section class="section">
   <div class="container">
+    <aside class="tool-notice" role="note" aria-label="Important disclaimer"><strong>Educational estimate only.</strong> Outputs on Luumiya Finance are educational, illustrative mathematical estimates. They are not personalised financial, investment, tax or legal advice. Luumiya Finance is not a SEBI-registered investment adviser. Read the <a href="/disclaimer">full disclaimer</a>.</aside>
+<!--CURBAR-->
     <div class="grid tool-grid">
       <div class="card">
         <h3>Company metrics</h3>
@@ -18,9 +20,9 @@
         </div>
         <form id="st-form" class="form-grid" novalidate>
           <label class="full" for="st-name">Company name<input id="st-name" maxlength="60"></label>
-          <label for="st-price">Current market price (₹)<input id="st-price" type="number" inputmode="decimal" step="any"></label>
-          <label for="st-eps">EPS (₹)<input id="st-eps" type="number" inputmode="decimal" step="any"></label>
-          <label for="st-bv">Book value per share (₹)<input id="st-bv" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-price">Current market price (<span data-cur-code>INR</span>)<input id="st-price" data-cur-placeholder="share" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-eps">EPS (<span data-cur-code>INR</span>)<input id="st-eps" type="number" inputmode="decimal" step="any"></label>
+          <label for="st-bv">Book value per share (<span data-cur-code>INR</span>)<input id="st-bv" type="number" inputmode="decimal" step="any"></label>
           <label for="st-roe">ROE (%)<input id="st-roe" type="number" inputmode="decimal" step="any"></label>
           <label for="st-de">Debt-to-equity ratio<input id="st-de" type="number" inputmode="decimal" step="any"></label>
           <label for="st-growth">5-year profit growth (% a year)<input id="st-growth" type="number" inputmode="decimal" step="any"></label>

@@ -1,0 +1,24 @@
+/* Currency selector, disclaimers and ad spacing (AdSense-safe layout). Appended to style.css by build.py. */
+.tool-notice{border:1px solid var(--line);border-left:5px solid var(--gold);background:var(--amber-l);color:var(--text);border-radius:12px;padding:14px 18px;margin:0 0 18px;font-size:.95rem;line-height:1.55}
+.tool-notice a{text-decoration:underline}
+.cur-bar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 20px;align-items:start;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 22px}
+.cur-ctl{display:flex;flex-direction:column;gap:6px}
+.cur-ctl label{font-weight:700;font-size:.9rem}
+.cur-ctl select{width:100%;min-height:44px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:var(--text)}
+.cur-ctl select:focus-visible{outline:3px solid var(--teal,#06b6d4);outline-offset:2px}
+.cur-ctl select:disabled{opacity:.7;cursor:not-allowed}
+.cur-help,.cur-lock,.cur-status{margin:0;font-size:.85rem;color:var(--muted);line-height:1.5}
+.cur-lock{color:var(--text)}
+.cur-status{min-height:1.2em;color:var(--text)}
+.cur-help,.cur-lock{grid-column:2}.cur-status{grid-column:1/-1}
+.cur-sym{color:var(--muted);min-width:1.4em;display:inline-block}
+.tool-declaration{padding:8px 0 44px}
+.tool-declaration .card{font-size:.95rem}
+.tool-declaration h2{font-size:1.15rem;margin-top:0}
+.tool-declaration ul{margin:.6em 0 0;padding-left:1.2em;display:grid;gap:.5em}
+/* Ads: always clearly separated from controls and labelled */
+.ad-wrap{margin:48px 0!important;clear:both;padding:14px 0!important;min-height:120px;overflow:hidden}
+.ad-wrap small{display:block;margin-bottom:8px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:700px){.cur-bar{grid-template-columns:1fr}.cur-help,.cur-lock{grid-column:1}}
+.gloss-group{margin-top:2em}.gloss-group[hidden],.term[hidden]{display:none}
+.term{padding:14px 0;border-bottom:1px solid var(--line)}.term h3{margin:0 0 4px;font-size:1.05rem}.term p{margin:.3em 0}.term .why{color:var(--muted);font-size:.95rem}.term .why a{text-decoration:underline}

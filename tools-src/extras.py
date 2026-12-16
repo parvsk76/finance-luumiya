@@ -106,4 +106,8 @@ def policy_from_content(slug, path, name, desc):
     """Policy pages whose body lives in content/<slug>.html (single source of truth)."""
     import os
     body = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', slug + '.html'), encoding='utf-8').read()
+    import compliance as CP
+    from more_content import MORE
+    if MORE.get(slug): body += f'<section class="section alt"><div class="container prose card">{MORE[slug]}</div></section>'
+    body = body + CP.policy_extra(slug)
     return page(path, name, desc, body, trail=[('Home', '/'), (name, path)], priority='0.3')

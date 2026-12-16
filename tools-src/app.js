@@ -27,7 +27,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function inr(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  function inr(n) { return window.LF_CURRENCY ? window.LF_CURRENCY.fmt(n) : "₹" + Math.round(n).toLocaleString("en-IN"); }
   function pct(n) { return n.toFixed(1) + "%"; }
   function num(id) { var v = $(id).value.trim(); return v === "" ? NaN : Number(v); }
   function stat(label, value) { return '<div class="stat"><span>' + label + "</span><strong>" + value + "</strong></div>"; }
@@ -401,11 +401,12 @@
         ["Sample Private Bank Stock", "Stock", "Banking & Finance", 150000], ["Sample Pharma Stock", "Stock", "Pharma & Healthcare", 60000],
         ["Sample FMCG Stock", "Stock", "FMCG", 70000], ["Sample Auto Stock", "Stock", "Auto", 80000],
         ["Sample Energy Stock", "Stock", "Energy & Infra", 100000], ["Sample Gold ETF", "Mutual Fund", DEBT, 50000]
-      ].map(function (a) { return { name: a[0], type: a[1], sector: a[2], amount: a[3] }; });
+      ].map(function (a) { return { name: a[0], type: a[1], sector: a[2], amount: window.LF_CURRENCY ? window.LF_CURRENCY.scaleAmount(a[3]) : a[3] }; });
       $("pf-error").textContent = "";
       render();
     });
     $("pf-clear").addEventListener("click", function () { holdings = []; render(); });
+    if (window.LF_CURRENCY) window.LF_CURRENCY.onChange(render);
     render();
   }
 

@@ -1,12 +1,14 @@
 
 <section class="hero small"><div class="container"><span class="eyebrow">Free tool</span><h1>Portfolio Risk &amp; Sector Exposure Analyzer</h1><p>Find out where your money is concentrated and how much would need to move to reach a simple model portfolio.</p></div></section><section class="section"><div class="container"><div class="grid tool-grid">
+<aside class="tool-notice" role="note" aria-label="Important disclaimer"><strong>Educational estimate only.</strong> Outputs on Luumiya Finance are educational, illustrative mathematical estimates. They are not personalised financial, investment, tax or legal advice. Luumiya Finance is not a SEBI-registered investment adviser. Read the <a href="/disclaimer">full disclaimer</a>.</aside>
+<!--CURBAR-->
 <div class="card">
 <h3>Your holdings</h3>
 <form id="pf-form" class="form-grid" novalidate>
 <label class="full">Stock or fund name<input id="pf-name" maxlength="60" autocomplete="off"></label>
 <label>Type<select id="pf-type"><option>Stock</option><option>Mutual Fund</option></select></label>
 <label>Sector<select id="pf-sector"></select></label>
-<label class="full">Invested amount (₹)<input id="pf-amount" type="number" min="1" step="any" inputmode="decimal"></label>
+<label class="full">Invested amount (<span data-cur-code>INR</span>)<input id="pf-amount" type="number" min="1" step="any" inputmode="decimal" data-cur-placeholder="lumpsum" placeholder="e.g. 500,000"></label>
 <div class="full btn-row"><button class="btn" type="submit">Add holding</button><button class="btn ghost" type="button" id="pf-sample">Load Sample Indian Portfolio</button><button class="btn ghost" type="button" id="pf-clear">Clear all</button></div>
 </form>
 <p class="error" id="pf-error" role="alert"></p>

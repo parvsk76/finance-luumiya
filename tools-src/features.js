@@ -259,6 +259,7 @@
   var gq = $("gloss-q");
   if (gq) gq.addEventListener("input", function () {
     all(".term").forEach(function (el) { el.hidden = el.textContent.toLowerCase().indexOf(gq.value.toLowerCase()) < 0; });
+    all(".gloss-group").forEach(function (g) { g.hidden = !g.querySelector(".term:not([hidden])"); });
   });
 
   /* ---------- share ---------- */

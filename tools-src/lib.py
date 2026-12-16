@@ -2,8 +2,8 @@
 import re, json, html
 
 SITE = 'https://finance.luumiya.com'
-TODAY = '2026-12-10'
-TODAY_H = '10 December 2026'
+TODAY = '2026-12-16'
+TODAY_H = '16 December 2026'
 BRAND = 'Luumiya Finance'
 AUTHOR = 'Parveen Kumar'
 EMAIL = 'vaniparveenhindi@gmail.com'
@@ -91,7 +91,7 @@ def footer():
 <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/stock-insight">Stock Insight</a></li><li><a href="/stock-analyzer">Stock Valuation Analyzer</a></li><li><a href="/portfolio-analyzer">Portfolio Analyzer</a></li><li><a href="/calculators">All Calculators</a></li><li><a href="/calculators/sip-calculator">SIP Calculator</a></li><li><a href="/calculators/emi-calculator">EMI Calculator</a></li><li><a href="/calculators/income-tax-calculator">Income Tax Calculator</a></li></ul></nav>
 <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href="/guides">Money Guides</a></li><li><a href="/glossary">Glossary</a></li><li><a href="/faq">FAQ</a></li><li><a href="/news">Official Updates</a></li><li><a href="/markets">Markets</a></li><li><a href="/mutual-funds">Mutual Funds</a></li><li><a href="/site-map">Site Map</a></li></ul></nav>
 <nav aria-label="Company and legal"><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/cookie-policy">Cookie Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><button class="link-btn" type="button" data-cookie-settings>Cookie settings</button></li></ul></nav>
-</div><p class="legal">&copy; 2026 {BRAND}. Information on this site is for education only and is not investment, tax or legal advice. {BRAND} is not registered with SEBI as an investment adviser or research analyst. Investments in securities markets are subject to market risks; read all related documents carefully. Market data may be delayed and can contain errors.</p></div></footer>
+</div><p class="legal">&copy; 2026 {BRAND}. Information on this site is for education only and is not investment, tax or legal advice. {BRAND} is not registered with SEBI as an investment adviser or research analyst. Investments in securities markets are subject to market risks; read all related documents carefully. Market data may be delayed and can contain errors.</p><p class="legal">Site: <a href="{SITE}">{SITE.replace('https://', '')}</a> &middot; Author: {AUTHOR} &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; Outputs are educational, illustrative mathematical estimates, not personalised advice. <a href="/disclaimer">Disclaimer</a> &middot; <a href="/privacy-policy">Privacy</a> &middot; <a href="/terms">Terms</a>.</p></div></footer>
 <button id="totop" type="button" aria-label="Back to top">{ic('up')}</button>'''
 
 def crumbs_ld(trail):

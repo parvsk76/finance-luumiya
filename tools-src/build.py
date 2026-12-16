@@ -6,6 +6,10 @@ from calcs import CALCS, BY_SLUG
 import pages_core as core
 import extras as X
 import extras2 as X2
+import currency as CUR
+import compliance as CP
+import glossary as GL
+from more_content import MORE
 
 B = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(B)  # project root (tools-src is inside it)
@@ -14,6 +18,8 @@ os.chdir(OUT)
 _m = re.search(r'adsenseClient:\s*"([^"]*)"', open(f'{B}/site-config.js').read())
 lib.ADSENSE = _m.group(1) if _m else ''
 meta = json.load(open(f'{B}/content/_meta.json', encoding='utf-8'))
+if os.path.exists(f'{B}/content/_meta_extra.json'):   # newer guides keep their metadata here; merged at build time
+    meta.update(json.load(open(f'{B}/content/_meta_extra.json', encoding='utf-8')))
 rd = lambda p: open(p, encoding='utf-8').read()
 
 
@@ -136,19 +142,31 @@ def trunc(d, n=170):
 
 def wrap_existing(slug, path, name=None, kind='WebPage', scripts=(), priority='0.6', og='og-image.png'):
     mt = meta[slug]
-    body = rd(f'{B}/content/{slug}.html')
+    body = GL.body() if slug == 'glossary' else rd(f'{B}/content/{slug}.html')   # glossary is generated from glossary.py
     name = name or clean_title(mt['title'])
     extra = ''
     if slug in X.EXTRA and (X.EXTRA[slug] or X2.X2.get(slug)):
         extra = f'<section class="section alt"><div class="container prose card">{X.EXTRA[slug]}{X2.X2.get(slug, "")}</div></section>'
     if slug.startswith('guide-') and slug in X.GUIDE_X:
         extra = f'<section class="section alt"><div class="container prose card">{X.guide_extra(slug, TOOLN)}</div></section>'
+    body = body.replace('<!--CURBAR-->', CUR.currency_bar(False, 'tool'))
+    if slug == 'guides':   # new guide appears on the index without touching the long hand-written card list
+        card = ('<a class="card" href="/guide-multi-currency-financial-planning"><span class="badge good">Planning</span><h3>Multi-Currency Financial Planning</h3>'
+                '<p>Plan goals, loans and investments in USD, AUD, NZD, CAD, INR, EUR, GBP, SGD, AED or JPY and avoid the common comparison mistakes.</p></a>')
+        body = body.replace('<div class="grid cols-3">', '<div class="grid cols-3">' + card, 1)
     body = add_crumbs(body, name) + extra
+    if MORE.get(slug):
+        body += f'<section class="section alt"><div class="container prose card">{MORE[slug]}</div></section>'
+    if slug in ('disclaimer', 'privacy-policy', 'terms', 'about', 'contact'):
+        body += CP.policy_extra(slug)
+    if slug in ('portfolio-analyzer', 'stock-analyzer'):
+        body += CP.tool_declaration(False)
     if slug == 'faq':
         # append extra Q&A inside the page as visible details
         body += '<section class="section alt"><div class="container prose card"><h2>More answers about this site</h2>' + ''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in X.NEW_FAQ) + '</div></section>'
     qa = faq_from_html(body)
     ld = [faq_ld(qa)] if qa else []
+    if slug == 'glossary': ld.append(GL.ld())
     if kind == 'Article':
         ld.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': name, 'author': {'@type': 'Person', 'name': AUTHOR}, 'publisher': {'@id': SITE + '/#org'},
                    'datePublished': '2026-11-01', 'dateModified': TODAY, 'mainEntityOfPage': SITE + path, 'image': SITE + '/og-image.png', 'inLanguage': 'en-IN'})
@@ -171,9 +189,10 @@ emit('/cookie-policy', X.policy_from_content('cookie-policy', '/cookie-policy', 
 emit('/editorial-policy', X.policy_from_content('editorial-policy', '/editorial-policy', 'Editorial Policy', 'How Luumiya Finance writes, sources, checks and corrects its guides, calculators and news, and how advertising stays separate from editorial content.'))
 
 APP = ('/app.js',)
+CAPP = ('/currency.js', '/app.js')   # tools that show money amounts load the shared currency module first
 for slug, kind, sc, pr in [('about', 'AboutPage', (), '0.5'), ('contact', 'ContactPage', APP, '0.5'), ('faq', 'WebPage', (), '0.6'), ('glossary', 'WebPage', (), '0.6'),
                            ('disclaimer', 'WebPage', (), '0.3'), ('privacy-policy', 'WebPage', (), '0.3'), ('terms', 'WebPage', (), '0.3'),
-                           ('markets', 'WebPage', APP, '0.8'), ('mutual-funds', 'WebPage', APP, '0.7'), ('portfolio-analyzer', 'WebApplication', APP, '0.8'), ('stock-analyzer', 'WebApplication', APP, '0.8'),
+                           ('markets', 'WebPage', APP, '0.8'), ('mutual-funds', 'WebPage', APP, '0.7'), ('portfolio-analyzer', 'WebApplication', CAPP, '0.8'), ('stock-analyzer', 'WebApplication', CAPP, '0.8'),
                            ('guides', 'CollectionPage', (), '0.8')]:
     emit('/' + slug, wrap_existing(slug, '/' + slug, kind=kind if kind not in ('WebApplication',) else 'WebPage', scripts=sc, priority=pr))
 for slug in meta:
@@ -217,6 +236,7 @@ for mm in re.finditer(r'([^{}@]+)\{([^{}]*)\}', old):
 css += '\n/* legacy components kept for existing tools */\n' + '\n'.join(chunks) + '\n.hero .crumbs{color:#9fb3e6}.hero .crumbs a{color:#cfdcff}\n.chat-fab{background:var(--grad);color:#04121f;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(6,182,212,.4)}\n'
 mn = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
 mn = re.sub(r'\s+', ' ', mn); mn = re.sub(r'\s*([{};,>])\s*', r'\1', mn).replace(';}', '}')
+mn += ' ' + re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', rd(f'{B}/compliance.css'), flags=re.S))
 wr('style.css', mn.strip() + '\n')
 
 for f in ('app.js', 'chat.js', 'consent.js', 'site.js', 'tools.js', 'stock-insight.js', 'site-config.js'):
@@ -227,13 +247,15 @@ old_fetch = 'fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" })'
 if old_fetch in fj:
     fj = fj.replace(old_fetch, 'fetch("/api/market").then(function (r) { if (!r.ok) throw 0; return r; }).catch(function () { return fetch("/data/market.json?v=" + Date.now(), { cache: "no-store" }); })')
 wr('features.js', fj)
+wr('currency.js', CUR.build_js())   # shared currency data from currencies.json
 wr('icons.svg', sprite().replace('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">', '<svg xmlns="http://www.w3.org/2000/svg">'))
 
 # search index
 idx = [('Stock Insight: search any stock', '/stock-insight', 'stock share price analysis rsi moving average nse bse'), ('Stock valuation analyzer', '/stock-analyzer', 'pe pb peg health score'), ('Portfolio risk analyzer', '/portfolio-analyzer', 'sector concentration rebalance'),
        ('Markets today', '/markets', 'sensex nifty gold dollar'), ('Mutual fund NAV', '/mutual-funds', 'nav returns watchlist'), ('Official news updates', '/news', 'pib rbi headlines'), ('Glossary', '/glossary', 'terms meaning'), ('FAQ', '/faq', 'questions help')]
-idx += [(c['name'], '/calculators/' + c['slug'], c['short'].lower() + ' ' + c['key']) for c in CALCS]
-idx += [(clean_title(meta[s]['title']), '/' + s, 'guide learn') for s in sorted(meta) if s.startswith('guide-')]
+CURKW = ' currency ' + ' '.join(x.lower() for x in CUR.CODES)
+idx += [(c['name'], '/calculators/' + c['slug'], c['short'].lower() + ' ' + c['key'] + ('' if c['key'] in CUR.INR_ONLY else CURKW)) for c in CALCS]
+idx += [(clean_title(meta[s]['title']), '/' + s, 'guide learn' + (CURKW + ' multi currency planning expat nri forex' if s == 'guide-multi-currency-financial-planning' else '')) for s in sorted(meta) if s.startswith('guide-')]
 wr('search-index.js', 'window.LF_INDEX=' + json.dumps([[a, b, c] for a, b, c in idx], ensure_ascii=False) + ';\n')
 if os.path.exists('config.js'):
     os.remove('config.js')
@@ -281,7 +303,7 @@ mf = json.loads(rd('manifest.webmanifest'))
 mf['shortcuts'] = [{'name': 'Stock Insight', 'url': '/stock-insight'}, {'name': 'SIP Calculator', 'url': '/calculators/sip-calculator'}, {'name': 'Income Tax Calculator', 'url': '/calculators/income-tax-calculator'}]
 wr('manifest.webmanifest', json.dumps(mf, indent=2))
 wr('sw.js', '''/* Network first; cache is only the offline fallback. API and data are never cached here. */
-var CACHE = "lf-v4", CORE = ["/", "/style.css", "/site.js", "/features.js", "/offline", "/favicon.svg"];
+var CACHE = "lf-v5", CORE = ["/", "/style.css", "/site.js", "/features.js", "/currency.js", "/tools.js", "/calculators", "/offline", "/favicon.svg"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {

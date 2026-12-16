@@ -3,6 +3,9 @@ import re
 from lib import *
 from calcs import CALCS, BY_SLUG
 from extras2 import TIPS
+import currency as CUR
+import compliance as CP
+from more_content import MORE
 
 HERO_ART = '''<svg class="hero-art float" viewBox="0 0 520 420" role="img" aria-label="Illustration of a rising stock chart with candlesticks and coins">
 <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset=".6" stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
@@ -86,6 +89,7 @@ def home(news_markup):
 <div class="card reveal"><span class="tile-ico g3">{ic('book')}</span><h3>Transparent methods</h3><p>Every calculator states its formula and assumptions, and Stock Insight explains each signal in plain English.</p></div></div></div></div>
 
 <section class="section"><div class="container prose"><h2>Why investors use Luumiya Finance</h2><p>Most people do not need hundreds of tools. They need a few reliable ones, explained honestly. Luumiya Finance gives you a stock research dashboard, fourteen calculators for the decisions Indian households actually face, and guides that explain the reasoning in plain English. Every tool shows its formula, states its assumptions and carries a clear reminder that results are estimates. We keep advertising separate from content, we never sell your data, and we do not recommend products.</p><p>If you are new, a good path is: build an emergency fund, check your insurance, decide your asset allocation, then use the SIP and goal calculators to set a monthly plan. When you are ready to research individual companies, Stock Insight gives a structured first look and points you to the numbers that matter, so that you can ask better questions before you invest.</p></div></section>
+<section class="section"><div class="container prose">{MORE['home']}</div></section>
 <section class="section"><div class="container prose"><h2 id="faq">Common questions</h2>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faqs)}</div></section>'''
     ld = [faq_ld(faqs)]
     return page('/', 'Luumiya Finance: Stock Insight, Calculators and Money Guides for India',
@@ -105,6 +109,7 @@ def hub():
 <div class="section alt"><div class="container prose"><h2>How to choose the right calculator</h2>
 <p>Money decisions fall into a few families. <strong>Growing wealth</strong>: use the SIP, step-up SIP and lumpsum calculators to see compounding at work, and the CAGR calculator to measure what an existing investment has actually earned. <strong>Planning goals</strong>: the goal SIP, retirement and inflation calculators convert tomorrow's costs into a monthly action today. <strong>Safe savings</strong>: the PPF, FD, RD and NPS calculators estimate fixed-rate or government-backed products. <strong>Borrowing and tax</strong>: the EMI and income tax calculators help you compare loan offers and tax regimes before you commit.</p>
 <p>Every page follows the same pattern. You adjust sliders or type exact values, the result and chart update instantly, and a short explanation underneath tells you what the formula means, who the tool suits, which mistakes to avoid and how to read the answer. We also link each tool to the guide that explains the idea in more depth, because a number is only useful when you understand the assumptions behind it.</p>
+{MORE['calculators']}
 <h2>About the assumptions</h2><p>Calculators cannot predict markets. When you enter an expected return, you are making an assumption, not receiving a promise. For planning, we suggest running three scenarios: a cautious one, a realistic one and an optimistic one. If your plan only works in the optimistic case, it needs more time, more money or a smaller goal. Tax rules, interest rates and product features also change, so confirm current rules with official sources or a qualified professional before acting.</p>
 {faq_html(faqs)}</div></div>'''
     return page('/calculators', 'Financial Calculators for India: SIP, EMI, Tax, PPF, NPS',
@@ -117,31 +122,35 @@ def field_html(f):
         opts = ''.join(f'<option value="{v}"{" selected" if v == f["v"] else ""}>{l}</option>' for v, l in f['opts'])
         return f'<div class="field full"><label for="f-{f["id"]}">{f["label"]}</label><select id="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}">{opts}</select></div>'
     u = f['u']
-    pre = f'<span style="color:var(--muted)">{u}</span> ' if u == '₹' else ''
+    money = u == '₹'
+    pre = '<span class="cur-sym" data-cur-sym aria-hidden="true">₹</span> ' if money else ''
+    mattr = (f' data-money="1" data-base-default="{f["v"]}" data-base-min="{f["min"]}" data-base-max="{f["max"]}" data-base-step="{f["step"]}"') if money else ''
     suf = f' <span style="color:var(--muted)">{u}</span>' if u and u != '₹' else ''
     hint = f'<small>{f["hint"]}</small>' if f.get('hint') else ''
     return (f'<div class="field full"><label for="f-{f["id"]}">{f["label"]}</label>'
-            f'<div style="display:flex;gap:10px;align-items:center">{pre}<input type="number" id="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal" style="max-width:190px">{suf}</div>'
-            f'<input type="range" aria-label="{f["label"]} slider" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}">{hint}</div>')
+            f'<div style="display:flex;gap:10px;align-items:center">{pre}<input type="number" id="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal" style="max-width:190px"{mattr}>{suf}</div>'
+            f'<input type="range" aria-label="{f["label"]} slider" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}"{mattr}>{hint}</div>')
 
 def calc_page(c):
     rel_cards = ''.join(tile(f'/calculators/{r}', BY_SLUG[r]['icon'], BY_SLUG[r]['name'], BY_SLUG[r]['short'], ['', 'g2', 'g3'][i % 3]) for i, r in enumerate(c['rel']))
     gmeta = {'guide-sip-step-up': 'SIPs and Step-Up Investing', 'guide-mutual-fund-basics': 'Mutual Fund Basics', 'guide-asset-allocation': 'Asset Allocation', 'guide-emergency-fund': 'Emergency Fund Planning',
              'guide-index-vs-active': 'Index Funds vs Active Funds', 'guide-home-loan': 'Home Loan Guide', 'guide-credit-score': 'Credit Score and Smart Borrowing', 'guide-ppf': 'PPF Explained',
              'guide-nps': 'National Pension System', 'guide-new-tax-regime': 'Old vs New Tax Regime', 'guide-capital-gains-tax': 'LTCG and STCG Tax Rules', 'guide-insurance': 'Term and Health Insurance',
-             'guide-read-financials': 'How to Read Financial Statements', 'guide-geopolitics': 'Geopolitics and Indian Markets'}
-    gl = ''.join(f'<li><a href="/{g}">{gmeta.get(g, g)}</a></li>' for g in c['guides'])
+             'guide-read-financials': 'How to Read Financial Statements', 'guide-geopolitics': 'Geopolitics and Indian Markets', 'guide-multi-currency-financial-planning': 'Multi-Currency Financial Planning'}
+    inr_only = c['key'] in CUR.INR_ONLY
+    guides_l = list(c['guides']) + ([] if inr_only else ['guide-multi-currency-financial-planning'])
+    gl = ''.join(f'<li><a href="/{g}">{gmeta.get(g, g)}</a></li>' for g in guides_l)
     faq_qa = c['faqs']
     steps = ''.join(f'<li>{s}</li>' for s in ['Enter your numbers in the boxes or drag the sliders. The result updates as you type.', 'Read the highlighted figure first, then check the chart to see how the value builds over time.', 'Open the year-by-year table where available, and try two or three different assumptions before deciding.', 'Use the Share button to copy a link with your exact inputs so you can revisit or send the scenario.'])
     body = f'''<section class="hero small"><div class="container"><p class="crumbs"><a href="/">Home</a> › <a href="/calculators">Calculators</a> › {c['name']}</p><span class="eyebrow">{ic(c['icon'])} Calculator</span><h1>{c['name']}</h1><p>{c['desc']}</p><div class="meta-row"><span>{ic('clock')} Updated {TODAY_H}</span><span>{ic('users')} By {AUTHOR}</span><span>{ic('shield')} Free, no sign-up</span></div></div></section>
-<div class="section" style="padding-top:34px"><div class="container"><div class="calc-wrap" id="calc" data-calc="{c['key']}">
+<div class="section" style="padding-top:34px"><div class="container">{CP.tool_notice()}{CUR.currency_bar(inr_only)}<div class="calc-wrap" id="calc" data-calc="{c['key']}"{' data-inr-only' if inr_only else ''}>
 <form class="card" id="calc-form" aria-label="{c['name']} inputs"><h2 style="font-size:1.2rem">Your numbers</h2>{''.join(field_html(f) for f in c['fields'])}<div class="btn-row"><button class="btn sm" type="submit" id="calc-submit">Calculate</button><button class="btn ghost sm" type="button" id="calc-reset">Reset</button><button class="btn sm" type="button" id="calc-share">{ic('arrow')} Share this result</button></div><p id="calc-status" class="calc-status" role="status" aria-live="polite" hidden>Calculating…</p></form>
 <div class="card calc-out" aria-live="polite"><h2 style="font-size:1.2rem">Result</h2><div id="calc-out"><p class="empty">Calculating...</p></div></div></div>
 <noscript><p class="note">This calculator needs JavaScript. Without it, read the formula and worked example below.</p></noscript></div></div>
 <div class="section alt"><div class="container"><article class="prose card"><h2>About the {c['name']}</h2>{''.join(f'<p>{p}</p>' for p in c['intro'])}
 <h2>How to use this calculator</h2><ol>{steps}</ol>
 <h2>How the calculation works</h2>{''.join(f'<p>{p}</p>' for p in c['how'])}
-<h2>A worked example</h2><p>{c['example']}</p>
+<h2>A worked example</h2><p>{c['example']}</p><p class="note">The worked example is written in Indian rupees (INR). The calculator above uses the currency you select; the formula is identical and only the symbol, number format and example sizes change.</p>
 <h2>Who should use it</h2><ul>{''.join(f'<li>{w}</li>' for w in c['who'])}</ul>
 <h2>Common mistakes to avoid</h2><ul>{''.join(f'<li>{m}</li>' for m in c['mistakes'])}</ul>
 <h2>Tips for better planning</h2><p>{TIPS[c['slug']]}</p>
@@ -150,11 +159,12 @@ def calc_page(c):
 <h2>Read more</h2><p>Understanding the idea behind a number helps you use it well. These guides explain the concepts in plain English:</p><ul>{gl}</ul>
 {faq_html(faq_qa)}
 <p class="note">Educational content, not personal financial, tax or investment advice. Luumiya Finance is not a SEBI-registered investment adviser. Rates, rules and limits change; verify with official sources.</p></article></div></div>
+{CP.tool_declaration(inr_only)}
 <section class="section"><div class="container"><h2>Related calculators</h2><div class="grid cols-3">{rel_cards}</div></div></section>'''
     ld = [faq_ld(faq_qa), {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': c['name'], 'url': f'{SITE}/calculators/{c["slug"]}', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
           'browserRequirements': 'Requires JavaScript', 'inLanguage': 'en-IN', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': {'@type': 'Person', 'name': AUTHOR}}]
     return page(f'/calculators/{c["slug"]}', c['title'], c['desc'], body, trail=[('Home', '/'), ('Calculators', '/calculators'), (c['name'], f'/calculators/{c["slug"]}')], ld=ld,
-                scripts=('/tools.js',), priority='0.8', og='og-calculators.png')
+                scripts=('/currency.js', '/tools.js'), priority='0.8', og='og-calculators.png')
 
 # ---------------------------------------------------------------------------------------- stock insight
 def stock_insight():
@@ -167,7 +177,7 @@ def stock_insight():
             ('Why are some ratios missing?', 'Fundamental data is not available for every company or fund. When it is missing, Stock Insight still shows price-based signals and tells you which measures could not be computed.'),
             ('Is my watchlist private?', 'Yes. Your watchlist and recent searches are stored only in your browser. Clearing site data removes them.')]
     body = f'''<section class="hero small"><div class="container"><p class="crumbs"><a href="/">Home</a> › Stock Insight</p><span class="eyebrow">{ic('search')} New</span><h1>Stock Insight: research any NSE or BSE stock</h1><p>Type a company name to see its trend, momentum, risk, key ratios and latest headlines in one place, explained in plain English.</p></div></section>
-<div class="section" style="padding-top:30px"><div class="container">
+<div class="section" style="padding-top:30px"><div class="container">{CP.tool_notice()}
 <div class="card si-search" style="overflow:visible"><form id="si-form" role="search" aria-label="Stock search" autocomplete="off"><label for="si-input">Company name or NSE symbol</label><div class="si-box"><div style="flex:1;position:relative"><input id="si-input" type="search" placeholder="e.g. Reliance, TCS, HDFC Bank, Tata Motors" aria-autocomplete="list" aria-controls="si-list" autocomplete="off"><div class="si-list" id="si-list" role="listbox"></div></div><button class="btn" type="submit">{ic('search')} Analyse stock</button></div></form>
 <div class="hero-chips" id="si-chips" style="margin-top:14px" role="group" aria-label="Popular stocks"></div><div id="si-lists" style="margin-top:12px"></div></div>
 <div id="si-out" style="margin-top:20px" aria-live="polite"><div class="card empty">{ic('chart')}<h2 style="margin-top:10px">Search a stock to begin</h2><p>Pick a popular name above or type a company. You will get a score out of 100, a chart with moving averages, key numbers, plain-English signals and the latest headlines.</p></div></div>
@@ -180,7 +190,8 @@ def stock_insight():
 <h2>Limits of technical and ratio-based analysis</h2><p>Moving averages and RSI are based only on past prices. They cannot see a surprise result, a regulatory order or a change in management. Ratios depend on the latest reported financials and on how the data provider classifies items, which is especially tricky for banks and insurers. Small-cap and thinly traded stocks can move sharply on small volumes, so their signals are less reliable. News tone is derived from keywords and can misread sarcasm or context.</p>
 <h2>A simple research routine</h2><ol><li>Use Stock Insight to check trend, risk and valuation for a company you already know about.</li><li>Open the <a href="/stock-analyzer">Valuation Analyzer</a> and enter the company's own reported numbers to compute a health score.</li><li>Read our guide on <a href="/guide-read-financials">how to read financial statements</a> and the company's latest results.</li><li>Check how the stock fits your plan in the <a href="/portfolio-analyzer">Portfolio Analyzer</a> so one name does not dominate your savings.</li><li>Decide your amount, time horizon and exit rules before you invest, and consider speaking to a SEBI-registered adviser.</li></ol>
 {faq_html(faqs)}
-<p class="note"><strong>Important:</strong> Stock Insight is an educational tool. It is not investment advice, a research report or a recommendation. Securities investments are subject to market risk, including loss of capital. Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. See the <a href="/disclaimer">disclaimer</a>.</p></article></div></div>'''
+<p class="note"><strong>Important:</strong> Stock Insight is an educational tool. It is not investment advice, a research report or a recommendation. Securities investments are subject to market risk, including loss of capital. Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. See the <a href="/disclaimer">disclaimer</a>.</p></article></div></div>
+{CP.tool_declaration(True)}'''
     ld = [faq_ld(faqs), {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Stock Insight', 'url': SITE + '/stock-insight', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
                          'inLanguage': 'en-IN', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': {'@type': 'Person', 'name': AUTHOR}}]
     return page('/stock-insight', 'Stock Insight: Analyse Any NSE/BSE Stock Free',
