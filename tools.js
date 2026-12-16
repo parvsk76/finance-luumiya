@@ -5,16 +5,21 @@
   var root = document.getElementById("calc");
   if (!root) return;
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var LF = window.LF_CURRENCY || null;
+  /* India-only tools (tax, PPF, NPS) stay in INR; everything else follows the shared currency module. */
+  if (LF && root.hasAttribute("data-inr-only")) LF.lock("INR");
   var inr = function (n) {
+    if (LF) return LF.fmt(n);
     if (!isFinite(n)) n = 0;
     n = Math.round(n);
-    return (n < 0 ? "-" : "") + "₹" + Math.abs(n).toLocaleString("en-IN");
+    return (n < 0 ? "-" : "") + "\u20b9" + Math.abs(n).toLocaleString("en-IN");
   };
   var crore = function (n) {
+    if (LF) return LF.compact(n);
     if (!isFinite(n)) n = 0;
     var a = Math.abs(n);
-    if (a >= 1e7) return (n < 0 ? "-" : "") + "₹" + (a / 1e7).toFixed(2) + " Cr";
-    if (a >= 1e5) return (n < 0 ? "-" : "") + "₹" + (a / 1e5).toFixed(2) + " L";
+    if (a >= 1e7) return (n < 0 ? "-" : "") + "\u20b9" + (a / 1e7).toFixed(2) + " Cr";
+    if (a >= 1e5) return (n < 0 ? "-" : "") + "\u20b9" + (a / 1e5).toFixed(2) + " L";
     return inr(n);
   };
   var pc = function (n, d) { return (isFinite(n) ? n : 0).toFixed(d == null ? 2 : d) + "%"; };
@@ -235,9 +240,33 @@
     else P[k].num = f;
   });
 
+  /* ---------- currency: scale money fields' example sizes (display only, no conversion) ---------- */
+  var money = fields.filter(function (f) { return f.hasAttribute("data-money"); });
+  money.forEach(function (f) {
+    ["min", "max", "step"].forEach(function (a) { if (!f.hasAttribute("data-base-" + a)) f.setAttribute("data-base-" + a, f.getAttribute(a)); });
+  });
+  function applyCurrency() {
+    if (!LF || !money.length) return;
+    var seen = {};
+    money.forEach(function (f) {
+      var k = f.getAttribute("data-f"), b = function (a) { return parseFloat(f.getAttribute("data-base-" + a)); };
+      var st = LF.scaleStep(b("step")), mn = b("min") ? Math.max(st, Math.ceil(LF.scaleAmount(b("min")) / st) * st) : 0, mx = Math.max(mn + st, Math.floor(LF.scaleAmount(b("max")) / st) * st);
+      f.min = mn; f.max = mx; f.step = st;
+      if (seen[k]) return;
+      seen[k] = true;
+      var base = parseFloat(f.getAttribute("data-base-default")), d = LF.scaleAmount(base);
+      d = Math.round(d / st) * st; d = Math.min(mx, Math.max(mn, Number(d.toFixed(6))));
+      var p = P[k], untouched = p.num && String(p.num.value) === String(DEFAULTS[k]);
+      DEFAULTS[k] = String(d);
+      if (untouched) { if (p.num) p.num.value = d; if (p.range) p.range.value = d; }
+      else if (p.range && p.num) { var x = parseNum(p.num.value); if (isFinite(x)) p.range.value = clamp(p.range, x, false); }
+    });
+  }
+
   function parseNum(raw) {
     if (typeof raw === "number") return raw;
-    var clean = String(raw == null ? "" : raw).replace(/[₹,\s]/g, "");
+    if (LF) return LF.parse(raw);
+    var clean = String(raw == null ? "" : raw).replace(/[\u20b9,\s]/g, "");
     var n = parseFloat(clean);
     return isFinite(n) ? n : NaN;
   }
@@ -290,6 +319,7 @@
     if (res.mode === "stack") { maxv = 0; for (i = 0; i < L; i++) maxv = Math.max(maxv, res.series[0][1][i] + res.series[1][1][i]); }
     if (!maxv) maxv = 1;
     var nice = Math.pow(10, Math.floor(Math.log10(maxv))), top = Math.ceil(maxv / nice * 2) / 2 * nice; if (top < maxv) top = maxv;
+    pl = Math.max(pl, Math.min(104, Math.ceil(crore(top).length * 6.4) + 14));
     var iw = W - pl - pr, ih = H - pt - pb, g = "", ticks = 4, t;
     var X = function (k) { return res.mode === "bars" || res.mode === "stack" ? pl + iw * (k + .5) / L : pl + (L > 1 ? iw * k / (L - 1) : iw / 2); };
     var Y = function (x) { return pt + ih - ih * x / top; };
@@ -332,6 +362,7 @@
     if (res.table) html += '<details style="margin-top:14px"><summary>Year-by-year table</summary><div class="table-wrap" style="margin-top:10px;max-height:340px;overflow:auto"><table><thead><tr>' + res.table.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + res.table.rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div></details>";
     out.innerHTML = html;
     var u = new URLSearchParams();
+    if (LF && !LF.locked) u.set("cur", LF.code);
     Object.keys(P).forEach(function (k) {
       var val = P[k].sel ? P[k].sel.value : (P[k].num && P[k].num.value !== "" ? P[k].num.value : (P[k].range ? P[k].range.value : DEFAULTS[k]));
       u.set(k, val);
@@ -392,6 +423,7 @@
     calculate(true);
   });
 
+  applyCurrency();
   var qs = new URLSearchParams(location.search);
   Object.keys(P).forEach(function (k) {
     var q = qs.get(k);
@@ -428,5 +460,6 @@
     if (statusEl) { statusEl.hidden = false; statusEl.textContent = "Reset to default values."; }
   });
 
+  if (LF) LF.onChange(function () { applyCurrency(); render(); });
   render();
 })();

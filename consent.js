@@ -21,6 +21,12 @@
     }
     window.dispatchEvent(new CustomEvent("lf:consent", { detail: s }));
   }
+  function nearControls(h) {
+    var sel = "button, input, select, textarea, form, a.btn, [data-cur-bar], .calc-wrap", n = h, k;
+    for (k = 0; k < 3 && n; k++, n = n.previousElementSibling) if (n.matches(sel) || n.querySelector(sel)) return true;
+    for (n = h.nextElementSibling, k = 0; k < 2 && n; k++, n = n.nextElementSibling) if (n.matches(sel) || n.querySelector(sel)) return true;
+    return false;
+  }
   /* Optional labelled in-article unit (only when adSlot is set). Placed inside long article text, never near buttons or inputs. */
   function placeSlots() {
     if (!CFG.adSlot || !CFG.adsenseClient || document.querySelector(".ad-wrap")) return;
@@ -30,6 +36,7 @@
       if (k && hs.length < 8) return;
       var w = document.createElement("div"); w.className = "ad-wrap"; w.setAttribute("aria-label", "Advertisement");
       w.innerHTML = '<small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="' + CFG.adsenseClient + '" data-ad-slot="' + CFG.adSlot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      if (nearControls(hs[i])) return;   /* never place an ad within reach of buttons, inputs or selects */
       hs[i].parentNode.insertBefore(w, hs[i]);
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     });
