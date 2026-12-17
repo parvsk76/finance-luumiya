@@ -41,7 +41,7 @@
 <header class="site-header"><div class="container nav-row">
 <a class="brand" href="/"><img src="/favicon-96x96.png" alt="Luumiya Finance logo" width="36" height="36"><span>Luumiya <span>Finance</span></span></a>
 <nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/" aria-current="page"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-home"/></svg><span>Home</span></a></li><li><a href="/stock-insight"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-search"/></svg><span>Stock Insight</span></a></li><li><a href="/calculators"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-calc"/></svg><span>Calculators</span></a></li><li><a href="/markets"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-chart"/></svg><span>Markets</span></a></li><li><a href="/mutual-funds"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-fund"/></svg><span>Mutual Funds</span></a></li><li><a href="/guides"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-book"/></svg><span>Guides</span></a></li><li><a href="/news"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-news"/></svg><span>News</span></a></li></ul></nav>
-<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off"><div id="search-results"></div></div>
+<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off" name="search-the-site-1"><div id="search-results"></div></div>
 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-sun"/></svg></button>
 <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button></div>
 </div></header>
@@ -50,7 +50,7 @@
 <span class="eyebrow"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-bolt"/></svg> Free tools for Indian investors</span>
 <h1>Research stocks and plan your money <span class="gradtext">with clarity</span></h1>
 <p>Search any NSE or BSE stock for trend, momentum, risk, key ratios and the latest headlines. Then plan goals with 14 advanced calculators and plain-English guides, all free and educational.</p>
-<form class="hero-search" id="hero-search" role="search" aria-label="Search a stock"><input name="stock-name-or-symbol" type="search" placeholder="Search a stock, e.g. Reliance, TCS, HDFC Bank" aria-label="Stock name or symbol" autocomplete="off"><button class="btn pulse" type="submit"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-search"/></svg> Analyse</button></form>
+<form class="hero-search" id="hero-search" role="search" aria-label="Search a stock"><input type="search" placeholder="Search a stock, e.g. Reliance, TCS, HDFC Bank" aria-label="Stock name or symbol" autocomplete="off" id="stock-name-or-symbol-2" name="stock-name-or-symbol-2"><button class="btn pulse" type="submit"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-search"/></svg> Analyse</button></form>
 <div class="hero-chips" role="group" aria-label="Popular stocks"><span style="color:#9fb3e6;font-size:.85rem;align-self:center">Popular:</span><a class="chip" href="/stock-insight?s=RELIANCE.NS">Reliance</a><a class="chip" href="/stock-insight?s=TCS.NS">TCS</a><a class="chip" href="/stock-insight?s=HDFCBANK.NS">HDFC Bank</a><a class="chip" href="/stock-insight?s=INFY.NS">Infosys</a><a class="chip" href="/stock-insight?s=SBIN.NS">SBI</a></div>
 </div><div><svg class="hero-art float" viewBox="0 0 520 420" role="img" aria-label="Illustration of a rising stock chart with candlesticks and coins">
 <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset=".6" stop-color="#06b6d4"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
@@ -89,12 +89,12 @@
 <p><small>Chart widgets are by TradingView. Sensex in this widget is end-of-day data.</small></p></div></section>
 
 <section class="section alt"><div class="container"><div class="grid cols-2" style="align-items:start"><div class="card reveal"><h2>Money Health Check</h2><form id="health-form" class="check">
-<label><input name="tick-guide-emergency-fund" type="checkbox" data-link="/guide-emergency-fund">I have 6 months of expenses set aside</label>
-<label><input name="tick-guide-insurance" type="checkbox" data-link="/guide-insurance">I have health insurance</label>
-<label><input name="tick-guide-insurance" type="checkbox" data-link="/guide-insurance">My dependants are covered by term insurance, or I have none</label>
-<label><input name="tick-guide-credit-score" type="checkbox" data-link="/guide-credit-score">I pay card bills in full</label>
-<label><input name="tick-guide-sip-step-up" type="checkbox" data-link="/guide-sip-step-up">I invest every month</label>
-<label><input name="tick-guide-asset-allocation" type="checkbox" data-link="/guide-asset-allocation">I know my equity and debt split</label></form><div id="health-out"></div></div>
+<label><input type="checkbox" data-link="/guide-emergency-fund" id="tick-guide-emergency-fund-3" name="tick-guide-emergency-fund-3">I have 6 months of expenses set aside</label>
+<label><input type="checkbox" data-link="/guide-insurance" id="tick-guide-insurance-4" name="tick-guide-insurance-4">I have health insurance</label>
+<label><input type="checkbox" data-link="/guide-insurance" id="tick-guide-insurance-5" name="tick-guide-insurance-5">My dependants are covered by term insurance, or I have none</label>
+<label><input type="checkbox" data-link="/guide-credit-score" id="tick-guide-credit-score-6" name="tick-guide-credit-score-6">I pay card bills in full</label>
+<label><input type="checkbox" data-link="/guide-sip-step-up" id="tick-guide-sip-step-up-7" name="tick-guide-sip-step-up-7">I invest every month</label>
+<label><input type="checkbox" data-link="/guide-asset-allocation" id="tick-guide-asset-allocation-8" name="tick-guide-asset-allocation-8">I know my equity and debt split</label></form><div id="health-out"></div></div>
 <div class="card reveal"><h2>Key dates</h2><ul><li data-date="2026-12-15"><strong>15 Dec 2026:</strong> Advance tax instalment (cumulative 75%)</li><li data-date="2026-12-31"><strong>31 Dec 2026:</strong> Current small savings rate quarter ends</li><li data-date="2027-03-15"><strong>15 Mar 2027:</strong> Final advance tax instalment (100%)</li><li data-date="2027-03-31"><strong>31 Mar 2027:</strong> Tax year 2026-27 ends</li></ul><p><small>Confirm dates with the official source before acting.</small></p></div></div></div></section>
 
 <section class="section"><div class="container"><h2>Official updates</h2><p id="news-status" class="muted">Loading official updates…</p><div id="news-list" class="stack"></div></div></section>

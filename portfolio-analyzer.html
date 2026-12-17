@@ -41,7 +41,7 @@
 <header class="site-header"><div class="container nav-row">
 <a class="brand" href="/"><img src="/favicon-96x96.png" alt="Luumiya Finance logo" width="36" height="36"><span>Luumiya <span>Finance</span></span></a>
 <nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-home"/></svg><span>Home</span></a></li><li><a href="/stock-insight"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-search"/></svg><span>Stock Insight</span></a></li><li><a href="/calculators"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-calc"/></svg><span>Calculators</span></a></li><li><a href="/markets"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-chart"/></svg><span>Markets</span></a></li><li><a href="/mutual-funds"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-fund"/></svg><span>Mutual Funds</span></a></li><li><a href="/guides"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-book"/></svg><span>Guides</span></a></li><li><a href="/news"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-news"/></svg><span>News</span></a></li></ul></nav>
-<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off"><div id="search-results"></div></div>
+<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off" name="search-the-site-1"><div id="search-results"></div></div>
 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-sun"/></svg></button>
 <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button></div>
 </div></header>
@@ -53,10 +53,10 @@
 <div class="card">
 <h2>Your holdings</h2>
 <form id="pf-form" class="form-grid" novalidate>
-<label class="full">Stock or fund name<input id="pf-name" maxlength="60" autocomplete="off"></label>
-<label>Type<select id="pf-type"><option>Stock</option><option>Mutual Fund</option></select></label>
-<label>Sector<select id="pf-sector"></select></label>
-<label class="full">Invested amount (<span data-cur-code>INR</span>)<input id="pf-amount" type="number" min="1" step="any" inputmode="decimal" data-cur-placeholder="lumpsum" placeholder="e.g. 500,000"></label>
+<label class="full">Stock or fund name<input id="pf-name" maxlength="60" autocomplete="off" name="lf-input-2"></label>
+<label>Type<select id="pf-type" name="lf-select-3"><option>Stock</option><option>Mutual Fund</option></select></label>
+<label>Sector<select id="pf-sector" name="lf-select-4"></select></label>
+<label class="full">Invested amount (<span data-cur-code>INR</span>)<input id="pf-amount" type="number" min="1" step="any" inputmode="decimal" data-cur-placeholder="lumpsum" placeholder="e.g. 500,000" name="lf-input-5"></label>
 <div class="full btn-row"><button class="btn" type="submit">Add holding</button><button class="btn ghost" type="button" id="pf-sample">Load Sample Indian Portfolio</button><button class="btn ghost" type="button" id="pf-clear">Clear all</button></div>
 </form>
 <p class="error" id="pf-error" role="alert"></p>

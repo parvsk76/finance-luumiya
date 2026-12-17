@@ -41,7 +41,7 @@
 <header class="site-header"><div class="container nav-row">
 <a class="brand" href="/"><img src="/favicon-96x96.png" alt="Luumiya Finance logo" width="36" height="36"><span>Luumiya <span>Finance</span></span></a>
 <nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-home"/></svg><span>Home</span></a></li><li><a href="/stock-insight"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-search"/></svg><span>Stock Insight</span></a></li><li><a href="/calculators"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-calc"/></svg><span>Calculators</span></a></li><li><a href="/markets"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-chart"/></svg><span>Markets</span></a></li><li><a href="/mutual-funds"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-fund"/></svg><span>Mutual Funds</span></a></li><li><a href="/guides"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-book"/></svg><span>Guides</span></a></li><li><a href="/news"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-news"/></svg><span>News</span></a></li></ul></nav>
-<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off"><div id="search-results"></div></div>
+<div class="header-tools"><div class="search"><input id="site-search" type="search" placeholder="Search tools, guides" aria-label="Search the site" autocomplete="off" name="search-the-site-1"><div id="search-results"></div></div>
 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme"><svg class="ico " aria-hidden="true" focusable="false"><use href="/icons.svg#i-sun"/></svg></button>
 <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button></div>
 </div></header>
@@ -49,10 +49,10 @@
 
 <section class="hero small"><div class="container"><span class="eyebrow">Contact</span><p class="crumbs"><a href="/">Home</a> › Contact Luumiya Finance | Questions & Corrections</p><h1>Talk to us</h1><p>Send a question, report an error or suggest a tool.</p></div></section><section class="section"><div class="container"><div class="grid tool-grid"><div class="card"><h2>Send an inquiry</h2>
 <form id="contact-form" class="form-grid" novalidate>
-<label>Your name<input id="c-name" autocomplete="name" maxlength="80" required></label>
-<label>Your email<input id="c-email" type="email" autocomplete="email" required></label>
-<label class="full">Topic<select id="c-topic"><option>General question</option><option>Correction</option><option>Tool feedback</option><option>Privacy request</option><option>Advertising or partnership</option></select></label>
-<label class="full">Message<textarea id="c-message" rows="6" maxlength="1500" required></textarea></label>
+<label>Your name<input id="c-name" autocomplete="name" maxlength="80" required name="lf-input-2"></label>
+<label>Your email<input id="c-email" type="email" autocomplete="email" required name="lf-input-3"></label>
+<label class="full">Topic<select id="c-topic" name="lf-select-4"><option>General question</option><option>Correction</option><option>Tool feedback</option><option>Privacy request</option><option>Advertising or partnership</option></select></label>
+<label class="full">Message<textarea id="c-message" rows="6" maxlength="1500" required name="lf-textarea-5"></textarea></label>
 <div class="full"><button class="btn" type="submit">Open in my email app</button></div>
 </form><p class="error" id="c-error" role="alert"></p><p id="c-status" aria-live="polite"></p></div>
 <div class="card"><h2>Direct email</h2><p><a href="mailto:vaniparveenhindi@gmail.com">vaniparveenhindi@gmail.com</a></p>
