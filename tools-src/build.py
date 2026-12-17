@@ -1,5 +1,5 @@
 """Luumiya Finance site generator. Run: python3 build.py  (writes into the project root)."""
-import os, re, json, glob, shutil, html as H
+import os, re, json, glob, shutil, hashlib, html as H
 from lib import *
 import lib
 from calcs import CALCS, BY_SLUG
@@ -23,25 +23,54 @@ if os.path.exists(f'{B}/content/_meta_extra.json'):   # newer guides keep their 
 rd = lambda p: open(p, encoding='utf-8').read()
 
 
-import hashlib
 # cache-busting version: changes whenever any CSS/JS source changes, so browsers and the CDN never serve a stale style.css or chat.js
 ASSET_V = hashlib.sha1(b''.join(open(f'{B}/{n}', 'rb').read() for n in sorted(os.listdir(B)) if n.endswith(('.js', '.css', '.json')))).hexdigest()[:8]
 
 
 def fix_html(html):
-    # 0. Every form field needs an id or a name (browser autofill / accessibility audits)
+    # 0. Every form field needs an id and a name (browser autofill / accessibility audits)
+    field_seq = 0
+
     def _name(m):
+        nonlocal field_seq
         tag, attrs = m.group(1), m.group(2)
-        if re.search(r'\b(id|name)=', attrs) or re.search(r'type="(hidden|submit|button)"', attrs):
+        t_match = re.search(r'\btype\s*=\s*["\']?([a-zA-Z0-9_-]+)', attrs, re.I)
+        ftype = t_match.group(1).lower() if t_match else ''
+        if tag.lower() == 'input' and ftype in ('hidden', 'submit', 'button', 'reset', 'image'):
             return m.group(0)
+
+        has_id = bool(re.search(r'\bid\s*=', attrs, re.I))
+        has_name = bool(re.search(r'\bname\s*=', attrs, re.I))
+        if has_id and has_name:
+            return m.group(0)
+
+        field_seq += 1
+        base = ''
         for key, fmt in (('data-f', 'f-{}-range'), ('data-link', 'tick-{}'), ('aria-label', '{}')):
-            k = re.search(key + r'="([^"]*)"', attrs)
-            if k:
-                nm = re.sub(r'[^a-z0-9]+', '-', fmt.format(k.group(1)).lower()).strip('-')[:40]
-                return f'<{tag} name="{nm}"{attrs}>'
-        return f'<{tag} name="field"{attrs}>'
+            k = re.search(r'\b' + re.escape(key) + r'\s*=\s*["\']([^"\']*)["\']', attrs, re.I)
+            if k and k.group(1).strip():
+                base = re.sub(r'[^a-z0-9]+', '-', fmt.format(k.group(1)).lower()).strip('-')[:36]
+                break
+        if not base:
+            base = f'lf-{tag.lower()}-{field_seq}'
+        else:
+            base = f'{base}-{field_seq}'
+
+        out_attrs = attrs
+        if not has_id:
+            out_attrs += f' id="{base}"'
+        if not has_name:
+            out_attrs += f' name="{base}"'
+        return f'<{tag}{out_attrs}>'
+
     html = re.sub(r'<(input|select|textarea)\b([^>]*)>', _name, html, flags=re.I)
-    html = re.sub(r'(src|href)="(/(?:style\.css|[a-z\-]+\.js))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ASSET_V}"', html)
+    html = re.sub(
+        r'(src|href)=(["\'])(/(?:style\.css|[a-z0-9\-]+\.js))\2',
+        lambda m: f'{m.group(1)}={m.group(2)}{m.group(3)}?v={ASSET_V}{m.group(2)}',
+        html,
+        flags=re.I,
+    )
+
     # 1. Ensure <div> with aria-label also has a valid role
     html = re.sub(
         r'<div\b(?![^>]*\brole=)([^>]*\baria-label=)',
@@ -249,15 +278,18 @@ keep = re.compile(r'^(\.chat|\.msg|\.tape|\.credit|\.widget|\.quote|\.pick|\.scr
 chunks = []
 for mm in re.finditer(r'([^{}@]+)\{([^{}]*)\}', old):
     sel = mm.group(1).strip()
-    if 'display:none!important' in mm.group(2).replace(' ', '') and ('.chat-fab' in sel or '.chat-box' in sel):
+    body_compact = re.sub(r'\s+', '', mm.group(2).lower())
+    if 'display:none' in body_compact and ('.chat-fab' in sel or '.chat-box' in sel):
         continue   # an old build hid the chat widget; that rule must never be carried forward again
     if all(keep.match(s.strip()) for s in sel.split(',')) and not sel.startswith('.toc-inline') and sel != '#progress':
         chunks.append(f'{sel}{{{mm.group(2)}}}')
 chunks = list(dict.fromkeys(chunks))   # the root style.css is also the input, so duplicates used to pile up on every build
-css += '\n/* legacy components kept for existing tools */\n' + '\n'.join(chunks) + '\n.hero .crumbs{color:#9fb3e6}.hero .crumbs a{color:#cfdcff}\n.chat-fab{background:var(--grad);color:#04121f;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(6,182,212,.4)}\n'
+comp_css = re.sub(r'\.chat-fab\s*\{[^}]*display\s*:\s*none[^}]*\}', '', rd(f'{B}/compliance.css'), flags=re.I | re.S)
+css += '\n/* legacy components kept for existing tools */\n' + '\n'.join(chunks) + '\n.hero .crumbs{color:#9fb3e6}.hero .crumbs a{color:#cfdcff}\n.chat-fab{display:inline-flex!important;align-items:center;gap:8px;background:var(--grad);color:#04121f;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(6,182,212,.4)}\n'
 mn = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
 mn = re.sub(r'\s+', ' ', mn); mn = re.sub(r'\s*([{};,>])\s*', r'\1', mn).replace(';}', '}')
-mn += ' ' + re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', rd(f'{B}/compliance.css'), flags=re.S))
+mn += ' ' + re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', comp_css, flags=re.S))
+mn = re.sub(r'(\.chat-fab[^{]*\{[^}]*?)display\s*:\s*none\s*!?\s*important\s*;?', r'\1', mn, flags=re.I)
 wr('style.css', mn.strip() + '\n')
 
 for f in ('app.js', 'chat.js', 'consent.js', 'site.js', 'tools.js', 'stock-insight.js', 'site-config.js'):
