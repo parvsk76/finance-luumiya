@@ -231,8 +231,11 @@ keep = re.compile(r'^(\.chat|\.msg|\.tape|\.credit|\.widget|\.quote|\.pick|\.scr
 chunks = []
 for mm in re.finditer(r'([^{}@]+)\{([^{}]*)\}', old):
     sel = mm.group(1).strip()
+    if 'display:none!important' in mm.group(2).replace(' ', '') and ('.chat-fab' in sel or '.chat-box' in sel):
+        continue   # an old build hid the chat widget; that rule must never be carried forward again
     if all(keep.match(s.strip()) for s in sel.split(',')) and not sel.startswith('.toc-inline') and sel != '#progress':
         chunks.append(f'{sel}{{{mm.group(2)}}}')
+chunks = list(dict.fromkeys(chunks))   # the root style.css is also the input, so duplicates used to pile up on every build
 css += '\n/* legacy components kept for existing tools */\n' + '\n'.join(chunks) + '\n.hero .crumbs{color:#9fb3e6}.hero .crumbs a{color:#cfdcff}\n.chat-fab{background:var(--grad);color:#04121f;border:0;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(6,182,212,.4)}\n'
 mn = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
 mn = re.sub(r'\s+', ' ', mn); mn = re.sub(r'\s*([{};,>])\s*', r'\1', mn).replace(';}', '}')

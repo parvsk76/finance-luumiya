@@ -22,3 +22,7 @@
 @media(max-width:700px){.cur-bar{grid-template-columns:1fr}.cur-help,.cur-lock{grid-column:1}}
 .gloss-group{margin-top:2em}.gloss-group[hidden],.term[hidden]{display:none}
 .term{padding:14px 0;border-bottom:1px solid var(--line)}.term h3{margin:0 0 4px;font-size:1.05rem}.term p{margin:.3em 0}.term .why{color:var(--muted);font-size:.95rem}.term .why a{text-decoration:underline}
+.chat-links{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.chat-links strong{font-size:.8rem;color:var(--muted)}
+.chat-links a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-weight:600;text-decoration:none;color:var(--text);background:var(--card)}
+.chat-links a:hover,.chat-links a:focus-visible{border-color:var(--green,#10b981);text-decoration:underline}

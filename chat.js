@@ -29,6 +29,72 @@
     b.onclick = function () { box.dataset.ok = "1"; try { sessionStorage.setItem("lf-ai-ok", "1"); } catch (e) {} b.remove(); say("bot", "Thanks. Ask your question."); input.focus(); };
     m.appendChild(b); return true;
   }
+  /* ---------- links to our own tools, guides and pages (shown under every answer) ---------- */
+  var INDEX = window.LF_INDEX || [], PATHS = {}, TITLE = {};
+  INDEX.forEach(function (r) { PATHS[r[1]] = 1; TITLE[r[1]] = r[0]; });
+  var C = "/calculators/";
+  var ALIAS = [
+    [/\b(step.?up|increase.*sip|sip.*increase)\b/, [C + "stepup-sip-calculator", "/guide-sip-step-up"]],
+    [/\b(sip|systematic|monthly invest|compound|corpus|mutual fund.*monthly)\b/, [C + "sip-calculator", "/guide-sip-step-up", C + "stepup-sip-calculator"]],
+    [/\b(lump ?sum|one.?time invest)\b/, [C + "lumpsum-calculator"]],
+    [/\b(goal|target|dream|education|shaadi|wedding|car|house.*save)\b/, [C + "goal-sip-calculator"]],
+    [/\b(emi|loan|home loan|housing|car loan|borrow|karz|interest rate|prepay)\b/, [C + "emi-calculator", "/guide-home-loan", "/guide-credit-score"]],
+    [/\b(credit score|cibil|credit card)\b/, ["/guide-credit-score"]],
+    [/\b(ppf|provident)\b/, [C + "ppf-calculator", "/guide-ppf"]],
+    [/\b(nps|pension|national pension)\b/, [C + "nps-calculator", "/guide-nps"]],
+    [/\b(retire|retirement|retirement corpus|old age)\b/, [C + "retirement-calculator", "/guide-nps"]],
+    [/\b(fd|fixed deposit|recurring|rd|bank deposit)\b/, [C + "fd-calculator", C + "rd-calculator"]],
+    [/\b(swp|withdrawal|monthly income from)\b/, [C + "swp-calculator"]],
+    [/\b(cagr|return|returns|xirr|growth rate)\b/, [C + "cagr-calculator"]],
+    [/\b(inflation|mehngai|mahangai|purchasing power|real return)\b/, [C + "inflation-calculator", "/guide-multi-currency-financial-planning"]],
+    [/\b(tax|itr|income tax|regime|80c|slab|deduction)\b/, [C + "income-tax-calculator", "/guide-new-tax-regime"]],
+    [/\b(capital gain|ltcg|stcg)\b/, ["/guide-capital-gains-tax"]],
+    [/\b(emergency|rainy day|safety net|job loss)\b/, ["/guide-emergency-fund"]],
+    [/\b(insurance|bima|term plan|health cover|lic)\b/, ["/guide-insurance"]],
+    [/\b(asset allocation|diversif|rebalanc|portfolio|risk)\b/, ["/portfolio-analyzer", "/guide-asset-allocation"]],
+    [/\b(index fund|etf|active fund|expense ratio|direct plan|regular plan)\b/, ["/guide-index-vs-active", "/mutual-funds"]],
+    [/\b(mutual fund|nav|amc|elss|fund)\b/, ["/mutual-funds", "/guide-mutual-fund-basics"]],
+    [/\b(stock|share|equity|nse|bse|company|pe ratio|p\/e|eps|valuation|fundamental|demat|ipo)\b/, ["/stock-insight", "/stock-analyzer", "/guide-stock-market-beginners"]],
+    [/\b(balance sheet|financial statement|annual report|roe)\b/, ["/guide-read-financials"]],
+    [/\b(nifty|sensex|market|gold|dollar|index level)\b/, ["/markets"]],
+    [/\b(currency|usd|aud|nzd|cad|eur|gbp|sgd|aed|jpy|dollar|euro|pound|dirham|yen|nri|abroad|expat|forex)\b/, ["/guide-multi-currency-financial-planning", "/calculators"]],
+    [/\b(war|geopolit|oil|global)\b/, ["/guide-geopolitics"]],
+    [/\b(scam|fraud|cheat|fake)\b/, ["/guide-avoid-scams"]],
+    [/\b(news|rbi|pib|announcement)\b/, ["/news"]],
+    [/\b(meaning|define|term|what does)\b/, ["/glossary"]]
+  ];
+  function words(t) { return (t || "").toLowerCase().replace(/[^a-z0-9 \/]/g, " "); }
+  function relatedLinks(q, reply, wanted) {
+    var out = [], seen = {};
+    function add(p) { if (PATHS[p] && !seen[p] && out.length < 3) { seen[p] = 1; out.push(p); } }
+    (wanted || []).forEach(add);                                     /* pages the model chose from our list */
+    var qs = words(q), as = words(reply);
+    ALIAS.forEach(function (a) { if (out.length < 3 && a[0].test(qs)) a[1].forEach(add); });   /* what the person asked */
+    ALIAS.forEach(function (a) { if (out.length < 3 && a[0].test(as)) a[1].forEach(add); });   /* what the answer talks about */
+    if (out.length < 3) {                                           /* keyword score against the site search index */
+      var toks = (qs + " " + as).split(/\s+/).filter(function (w) { return w.length > 2; });
+      INDEX.map(function (r) {
+        var hay = " " + words(r[0] + " " + r[2]) + " ";
+        return [r[1], toks.reduce(function (n, w) { return n + (hay.indexOf(" " + w) > -1 ? 1 : 0); }, 0)];
+      }).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (x) { if (x[1] > 1) add(x[0]); });
+    }
+    if (!out.length) ["/calculators", "/guides", "/faq"].forEach(add);
+    return out.slice(0, 3);
+  }
+  function addLinks(m, paths) {
+    if (!paths.length) return;
+    var box2 = el("div", "chat-links"); box2.appendChild(el("strong", "", "Try on Luumiya Finance:"));
+    paths.forEach(function (p) { var a = el("a", "", (TITLE[p] || p).replace(/\s*\|.*$/, "")); a.href = p; box2.appendChild(a); });
+    m.appendChild(box2);
+  }
+  /* The model may end with "LINKS: /path, /path". Only paths that exist in our own index are ever used. */
+  function splitLinks(reply) {
+    var wanted = [], text = reply.replace(/\n?\s*LINKS?:\s*([^\n]*)\s*$/i, function (_, l) {
+      (l.match(/\/[a-z0-9\-\/]*/gi) || []).forEach(function (p) { wanted.push(p.replace(/\/$/, "") || "/"); }); return "";
+    });
+    return { text: text.replace(/\*\*|^#+ /gm, "").trim(), wanted: wanted };
+  }
+
   var STOP = /^(what|is|are|the|a|an|how|do|i|to|of|in|for|kya|hai|hota|kaise|ke|ka|ki|me|mein|my|can|should)$/;
   function localAnswer(q) {
     var words = q.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 1 && !STOP.test(w); });
@@ -44,14 +110,22 @@
     if (busy || !q) return;
     if (gate()) return;
     say("user", q); input.value = "";
-    if (!CHAT_ENDPOINT) { var r = localAnswer(q); say("bot", r.text, r.link); return; }
+    if (!CHAT_ENDPOINT) { var r = localAnswer(q); var lm = say("bot", r.text); addLinks(lm, relatedLinks(q, r.text, [r.link[1]])); return; }
     busy = true;
     var wait = say("bot", "Thinking…");
     history.push({ role: "user", text: q });
     fetch(CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history.slice(-7) }) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.reply) throw new Error(d.error || ""); return d.reply; }); })
-      .then(function (reply) { wait.textContent = reply.replace(/\*\*|^#+ /gm, ""); history.push({ role: "model", text: reply }); })
-      .catch(function (e) { history.pop(); var r = localAnswer(q); wait.textContent = (e.message || "The AI service is unavailable right now.") + " From our guides: " + r.text; })
+      .then(function (reply) {
+        var sp = splitLinks(reply);
+        wait.textContent = sp.text; history.push({ role: "model", text: sp.text });
+        addLinks(wait, relatedLinks(q, sp.text, sp.wanted));
+      })
+      .catch(function (e) {
+        history.pop(); var r = localAnswer(q);
+        wait.textContent = (e.message || "The AI service is unavailable right now.") + " From our guides: " + r.text;
+        addLinks(wait, relatedLinks(q, r.text, [r.link[1]]));
+      })
       .then(function () { busy = false; log.scrollTop = log.scrollHeight; });
   }
   ["What is a SIP?", "How much emergency fund do I need?", "How are equity gains taxed?"].forEach(function (q) {
