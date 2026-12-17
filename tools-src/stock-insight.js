@@ -5,6 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var input = $("#si-input"), list = $("#si-list"), out = $("#si-out"), form = $("#si-form");
   if (!input) return;
+  if (!input.getAttribute("name")) input.setAttribute("name", "stock_symbol");
 
   var POP = [["RELIANCE", "Reliance Industries"], ["TCS", "Tata Consultancy Services"], ["HDFCBANK", "HDFC Bank"], ["INFY", "Infosys"], ["ICICIBANK", "ICICI Bank"], ["SBIN", "State Bank of India"], ["BHARTIARTL", "Bharti Airtel"], ["ITC", "ITC"], ["LT", "Larsen & Toubro"], ["HINDUNILVR", "Hindustan Unilever"], ["KOTAKBANK", "Kotak Mahindra Bank"], ["AXISBANK", "Axis Bank"], ["BAJFINANCE", "Bajaj Finance"], ["MARUTI", "Maruti Suzuki"], ["SUNPHARMA", "Sun Pharmaceutical"], ["TATAMOTORS", "Tata Motors"], ["TATASTEEL", "Tata Steel"], ["WIPRO", "Wipro"], ["HCLTECH", "HCL Technologies"], ["ASIANPAINT", "Asian Paints"], ["NTPC", "NTPC"], ["POWERGRID", "Power Grid Corporation"], ["ONGC", "Oil and Natural Gas Corporation"], ["COALINDIA", "Coal India"], ["ADANIENT", "Adani Enterprises"], ["ADANIPORTS", "Adani Ports"], ["TITAN", "Titan Company"], ["ULTRACEMCO", "UltraTech Cement"], ["NESTLEIND", "Nestle India"], ["M&M", "Mahindra & Mahindra"], ["BAJAJ-AUTO", "Bajaj Auto"], ["TECHM", "Tech Mahindra"], ["JSWSTEEL", "JSW Steel"], ["HINDALCO", "Hindalco Industries"], ["DRREDDY", "Dr. Reddy's Laboratories"], ["CIPLA", "Cipla"], ["EICHERMOT", "Eicher Motors"], ["BPCL", "Bharat Petroleum"], ["GRASIM", "Grasim Industries"], ["INDUSINDBK", "IndusInd Bank"], ["ZOMATO", "Zomato"], ["IRCTC", "IRCTC"], ["DMART", "Avenue Supermarts (DMart)"], ["HAL", "Hindustan Aeronautics"], ["VEDL", "Vedanta"], ["PNB", "Punjab National Bank"], ["BANKBARODA", "Bank of Baroda"], ["IDEA", "Vodafone Idea"], ["YESBANK", "Yes Bank"], ["SUZLON", "Suzlon Energy"], ["NIFTYBEES", "Nippon India Nifty 50 BeES ETF"]];
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -204,7 +205,6 @@
   });
   document.addEventListener("click", function (e) { if (!e.target.closest(".si-search")) list.innerHTML = ""; });
 
-  /* ---------- chips, watchlist, recent ---------- */
   /* ---------- chips, watchlist, recent ---------- */
   var chipStyle = "color:var(--text,#0f172a);border:1px solid var(--line,#cbd5e1);background:var(--bg,#f8fafc);opacity:1;font-weight:600";
   var chips = $("#si-chips");
