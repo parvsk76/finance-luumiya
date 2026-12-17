@@ -13,6 +13,9 @@
     '<form class="chat-form"><input id="lf-chat-q" name="question" maxlength="500" aria-label="Your question" placeholder="e.g. SIP kya hota hai?" autocomplete="off"><button class="btn">Send</button></form><p class="chat-legal">Education only, not investment advice. Answers can be wrong. Do not share personal or account details.</p>';
   box.querySelector("strong").textContent = name;
   document.body.appendChild(box); document.body.appendChild(fab);
+  /* Inline !important beats any stylesheet rule, so an old cached or stale style.css can never hide the assistant. */
+  function force(node, shown, mode) { node.style.setProperty("display", shown ? mode : "none", "important"); }
+  force(fab, true, "inline-block"); force(box, false, "flex");
   var log = box.querySelector(".chat-log"), form = box.querySelector("form"), input = form.querySelector("input"), chips = box.querySelector(".chat-chips");
 
   function say(who, text, link) {
@@ -132,7 +135,7 @@
     var b = el("button", "", q); b.type = "button"; b.onclick = function () { ask(q); }; chips.appendChild(b);
   });
   function toggle(open) {
-    box.hidden = !open; fab.setAttribute("aria-expanded", String(open));
+    box.hidden = !open; force(box, open, "flex"); fab.setAttribute("aria-expanded", String(open));
     if (open) { if (!log.children.length) say("bot", CHAT_ENDPOINT ? "Namaste! Ask me about saving, investing, tax or loans." : "Namaste! I search this site's answers. Ask about saving, investing, tax or loans."); gate(); input.focus(); }
   }
   fab.onclick = function () { toggle(box.hidden); };
