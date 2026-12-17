@@ -47,11 +47,23 @@ def home(news_markup):
             ('Do you store my inputs or watchlist?', 'Calculator values and your watchlist stay in your own browser. We do not need an account and we do not send your calculator inputs to our servers.'),
             ('How accurate are the calculators?', 'They use standard formulas, described on every page with a worked example. Real products have fees, taxes and changing rates, so treat results as estimates.'),
             ('Which regime or product is best for me?', 'That depends on your income, goals and risk tolerance. Our tools help you compare options, but for personal advice speak to a SEBI-registered adviser or a chartered accountant.')]
+    health_items = [
+        ('hc-emergency', 'hc_emergency', '/guide-emergency-fund', 'I have 6 months of expenses set aside'),
+        ('hc-health-ins', 'hc_health_ins', '/guide-insurance', 'I have health insurance'),
+        ('hc-term-ins', 'hc_term_ins', '/guide-insurance', 'My dependants are covered by term insurance, or I have none'),
+        ('hc-card-full', 'hc_card_full', '/guide-credit-score', 'I pay card bills in full'),
+        ('hc-sip-monthly', 'hc_sip_monthly', '/guide-sip-step-up', 'I invest every month'),
+        ('hc-alloc', 'hc_alloc', '/guide-asset-allocation', 'I know my equity and debt split'),
+    ]
+    health_checks = ''.join(
+        f'<label for="{cid}"><input type="checkbox" id="{cid}" name="{cname}" data-link="{href}">{txt}</label>'
+        for cid, cname, href, txt in health_items
+    )
     body = f'''<section class="hero"><div class="container hero-grid"><div>
 <span class="eyebrow">{ic('bolt')} Free tools for Indian investors</span>
 <h1>Research stocks and plan your money <span class="gradtext">with clarity</span></h1>
 <p>Search any NSE or BSE stock for trend, momentum, risk, key ratios and the latest headlines. Then plan goals with 14 advanced calculators and plain-English guides, all free and educational.</p>
-<form class="hero-search" id="hero-search" role="search" aria-label="Search a stock"><input type="search" placeholder="Search a stock, e.g. Reliance, TCS, HDFC Bank" aria-label="Stock name or symbol" autocomplete="off"><button class="btn pulse" type="submit">{ic('search')} Analyse</button></form>
+<form class="hero-search" id="hero-search" role="search" aria-label="Search a stock"><input type="search" id="hero-stock-q" name="q" placeholder="Search a stock, e.g. Reliance, TCS, HDFC Bank" aria-label="Stock name or symbol" autocomplete="off"><button class="btn pulse" type="submit">{ic('search')} Analyse</button></form>
 <div class="hero-chips" role="group" aria-label="Popular stocks"><span style="color:#9fb3e6;font-size:.85rem;align-self:center">Popular:</span><a class="chip" href="/stock-insight?s=RELIANCE.NS">Reliance</a><a class="chip" href="/stock-insight?s=TCS.NS">TCS</a><a class="chip" href="/stock-insight?s=HDFCBANK.NS">HDFC Bank</a><a class="chip" href="/stock-insight?s=INFY.NS">Infosys</a><a class="chip" href="/stock-insight?s=SBIN.NS">SBI</a></div>
 </div><div>{HERO_ART}</div></div>
 <div class="container"><div class="trust"><div><strong data-count="14" data-suffix="">14</strong><span>advanced calculators</span></div><div><strong data-count="16" data-suffix="">16</strong><span>in-depth money guides</span></div><div><strong>NSE + BSE</strong><span>stock search and signals</span></div><div><strong>100%</strong><span>free, no sign-up</span></div></div></div></section>
@@ -70,13 +82,7 @@ def home(news_markup):
 <div class="grid cols-2" style="margin-top:20px"><div class="card widget" data-tv="mini-symbol-overview" data-config='{{"symbol":"BSE:SENSEX","width":"100%","height":220,"dateRange":"12M"}}'></div><div class="card widget" data-tv="mini-symbol-overview" data-config='{{"symbol":"FX_IDC:USDINR","width":"100%","height":220,"dateRange":"12M"}}'></div></div>
 <p><small>Chart widgets are by TradingView. Sensex in this widget is end-of-day data.</small></p></div></section>
 
-<section class="section alt"><div class="container"><div class="grid cols-2" style="align-items:start"><div class="card reveal"><h2>Money Health Check</h2><form id="health-form" class="check">
-<label><input type="checkbox" data-link="/guide-emergency-fund">I have 6 months of expenses set aside</label>
-<label><input type="checkbox" data-link="/guide-insurance">I have health insurance</label>
-<label><input type="checkbox" data-link="/guide-insurance">My dependants are covered by term insurance, or I have none</label>
-<label><input type="checkbox" data-link="/guide-credit-score">I pay card bills in full</label>
-<label><input type="checkbox" data-link="/guide-sip-step-up">I invest every month</label>
-<label><input type="checkbox" data-link="/guide-asset-allocation">I know my equity and debt split</label></form><div id="health-out"></div></div>
+<section class="section alt"><div class="container"><div class="grid cols-2" style="align-items:start"><div class="card reveal"><h2>Money Health Check</h2><form id="health-form" class="check">{health_checks}</form><div id="health-out"></div></div>
 <div class="card reveal"><h2>Key dates</h2><ul><li data-date="2026-12-15"><strong>15 Dec 2026:</strong> Advance tax instalment (cumulative 75%)</li><li data-date="2026-12-31"><strong>31 Dec 2026:</strong> Current small savings rate quarter ends</li><li data-date="2027-03-15"><strong>15 Mar 2027:</strong> Final advance tax instalment (100%)</li><li data-date="2027-03-31"><strong>31 Mar 2027:</strong> Tax year 2026-27 ends</li></ul><p><small>Confirm dates with the official source before acting.</small></p></div></div></div></section>
 
 {news_markup}
@@ -120,7 +126,7 @@ def hub():
 def field_html(f):
     if f.get('sel'):
         opts = ''.join(f'<option value="{v}"{" selected" if v == f["v"] else ""}>{l}</option>' for v, l in f['opts'])
-        return f'<div class="field full"><label for="f-{f["id"]}">{f["label"]}</label><select id="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}">{opts}</select></div>'
+        return f'<div class="field full"><label for="f-{f["id"]}">{f["label"]}</label><select id="f-{f["id"]}" name="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}">{opts}</select></div>'
     u = f['u']
     money = u == '₹'
     pre = '<span class="cur-sym" data-cur-sym aria-hidden="true">₹</span> ' if money else ''
@@ -128,8 +134,8 @@ def field_html(f):
     suf = f' <span style="color:var(--muted)">{u}</span>' if u and u != '₹' else ''
     hint = f'<small>{f["hint"]}</small>' if f.get('hint') else ''
     return (f'<div class="field full"><label for="f-{f["id"]}">{f["label"]}</label>'
-            f'<div style="display:flex;gap:10px;align-items:center">{pre}<input type="number" id="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal" style="max-width:190px"{mattr}>{suf}</div>'
-            f'<input type="range" aria-label="{f["label"]} slider" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}"{mattr}>{hint}</div>')
+            f'<div style="display:flex;gap:10px;align-items:center">{pre}<input type="number" id="f-{f["id"]}" name="f-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal" style="max-width:190px"{mattr}>{suf}</div>'
+            f'<input type="range" aria-label="{f["label"]} slider" id="r-{f["id"]}" name="r-{f["id"]}" data-f="{f["id"]}" data-default="{f["v"]}" value="{f["v"]}" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}"{mattr}>{hint}</div>')
 
 def calc_page(c):
     rel_cards = ''.join(tile(f'/calculators/{r}', BY_SLUG[r]['icon'], BY_SLUG[r]['name'], BY_SLUG[r]['short'], ['', 'g2', 'g3'][i % 3]) for i, r in enumerate(c['rel']))
@@ -140,7 +146,6 @@ def calc_page(c):
     inr_only = c['key'] in CUR.INR_ONLY
     guides_l = list(c['guides']) + ['guide-multi-currency-financial-planning']
     gl = ''.join(f'<li><a href="/{g}">{gmeta.get(g, g)}</a></li>' for g in guides_l)
-    # prose is written for Indian readers: show rupee amounts as "INR 5 lakh" so text never contradicts the selected currency symbol
     T = lambda s: re.sub(r'₹\s?(?=\d)', 'INR ', s) if isinstance(s, str) else s
     c = dict(c)
     for k in ('intro', 'how', 'example', 'who', 'mistakes', 'tips', 'short', 'desc'):
@@ -184,7 +189,7 @@ def stock_insight():
             ('Is my watchlist private?', 'Yes. Your watchlist and recent searches are stored only in your browser. Clearing site data removes them.')]
     body = f'''<section class="hero small"><div class="container"><p class="crumbs"><a href="/">Home</a> › Stock Insight</p><span class="eyebrow">{ic('search')} New</span><h1>Stock Insight: research any NSE or BSE stock</h1><p>Type a company name to see its trend, momentum, risk, key ratios and latest headlines in one place, explained in plain English.</p></div></section>
 <div class="section" style="padding-top:30px"><div class="container">
-<div class="card si-search" style="overflow:visible"><form id="si-form" role="search" aria-label="Stock search" autocomplete="off"><label for="si-input">Company name or NSE symbol</label><div class="si-box"><div style="flex:1;position:relative"><input id="si-input" type="search" placeholder="e.g. Reliance, TCS, HDFC Bank, Tata Motors" aria-autocomplete="list" aria-controls="si-list" autocomplete="off"><div class="si-list" id="si-list" role="listbox"></div></div><button class="btn" type="submit">{ic('search')} Analyse stock</button></div></form>
+<div class="card si-search" style="overflow:visible"><form id="si-form" role="search" aria-label="Stock search" autocomplete="off"><label for="si-input">Company name or NSE symbol</label><div class="si-box"><div style="flex:1;position:relative"><input id="si-input" name="stock_symbol" type="search" placeholder="e.g. Reliance, TCS, HDFC Bank, Tata Motors" aria-autocomplete="list" aria-controls="si-list" autocomplete="off"><div class="si-list" id="si-list" role="listbox"></div></div><button class="btn" type="submit">{ic('search')} Analyse stock</button></div></form>
 <div class="hero-chips" id="si-chips" style="margin-top:14px" role="group" aria-label="Popular stocks"></div><div id="si-lists" style="margin-top:12px"></div></div>
 <div id="si-out" style="margin-top:20px" aria-live="polite"><div class="card empty">{ic('chart')}<h2 style="margin-top:10px">Search a stock to begin</h2><p>Pick a popular name above or type a company. You will get a score out of 100, a chart with moving averages, key numbers, plain-English signals and the latest headlines.</p></div></div>
 </div></div>
@@ -193,12 +198,11 @@ def stock_insight():
 <ul><li><strong>Price and returns.</strong> The latest price, day range, 52-week range and returns over one week to one year show how the market has treated the stock recently.</li><li><strong>Trend.</strong> The 50-day and 200-day moving averages reveal whether the stock is in an uptrend, a downtrend or a sideways phase.</li><li><strong>Momentum.</strong> The Relative Strength Index (RSI) and MACD histogram show whether buying or selling pressure is building or fading.</li><li><strong>Risk.</strong> Annualised volatility and the worst peak-to-trough fall in the last year give a feel for how bumpy the ride has been.</li><li><strong>Valuation and quality.</strong> P/E, P/B, return on equity, debt-to-equity and margins, when available, help you judge what you pay and what you get.</li><li><strong>Headlines.</strong> Recent news with source credit, tagged with a simple tone reading, so you notice events that could move the price.</li></ul>
 <h2>How to read the Insight Score</h2><p>The score runs from 0 to 100 and combines up to six parts: trend (30%), momentum (20%), risk (15%), valuation (15%), business quality (10%) and headline tone (10%). A high score means that most of the measures currently look favourable; a low score means that several look weak. It is a snapshot, not a forecast. A stock with a high score can still fall, and a stock with a low score can still recover, so use the score as a starting point for questions rather than an answer.</p>
 <p>Look at the individual signals, not just the total. A strong company in a temporary downtrend may need patience, while a cheap-looking stock in a persistent downtrend may be cheap for a reason. Combine this view with the company's annual report, the sector outlook and your own time horizon.</p>
-<h2>Limits of technical and ratio-based analysis</h2><p>Moving averages and RSI are based only on past prices. They cannot see a surprise result, a regulatory order or a change in management. Ratios depend on the latest reported financials and on how the data provider classifies items, which is especially tricky for banks and insurers. Small-cap and thinly traded stocks can move sharply on small volumes, so their signals are less reliable. News tone is derived from keywords and can misread sarcasm or context.</p>
-<h2>A simple research routine</h2><ol><li>Use Stock Insight to check trend, risk and valuation for a company you already know about.</li><li>Open the <a href="/stock-analyzer">Valuation Analyzer</a> and enter the company's own reported numbers to compute a health score.</li><li>Read our guide on <a href="/guide-read-financials">how to read financial statements</a> and the company's latest results.</li><li>Check how the stock fits your plan in the <a href="/portfolio-analyzer">Portfolio Analyzer</a> so one name does not dominate your savings.</li><li>Decide your amount, time horizon and exit rules before you invest, and consider speaking to a SEBI-registered adviser.</li></ol>
+<h2>Limits of technical and ratio-based analysis</h2><p>Moving averages and RSI are based only on past prices. They cannot see a surprise announcement, a management change or a sudden shift in demand before it shows up in trading. Financial ratios depend on the latest reported financials and on how the data provider classifies items, which is especially tricky for banks and insurers. Small-cap and thinly traded stocks can move sharply on small volumes, so their signals are less reliable. News tone is derived from keywords and can misread sarcasm or context.</p>
 {faq_html(faqs)}
-<p class="note"><strong>Important:</strong> Stock Insight is an educational tool. It is not investment advice, a research report or a recommendation. Securities investments are subject to market risk, including loss of capital. Luumiya Finance is not registered with SEBI as an investment adviser or research analyst. See the <a href="/disclaimer">disclaimer</a>.</p></article></div></div>'''
-    ld = [faq_ld(faqs), {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Stock Insight', 'url': SITE + '/stock-insight', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
-                         'inLanguage': 'en-IN', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': {'@type': 'Person', 'name': AUTHOR}}]
-    return page('/stock-insight', 'Stock Insight: Analyse Any NSE/BSE Stock Free',
-                'Type a stock name to see price trend, RSI, moving averages, volatility, P/E, key ratios, latest headlines and an Insight Score explained in plain English.',
+<p class="note">Educational content, not personal financial, tax or investment advice. Luumiya Finance is not a SEBI-registered investment adviser. Data may be delayed or incomplete; verify with official sources before acting.</p></article></div></div>'''
+    ld = [faq_ld(faqs), {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Stock Insight', 'url': f'{SITE}/stock-insight', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
+          'browserRequirements': 'Requires JavaScript', 'inLanguage': 'en-IN', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': {'@type': 'Person', 'name': AUTHOR}}]
+    return page('/stock-insight', 'Stock Insight: NSE & BSE Stock Research, Signals and Ratios | Luumiya Finance',
+                'Search any NSE or BSE stock for price chart, returns, moving averages, RSI, volatility, valuation ratios, headline tone and a 0-100 signal score.',
                 body, trail=[('Home', '/'), ('Stock Insight', '/stock-insight')], ld=ld, scripts=('/stock-insight.js',), priority='0.9', og='og-stock.png')
