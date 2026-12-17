@@ -48,8 +48,8 @@
     var cur = load() || {};
     var m = document.createElement("div"); m.className = "lf-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Cookie settings");
     m.innerHTML = '<div><h2>Cookie settings</h2><p>Choose which optional cookies we may use. Essential storage (theme, saved watchlist and calculator preferences) is always on because the site needs it.</p>' +
-      '<label><input type="checkbox" id="lf-c-ads"' + (cur.ads ? " checked" : "") + '><span>Advertising cookies<small>Lets Google AdSense show personalised ads. If off, only non-personalised ads may be shown.</small></span></label>' +
-      '<label><input type="checkbox" id="lf-c-an"' + (cur.analytics ? " checked" : "") + '><span>Analytics cookies<small>Helps us understand which pages and tools are useful.</small></span></label>' +
+      '<label><input type="checkbox" id="lf-c-ads" name="consent_ads"' + (cur.ads ? " checked" : "") + '><span>Advertising cookies<small>Lets Google AdSense show personalised ads. If off, only non-personalised ads may be shown.</small></span></label>' +
+      '<label><input type="checkbox" id="lf-c-an" name="consent_analytics"' + (cur.analytics ? " checked" : "") + '><span>Analytics cookies<small>Helps us understand which pages and tools are useful.</small></span></label>' +
       '<div class="btn-row"><button class="btn" type="button" id="lf-c-save">Save choices</button><button class="btn ghost" type="button" id="lf-c-x">Cancel</button></div>' +
       '<p style="margin-top:14px"><small>Read the <a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</small></p></div>';
     document.body.appendChild(m);
