@@ -26,3 +26,8 @@
 .chat-links strong{font-size:.8rem;color:var(--muted)}
 .chat-links a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-weight:600;text-decoration:none;color:var(--text);background:var(--card)}
 .chat-links a:hover,.chat-links a:focus-visible{border-color:var(--green,#10b981);text-decoration:underline}
+/* Safety net: the chat widget must never be hidden by a stale rule from an older build */
+.chat-fab{display:inline-block!important}
+.chat-box:not([hidden]){display:flex!important}
+.chat-box[hidden]{display:none!important}
+.lf-consent{z-index:80}

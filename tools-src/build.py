@@ -23,7 +23,25 @@ if os.path.exists(f'{B}/content/_meta_extra.json'):   # newer guides keep their 
 rd = lambda p: open(p, encoding='utf-8').read()
 
 
+import hashlib
+# cache-busting version: changes whenever any CSS/JS source changes, so browsers and the CDN never serve a stale style.css or chat.js
+ASSET_V = hashlib.sha1(b''.join(open(f'{B}/{n}', 'rb').read() for n in sorted(os.listdir(B)) if n.endswith(('.js', '.css', '.json')))).hexdigest()[:8]
+
+
 def fix_html(html):
+    # 0. Every form field needs an id or a name (browser autofill / accessibility audits)
+    def _name(m):
+        tag, attrs = m.group(1), m.group(2)
+        if re.search(r'\b(id|name)=', attrs) or re.search(r'type="(hidden|submit|button)"', attrs):
+            return m.group(0)
+        for key, fmt in (('data-f', 'f-{}-range'), ('data-link', 'tick-{}'), ('aria-label', '{}')):
+            k = re.search(key + r'="([^"]*)"', attrs)
+            if k:
+                nm = re.sub(r'[^a-z0-9]+', '-', fmt.format(k.group(1)).lower()).strip('-')[:40]
+                return f'<{tag} name="{nm}"{attrs}>'
+        return f'<{tag} name="field"{attrs}>'
+    html = re.sub(r'<(input|select|textarea)\b([^>]*)>', _name, html, flags=re.I)
+    html = re.sub(r'(src|href)="(/(?:style\.css|[a-z\-]+\.js))"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ASSET_V}"', html)
     # 1. Ensure <div> with aria-label also has a valid role
     html = re.sub(
         r'<div\b(?![^>]*\brole=)([^>]*\baria-label=)',

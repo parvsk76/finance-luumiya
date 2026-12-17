@@ -10,7 +10,7 @@
   fab.type = "button"; fab.setAttribute("aria-expanded", "false");
   var box = el("section", "chat-box"); box.hidden = true; box.setAttribute("aria-label", name);
   box.innerHTML = '<div class="chat-head"><strong></strong><button type="button" aria-label="Close chat">✕</button></div><div class="chat-log" aria-live="polite"></div><div class="chat-chips"></div>' +
-    '<form class="chat-form"><input maxlength="500" aria-label="Your question" placeholder="e.g. SIP kya hota hai?" autocomplete="off"><button class="btn">Send</button></form><p class="chat-legal">Education only, not investment advice. Answers can be wrong. Do not share personal or account details.</p>';
+    '<form class="chat-form"><input id="lf-chat-q" name="question" maxlength="500" aria-label="Your question" placeholder="e.g. SIP kya hota hai?" autocomplete="off"><button class="btn">Send</button></form><p class="chat-legal">Education only, not investment advice. Answers can be wrong. Do not share personal or account details.</p>';
   box.querySelector("strong").textContent = name;
   document.body.appendChild(box); document.body.appendChild(fab);
   var log = box.querySelector(".chat-log"), form = box.querySelector("form"), input = form.querySelector("input"), chips = box.querySelector(".chat-chips");
