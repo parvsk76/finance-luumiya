@@ -1,7 +1,14 @@
 {
-  "updatedAt": "22 Dec 2026, 04:26 PM IST",
+  "updatedAt": "22 Dec 2026, 11:19 PM IST",
   "count": 7,
   "items": [
+    {
+      "category": "Economy & Markets",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
+      "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 14 09:30 AM to 10:00 AM January 06, 2027 (Wednesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank's Press Release 2021-2022/1572 dated January 20, 2022 .",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "22 Dec 2026, 07:10 PM IST"
+    },
     {
       "category": "Economy & Markets",
       "title": "RBI Issues Amendment Directions harmonising and consolidating Control Functions",
@@ -43,13 +50,6 @@
       "summary": "The Reserve Bank of India issued the draft Master Direction - Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 on June 25, 2026 , consolidating extant instructions for undertaking secondary market transactions in Government Securities, seeking feedback from banks, market participants, investors and other interested stakeholders. 2. The feedback received on the draft directions has been examined and has been suitably incorporated in the final Directions.",
       "source": "Reserve Bank of India (RBI)",
       "publishedAt": "21 Dec 2026, 05:40 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "Money Market Operations as on December 20, 2026",
-      "summary": "(Amount in ₹ crore, Rate in Per cent) MONEY MARKETS @ --> Money Markets @ Volume (One Leg) Weighted Average Rate Range A. Overnight Segment (I+II+III+IV) 0.00 - - I. Call Money 0.00 - - II. Triparty Repo 0.00 - - III. Market Repo 0.00 - - IV. Repo in Corporate Bond 0.00 - - B. Term Segment I. Notice Money ** 0.00 - - II. Term Money @@ 0.00 - - III.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "21 Dec 2026, 12:10 PM IST"
     }
   ]
 }
