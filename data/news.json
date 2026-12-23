@@ -1,55 +1,48 @@
 {
-  "updatedAt": "22 Dec 2026, 11:19 PM IST",
-  "count": 7,
+  "updatedAt": "23 Dec 2026, 04:34 PM IST",
+  "count": 6,
   "items": [
+    {
+      "category": "Economy & Markets",
+      "title": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+      "summary": "T-Bill 91-Day* 182-Day 364-Day I. Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II. Cut-off Price (₹) and Implicit Yield at Cut-Off Price 98.5001 (YTM: 6.1077%) NA NA III. Total Face Value Accepted ₹3,625 Crore NIL NIL * Partial amount of ₹3,625 crore has been accepted Ajit Prasad Deputy General Manager (Communications).",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "23 Dec 2026, 01:55 PM IST"
+    },
+    {
+      "category": "Economy & Markets",
+      "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
+      "summary": "Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 14,615 Amount allotted (in ₹ crore) 14,615 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications).",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "23 Dec 2026, 12:00 PM IST"
+    },
+    {
+      "category": "Economy & Markets",
+      "title": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 24, 2026",
+      "summary": "Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on December 24, 2026 (Thursday) .",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "23 Dec 2026, 11:25 AM IST"
+    },
+    {
+      "category": "Economy & Markets",
+      "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
+      "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a second Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 1 11:15 AM to 11:45 AM December 24, 2026 (Thursday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 .",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "23 Dec 2026, 11:05 AM IST"
+    },
+    {
+      "category": "Economy & Markets",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 23, 2026",
+      "summary": "Tenor 14-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 45,590 Amount allotted (in ₹ crore) 45,590 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications).",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "23 Dec 2026, 10:20 AM IST"
+    },
     {
       "category": "Economy & Markets",
       "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
       "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 14 09:30 AM to 10:00 AM January 06, 2027 (Wednesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank's Press Release 2021-2022/1572 dated January 20, 2022 .",
       "source": "Reserve Bank of India (RBI)",
       "publishedAt": "22 Dec 2026, 07:10 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI Issues Amendment Directions harmonising and consolidating Control Functions",
-      "summary": "The Reserve Bank of India had issued the Draft Directions harmonising and consolidating instructions on Control Functions, applicable to all regulated entities, on June 10, 2026, inviting feedback from regulated entities, members of public and other stakeholders. 2. Feedback received on the above Draft Directions have been examined and the consequent modifications have been suitably incorporated in the final Amendment Directions. A statement on the feedback received is provided in the Annex .",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "22 Dec 2026, 03:35 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 22, 2026",
-      "summary": "Tenor 28-day Notified Amount (in ₹ crore) 1,25,000 Total amount of bids received (in ₹ crore) 51,335 Amount allotted (in ₹ crore) 51,335 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications).",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "22 Dec 2026, 10:20 AM IST"
-    },
-    {
-      "category": "Trade & Global",
-      "title": "34 th Meeting of the FSDC Sub-Committee",
-      "summary": "A meeting of the Sub-Committee of the Financial Stability and Development Council (FSDC-SC) was held today at the Reserve Bank of India, Mumbai. Shri Sanjay Malhotra, Governor, Reserve Bank of India, chaired the meeting. The Sub-Committee reviewed major global and domestic macroeconomic trends, financial sector developments, and emerging risks to financial stability. It also assessed progress on inter-regulatory matters including implementation of the recommendations of the Committee for Study of Investment and its Financing in India and simplifying KYC processes.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "21 Dec 2026, 07:50 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
-      "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Tuesday, December 22, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 1,25,000 28 09:30 AM to 10:00 AM January 19, 2027 (Tuesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 .",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "21 Dec 2026, 07:10 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "Auction of Government of India Dated Securities",
-      "summary": "Government of India (GoI) has announced the sale (re-issue) of four dated securities for a notified amount of ₹33,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI specific Notification Auction Date Settlement Date 1 6.20% GS 2029 Aug 17, 2029 9,000 F.No.4(1)-B(W&M)/2026 dated December 21, 2026 December 24, 2026 (Thursday) December 28, 2026 (Monday) 2 6.57% GS 2033 Aug 17, 2033 12,000 3 7.63% GS 2056 Sep 15, 2056 9,000 4 7.50% GOI SGrB 2056 Apr 27, 2056 3,000 Total 33,000 2.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "21 Dec 2026, 05:55 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
-      "summary": "The Reserve Bank of India issued the draft Master Direction - Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 on June 25, 2026 , consolidating extant instructions for undertaking secondary market transactions in Government Securities, seeking feedback from banks, market participants, investors and other interested stakeholders. 2. The feedback received on the draft directions has been examined and has been suitably incorporated in the final Directions.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "21 Dec 2026, 05:40 PM IST"
     }
   ]
 }
