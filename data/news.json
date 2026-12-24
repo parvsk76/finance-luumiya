@@ -1,7 +1,21 @@
 {
-  "updatedAt": "24 Dec 2026, 01:51 AM IST",
+  "updatedAt": "24 Dec 2026, 04:36 PM IST",
   "count": 6,
   "items": [
+    {
+      "category": "Economy & Markets",
+      "title": "Scheme for writing books originally in Hindi on Economics/Banking/Financial subjects - Year 2025-26 - Declaration of Result",
+      "summary": "Reserve Bank of India had invited entries under the captioned scheme vide Press Release dated August 04, 2026 . On evaluation of the entries received, it has been decided to award the book ‘लोक वित्त (सिद्धांत, व्यवहार और समकालीन परिप्रेक्ष्य)’, co-authored by Dr. Sagar Sanwariya, Dr. Kanhaiya Lal and Dr. Priyanka Chaudhary, under the scheme for year 2025-26.",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "24 Dec 2026, 04:25 PM IST"
+    },
+    {
+      "category": "Economy & Markets",
+      "title": "Result of Underwriting Auction conducted on December 24, 2026",
+      "summary": "In the underwriting auction conducted on December 24, 2026, for Additional Competitive Underwriting (ACU) of the undernoted Government securities, the Reserve Bank of India has set the cut-off rate for underwriting commission payable to Primary Dealers as given below: Nomenclature of the Security Notified Amount (₹ crore) Minimum Underwriting Commitment (MUC) Amount (₹ crore) Additional Competitive Underwriting Amount Accepted (₹ crore) Total Amount underwritten (₹ crore) ACU Commission Cut-off rate (paise per ₹100) 6.20% GS 2029 9,000 4,515 4,485 9,000 1.00 6.57% GS 2033 12,000 6,006 5,994 12,000 0.55 7.63% GS 2056 9,000 4,515 4,485 9,000 0.66 7.50% GOI SGrB 2056 3,000 1,512 1,488 3,000 0.89 Auction for the sale of securities will be held on December 24, 2026.",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "24 Dec 2026, 10:00 AM IST"
+    },
     {
       "category": "Economy & Markets",
       "title": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
@@ -29,20 +43,6 @@
       "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a second Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 1 11:15 AM to 11:45 AM December 24, 2026 (Thursday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 .",
       "source": "Reserve Bank of India (RBI)",
       "publishedAt": "23 Dec 2026, 11:05 AM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 23, 2026",
-      "summary": "Tenor 14-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 45,590 Amount allotted (in ₹ crore) 45,590 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications).",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "23 Dec 2026, 10:20 AM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
-      "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 14 09:30 AM to 10:00 AM January 06, 2027 (Wednesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank's Press Release 2021-2022/1572 dated January 20, 2022 .",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "22 Dec 2026, 07:10 PM IST"
     }
   ]
 }
