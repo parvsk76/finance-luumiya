@@ -1,7 +1,21 @@
 {
-  "updatedAt": "30 Dec 2026, 03:10 AM IST",
-  "count": 9,
+  "updatedAt": "30 Dec 2026, 04:57 PM IST",
+  "count": 7,
   "items": [
+    {
+      "category": "Trade & Global",
+      "title": "RBI releases the Financial Stability Report, December 2026",
+      "summary": "Today, the Reserve Bank released the December 2026 edition of the Financial Stability Report (FSR) . The FSR reflects the collective assessment of the Sub-Committee of the Financial Stability and Development Council (FSDC) on the resilience of the Indian financial system and risks to financial stability. Highlights: The global financial system remained resilient amid heightened geopolitical uncertainty and a reassessment of artificial intelligence (AI) investment prospects, even as financial conditions tightened.",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "30 Dec 2026, 04:00 PM IST"
+    },
+    {
+      "category": "Economy & Markets",
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "summary": "Tenor 14-day Notified Amount (in ₹ crore) 1,50,000 Total amount of bids received (in ₹ crore) 84,625 Amount allotted (in ₹ crore) 84,625 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications).",
+      "source": "Reserve Bank of India (RBI)",
+      "publishedAt": "30 Dec 2026, 10:20 AM IST"
+    },
     {
       "category": "Economy & Markets",
       "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
@@ -36,34 +50,6 @@
       "summary": "The Reserve Bank of India (RBI) has, by an order dated December 24, 2026, imposed a monetary penalty of ₹35 lakh (Rupees Thirty five lakh only) on The Belagavi District Central Co-operative Bank Ltd., Karnataka (the bank) for contravention of provisions of Section 20 read with Section 56 of the Banking Regulation Act, 1949 (BR Act) and non-compliance with certain directions issued by RBI on ‘Exposure to Commercial Real Estate’.",
       "source": "Reserve Bank of India (RBI)",
       "publishedAt": "29 Dec 2026, 06:50 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI invites public comments on the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions",
-      "summary": "The Reserve Bank had issued the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Directions, 2025 (hereafter referred as the ‘Master Directions’), on November 28, 2025 (updated as on April 15, 2026), which inter alia prescribes regulations on opening and closure of branches of Non-Banking Financial Companies (NBFCs). The Reserve Bank has today published the draft Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions, 2026 to amend the regulations pertaining to closure of branches by NBFCs so as to provide operational flexibility and ease of doing business.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "29 Dec 2026, 05:10 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI issues Amendment Directions for entity-wise Digital Banking Channels Authorisation, Directions, 2025",
-      "summary": "The Reserve Bank has issued the entity-wise Digital Banking Channels Authorisation, Directions, 2025 by consolidating and updating the existing instructions on use of digital channels for providing banking services. 2. In view of the consolidated technological guidelines issued by Department of Supervision, the Chapter III, Para 8, of the instant instructions are being updated. 3.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "29 Dec 2026, 04:25 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "Government Sponsored Schemes – Implementation",
-      "summary": "The Reserve Bank of India has, from time to time, issued guidelines/instructions to banks on the implementation of various Government Sponsored Schemes. These instructions are contained in multiple circulars/master circulars issued at different points in time. With a view to improving ease of reference, it has been decided to consolidate these instructions into a single circular, incorporating the latest operational guidelines issued by the Government of India, wherever applicable. 2.",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "29 Dec 2026, 04:05 PM IST"
-    },
-    {
-      "category": "Economy & Markets",
-      "title": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026",
-      "summary": "Under Section O.3, Chapter IV of the Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Directions, 2025 , Nominated banks are authorized to function as Special Category Clients (SCC) at the India International Bullion Exchange (IIBX). 2. In light of the International Financial Services Centre Authority’s (IFSCA) recent directive dated October 26, 2026, reviewing the SCC framework, the Reserve Bank has issued the following Amendment. Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026 .",
-      "source": "Reserve Bank of India (RBI)",
-      "publishedAt": "29 Dec 2026, 04:00 PM IST"
     }
   ]
 }
